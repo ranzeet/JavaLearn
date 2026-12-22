@@ -184,7 +184,7 @@ Walk through the JVM flags and tools you would use to diagnose and tune this. Ex
 ### Q11. ★★★ What are JVM safepoints? When does the JVM need to reach a safepoint, and what are common causes of long "time to safepoint" pauses? Consider this code -- why might it prevent the JVM from reaching a safepoint promptly?
 
 ```java
-public void processArray(int[] data) {
+public long processArray(int[] data) {
     // This is a counted loop with no safepoint poll
     long sum = 0;
     for (int i = 0; i < data.length; i++) {

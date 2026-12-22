@@ -42,7 +42,7 @@ public class LifecycleBean implements InitializingBean, DisposableBean {
 
 Which callbacks run on the *raw* bean, and which on the proxy? What goes wrong if `@PostConstruct` calls a `@Transactional` method on `this`?
 
-**Q4 ★★** -- Name the four standard bean scopes in Spring (and the two additional web-aware scopes). What happens if you inject a `prototype`-scoped bean into a `singleton`-scoped bean without any special handling?
+**Q4 ★★** -- Name the two standard bean scopes in Spring (and the four additional web-aware scopes). What happens if you inject a `prototype`-scoped bean into a `singleton`-scoped bean without any special handling?
 
 **Q5 ★★★** -- How would you fix the "stale prototype inside a singleton" problem? Describe at least two approaches and explain the trade-offs.
 

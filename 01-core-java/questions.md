@@ -39,9 +39,36 @@ public class Test {
 
 ---
 
-### Q3 ★★★ — What's the output?
+### Q3 ★★ — What's the output?
 
 ```java
+public class Test {
+    static {
+        System.out.println("Static block");
+    }
+
+    {
+        System.out.println("Instance block");
+    }
+
+    public Test() {
+        System.out.println("Constructor");
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Main");
+        new Test();
+        new Test();
+    }
+}
+```
+
+---
+
+### Q4 ★★★ — What's the output?
+
+```java
+// assume separate files
 public class Parent {
     public Parent() {
         print();
@@ -67,7 +94,7 @@ public class Child extends Parent {
 
 ---
 
-### Q4 ★★ — What's the output?
+### Q5 ★★ — What's the output?
 
 ```java
 public class Test {
@@ -84,7 +111,7 @@ public class Test {
 
 ---
 
-### Q5 ★★★ — What's the output?
+### Q6 ★★★ — What's the output?
 
 ```java
 public class Test {
@@ -105,7 +132,7 @@ public class Test {
 
 ---
 
-### Q6 ★★ — What's the output? Does Line A compile?
+### Q7 ★★ — What's the output? Does Line A compile?
 
 ```java
 public class Test {
@@ -126,7 +153,7 @@ public class Test {
 
 ---
 
-### Q7 ★★ — What's the output?
+### Q8 ★★ — What's the output?
 
 ```java
 public class Test {
@@ -147,7 +174,7 @@ public class Test {
 
 ---
 
-### Q8 ★★ — What's the output?
+### Q9 ★★ — What's the output?
 
 ```java
 public class Test {
@@ -170,7 +197,7 @@ Will this compile? What's the output? Why do Lines A and C fail to compile if un
 
 ---
 
-### Q9 ★★ — What's the output?
+### Q10 ★★ — What's the output?
 
 ```java
 public class Test {
@@ -189,9 +216,10 @@ public class Test {
 
 ---
 
-### Q10 ★★ — Can you override a static method? What about hiding? What's the output?
+### Q11 ★★ — Can you override a static method? What about hiding? What's the output?
 
 ```java
+// assume separate files
 public class Parent {
     public static void greet() {
         System.out.println("Hello from Parent");
@@ -212,11 +240,11 @@ public class Child extends Parent {
 
 ---
 
-### Q11 ★★ — Why must you override `hashCode()` when you override `equals()`? What breaks if you don't?
+### Q12 ★★ — Why must you override `hashCode()` when you override `equals()`? What breaks if you don't?
 
 ---
 
-### Q12 ★★ — What's the output?
+### Q13 ★★ — What's the output?
 
 ```java
 public class Test {
@@ -234,7 +262,7 @@ public class Test {
 
 ---
 
-### Q13 ★★★ — What's the output?
+### Q14 ★★★ — What's the output?
 
 ```java
 public class Test {
@@ -254,11 +282,11 @@ public class Test {
 
 ---
 
-### Q14 ★★ — Compare abstract classes and interfaces in Java 8+. When would you choose one over the other?
+### Q15 ★★ — Compare abstract classes and interfaces in Java 8+. When would you choose one over the other?
 
 ---
 
-### Q15 ★★ — What's the output?
+### Q16 ★★ — What's the output?
 
 ```java
 public class Test {
@@ -283,7 +311,7 @@ public class Test {
 
 ---
 
-### Q16 ★★★ — What's the output?
+### Q17 ★★★ — What's the output?
 
 ```java
 public class Test {
@@ -310,7 +338,7 @@ What if the `print(int)` method is removed? And then if `print(long)` is also re
 
 ---
 
-### Q17 ★★ — What's the output?
+### Q18 ★★ — What's the output?
 
 ```java
 public class Test {
@@ -327,7 +355,7 @@ public class Test {
 
 ---
 
-### Q18 ★★★ — Does this compile? What's the output? Why is no `default` branch required in the switch?
+### Q19 ★★★ — Does this compile? What's the output? Why is no `default` branch required in the switch?
 
 ```java
 sealed interface Shape permits Circle, Square {}
@@ -354,7 +382,7 @@ Can Line A be uncommented?
 
 ---
 
-### Q19 ★★ — What's the output?
+### Q20 ★★ — What's the output?
 
 ```java
 public class Test {
@@ -372,7 +400,7 @@ public class Test {
 
 ---
 
-### Q20 ★★ — What's the output?
+### Q21 ★★ — What's the output?
 
 ```java
 enum Color {
@@ -392,13 +420,14 @@ public class Test {
 
 ---
 
-### Q21 ★★ — Can an enum implement an interface? Can it have abstract methods? Give an example.
+### Q22 ★★ — Can an enum implement an interface? Can it have abstract methods? Give an example.
 
 ---
 
-### Q22 ★★ — What's the output?
+### Q23 ★★ — What's the output?
 
 ```java
+// assume separate files
 public class Base {
     public Number getValue() {
         return 42;
@@ -422,7 +451,7 @@ Why does this compile?
 
 ---
 
-### Q23 ★★★ — Does this compile? If so, what's the output?
+### Q24 ★★★ — Does this compile? If so, what's the output?
 
 ```java
 interface Greeting {
@@ -454,7 +483,7 @@ What happens if `Test` does not extend `Base`?
 
 ---
 
-### Q24 ★★★ — What's the output? What happens if Line A is uncommented?
+### Q25 ★★★ — What's the output? What happens if Line A is uncommented?
 
 ```java
 import java.util.function.*;
@@ -479,7 +508,7 @@ public class Test {
 
 ---
 
-### Q25 ★★★ — What's the output? What happens if Line A is uncommented?
+### Q26 ★★★ — What's the output? What happens if Line A is uncommented?
 
 ```java
 import java.util.*;
@@ -506,7 +535,7 @@ public class Test {
 
 ---
 
-### Q26 ★★ — What's the output? Do Lines A and B compile?
+### Q27 ★★ — What's the output? Do Lines A and B compile?
 
 ```java
 public class Test {
@@ -526,32 +555,6 @@ public class Test {
         System.out.println(p1.hashCode() == p2.hashCode());
         System.out.println(p1);
         // p1.x = 10;  // Line B
-    }
-}
-```
-
----
-
-### Q27 ★★ — What's the output?
-
-```java
-public class Test {
-    static {
-        System.out.println("Static block");
-    }
-
-    {
-        System.out.println("Instance block");
-    }
-
-    public Test() {
-        System.out.println("Constructor");
-    }
-
-    public static void main(String[] args) {
-        System.out.println("Main");
-        new Test();
-        new Test();
     }
 }
 ```
