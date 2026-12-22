@@ -598,3 +598,52 @@ Does this compile? What happens at runtime?
 ---
 
 ### Q30 ★★★ — What are the methods defined in `java.lang.Object`? Which ones are `final`? Why does `clone()` have `protected` access?
+
+---
+
+### Q31 ★★★ — Reflection -- risks, encapsulation bypass, and performance
+
+Given this code that uses reflection to call a private method:
+
+```java
+public class Secret {
+    private String getSecret() {
+        return "top-secret-value";
+    }
+}
+
+public class ReflectionDemo {
+    public static void main(String[] args) throws Exception {
+        Secret obj = new Secret();
+        Method m = Secret.class.getDeclaredMethod("getSecret");
+        m.setAccessible(true);
+        String value = (String) m.invoke(obj);
+        System.out.println(value);
+    }
+}
+```
+
+1. What are the risks of using reflection like this?
+2. How does `setAccessible(true)` bypass encapsulation? What does it
+   actually do at the JVM level?
+3. How does the Java Platform Module System (JPMS, Java 9+) change
+   the behavior of this code? What is `--add-opens` and when would
+   you use it?
+4. What is the performance cost of reflective invocation vs direct
+   method calls? How can you mitigate it?
+
+---
+
+### Q32 ★★ — Custom Annotations -- write a @Retry annotation
+
+Write a custom `@Retry` annotation with `maxAttempts` and `delay`
+parameters. Answer:
+
+1. What `@Retention` and `@Target` do you need, and why?
+2. What is the difference between `RetentionPolicy.SOURCE`,
+   `RetentionPolicy.CLASS`, and `RetentionPolicy.RUNTIME`?
+3. Show how Spring AOP (or a plain `InvocationHandler` proxy) would
+   process this annotation at runtime to automatically retry a method
+   on failure.
+4. Can annotation values be determined at runtime (e.g., from a config
+   file)? Why or why not?
