@@ -14,6 +14,7 @@ async function boot() {
   if (!r.ok) throw new Error('Could not load question index.');
   idx = await r.json();
   byId = new Map(idx.items.map((i) => [i.id, i]));
+  if (!idx.tracks.some((t) => t.id === store.settings.track)) store.setSettings({ track: idx.tracks[0].id });
   orderInSection = new Map();
   for (const s of idx.sections) orderInSection.set(s.id, idx.items.filter((i) => i.section === s.id).map((i) => i.id));
 }
