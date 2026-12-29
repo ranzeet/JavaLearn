@@ -1,6 +1,6 @@
 {
  "version": 1,
- "hash": "487fd99f15",
+ "hash": "e94ff3a473",
  "total": 211,
  "sections": [
   {
@@ -526,6 +526,7 @@
    "section": "core-java",
    "n": 1,
    "title": "Integer Cache Gotcha",
+   "heading": "What's the output?",
    "difficulty": 2,
    "group": null
   },
@@ -534,6 +535,7 @@
    "section": "core-java",
    "n": 2,
    "title": "String Pool and intern()",
+   "heading": "What's the output?",
    "difficulty": 2,
    "group": null
   },
@@ -542,6 +544,7 @@
    "section": "core-java",
    "n": 3,
    "title": "Initialization Order",
+   "heading": "What's the output?",
    "difficulty": 2,
    "group": null
   },
@@ -550,6 +553,7 @@
    "section": "core-java",
    "n": 4,
    "title": "Constructor Calls Overridden Method",
+   "heading": "What's the output?",
    "difficulty": 3,
    "group": null
   },
@@ -558,6 +562,7 @@
    "section": "core-java",
    "n": 5,
    "title": "finally Runs Even After return",
+   "heading": "What's the output?",
    "difficulty": 2,
    "group": null
   },
@@ -566,6 +571,7 @@
    "section": "core-java",
    "n": 6,
    "title": "finally Modifies a Primitive After return",
+   "heading": "What's the output?",
    "difficulty": 3,
    "group": null
   },
@@ -574,6 +580,7 @@
    "section": "core-java",
    "n": 7,
    "title": "Pattern Matching instanceof (Java 16+)",
+   "heading": "What's the output? Does Line A compile?",
    "difficulty": 2,
    "group": null
   },
@@ -582,6 +589,7 @@
    "section": "core-java",
    "n": 8,
    "title": "Swap Doesn't Work",
+   "heading": "What's the output?",
    "difficulty": 2,
    "group": null
   },
@@ -590,6 +598,7 @@
    "section": "core-java",
    "n": 9,
    "title": "Implicit Casting with Compound Assignment",
+   "heading": "What's the output?",
    "difficulty": 2,
    "group": null
   },
@@ -598,6 +607,7 @@
    "section": "core-java",
    "n": 10,
    "title": "equals() and Reference Equality with Mixed Types",
+   "heading": "What's the output?",
    "difficulty": 2,
    "group": null
   },
@@ -606,6 +616,7 @@
    "section": "core-java",
    "n": 11,
    "title": "Static Method Hiding",
+   "heading": "Can you override a static method? What about hiding? What's the output?",
    "difficulty": 2,
    "group": null
   },
@@ -614,6 +625,7 @@
    "section": "core-java",
    "n": 12,
    "title": "hashCode/equals Contract",
+   "heading": "Why must you override hashCode() when you override equals()? What breaks if you don't?",
    "difficulty": 2,
    "group": null
   },
@@ -622,6 +634,7 @@
    "section": "core-java",
    "n": 13,
    "title": "StringBuilder Doesn't Override equals()",
+   "heading": "What's the output?",
    "difficulty": 2,
    "group": null
   },
@@ -630,6 +643,7 @@
    "section": "core-java",
    "n": 14,
    "title": "Exception Swallowed by finally",
+   "heading": "What's the output?",
    "difficulty": 3,
    "group": null
   },
@@ -638,6 +652,7 @@
    "section": "core-java",
    "n": 15,
    "title": "Abstract Class vs Interface (Java 8+)",
+   "heading": "Compare abstract classes and interfaces in Java 8+. When would you choose one over the other?",
    "difficulty": 2,
    "group": null
   },
@@ -646,6 +661,7 @@
    "section": "core-java",
    "n": 16,
    "title": "Variable Shadowing",
+   "heading": "What's the output?",
    "difficulty": 2,
    "group": null
   },
@@ -654,6 +670,7 @@
    "section": "core-java",
    "n": 17,
    "title": "Method Overloading Resolution Order",
+   "heading": "What's the output?",
    "difficulty": 3,
    "group": null
   },
@@ -662,6 +679,7 @@
    "section": "core-java",
    "n": 18,
    "title": "final Reference vs final Object",
+   "heading": "What's the output?",
    "difficulty": 2,
    "group": null
   },
@@ -670,6 +688,7 @@
    "section": "core-java",
    "n": 19,
    "title": "Sealed Classes and Exhaustive Pattern Matching (Java 17+/21+)",
+   "heading": "Does this compile? What's the output? Why is no default branch required in the switch?",
    "difficulty": 3,
    "group": null
   },
@@ -678,6 +697,7 @@
    "section": "core-java",
    "n": 20,
    "title": "NaN Weirdness",
+   "heading": "What's the output?",
    "difficulty": 2,
    "group": null
   },
@@ -686,6 +706,7 @@
    "section": "core-java",
    "n": 21,
    "title": "Enum Constructor",
+   "heading": "What's the output?",
    "difficulty": 2,
    "group": null
   },
@@ -694,6 +715,7 @@
    "section": "core-java",
    "n": 22,
    "title": "Advanced Enum Features",
+   "heading": "Can an enum implement an interface? Can it have abstract methods? Give an example.",
    "difficulty": 2,
    "group": null
   },
@@ -702,6 +724,7 @@
    "section": "core-java",
    "n": 23,
    "title": "Covariant Return Types",
+   "heading": "What's the output?",
    "difficulty": 2,
    "group": null
   },
@@ -710,6 +733,7 @@
    "section": "core-java",
    "n": 24,
    "title": "Diamond Problem: \"Class Wins\" Rule",
+   "heading": "Does this compile? If so, what's the output?",
    "difficulty": 3,
    "group": null
   },
@@ -718,6 +742,7 @@
    "section": "core-java",
    "n": 25,
    "title": "Lambdas and Effectively Final Variables",
+   "heading": "What's the output? What happens if Line A is uncommented?",
    "difficulty": 3,
    "group": null
   },
@@ -726,6 +751,7 @@
    "section": "core-java",
    "n": 26,
    "title": "Stream API: Reuse and Lazy Evaluation",
+   "heading": "What's the output? What happens if Line A is uncommented?",
    "difficulty": 3,
    "group": null
   },
@@ -734,6 +760,7 @@
    "section": "core-java",
    "n": 27,
    "title": "Records (Java 16+)",
+   "heading": "What's the output? Do Lines A and B compile?",
    "difficulty": 2,
    "group": null
   },
@@ -742,6 +769,7 @@
    "section": "core-java",
    "n": 28,
    "title": "Try-with-Resources and Suppressed Exceptions",
+   "heading": "What's the output?",
    "difficulty": 3,
    "group": null
   },
@@ -750,6 +778,7 @@
    "section": "core-java",
    "n": 29,
    "title": "Array Covariance",
+   "heading": "What's the output?",
    "difficulty": 2,
    "group": null
   },
@@ -758,6 +787,7 @@
    "section": "core-java",
    "n": 30,
    "title": "Object Class Methods",
+   "heading": "What are the methods defined in java.lang.Object? Which ones are final? Why does clone() have protected access?",
    "difficulty": 3,
    "group": null
   },
@@ -766,6 +796,7 @@
    "section": "core-java",
    "n": 31,
    "title": "Reflection: risks, encapsulation bypass, and performance",
+   "heading": "Reflection -- risks, encapsulation bypass, and performance",
    "difficulty": 3,
    "group": null
   },
@@ -774,6 +805,7 @@
    "section": "core-java",
    "n": 32,
    "title": "Custom Annotations: @Retry",
+   "heading": "Custom Annotations -- write a @Retry annotation",
    "difficulty": 2,
    "group": null
   },
@@ -782,6 +814,7 @@
    "section": "collections-generics",
    "n": 1,
    "title": "ArrayList vs LinkedList: When Does LinkedList Actually Win?",
+   "heading": "ArrayList vs LinkedList: When Does LinkedList Actually Win?",
    "difficulty": 2,
    "group": null
   },
@@ -790,6 +823,7 @@
    "section": "collections-generics",
    "n": 2,
    "title": "HashMap Internals",
+   "heading": "HashMap Internals: What Happens Step-by-Step When You Call put(key, value)?",
    "difficulty": 3,
    "group": null
   },
@@ -798,6 +832,7 @@
    "section": "collections-generics",
    "n": 3,
    "title": "HashMap vs Hashtable vs ConcurrentHashMap",
+   "heading": "HashMap vs Hashtable vs ConcurrentHashMap",
    "difficulty": 2,
    "group": null
   },
@@ -806,6 +841,7 @@
    "section": "collections-generics",
    "n": 4,
    "title": "HashSet's Dirty Secret",
+   "heading": "HashSet's Dirty Secret",
    "difficulty": 1,
    "group": null
   },
@@ -814,6 +850,7 @@
    "section": "collections-generics",
    "n": 5,
    "title": "TreeMap vs LinkedHashMap",
+   "heading": "TreeMap vs LinkedHashMap: Ordered, But How?",
    "difficulty": 1,
    "group": null
   },
@@ -822,6 +859,7 @@
    "section": "collections-generics",
    "n": 6,
    "title": "Fail-Fast vs Fail-Safe Iterators",
+   "heading": "Fail-Fast vs Fail-Safe Iterators",
    "difficulty": 2,
    "group": null
   },
@@ -830,6 +868,7 @@
    "section": "collections-generics",
    "n": 7,
    "title": "Comparable vs Comparator",
+   "heading": "Comparable vs Comparator: The Subtle Contract",
    "difficulty": 2,
    "group": null
   },
@@ -838,6 +877,7 @@
    "section": "collections-generics",
    "n": 8,
    "title": "Type Erasure",
+   "heading": "Type Erasure: What Does the Compiler Actually Do?",
    "difficulty": 3,
    "group": null
   },
@@ -846,6 +886,7 @@
    "section": "collections-generics",
    "n": 9,
    "title": "Wildcards and PECS",
+   "heading": "Wildcards and PECS: Producer Extends, Consumer Super",
    "difficulty": 3,
    "group": null
   },
@@ -854,6 +895,7 @@
    "section": "collections-generics",
    "n": 10,
    "title": "Unmodifiable Lists: Three Ways, Three Traps",
+   "heading": "Unmodifiable Lists: Three Ways, Three Traps",
    "difficulty": 2,
    "group": null
   },
@@ -862,6 +904,7 @@
    "section": "collections-generics",
    "n": 11,
    "title": "The equals/hashCode Catastrophe",
+   "heading": "The equals/hashCode Catastrophe",
    "difficulty": 3,
    "group": null
   },
@@ -870,6 +913,7 @@
    "section": "collections-generics",
    "n": 12,
    "title": "PriorityQueue Behavior",
+   "heading": "PriorityQueue: Not What You Expect",
    "difficulty": 2,
    "group": null
   },
@@ -878,6 +922,7 @@
    "section": "collections-generics",
    "n": 13,
    "title": "EnumSet and EnumMap",
+   "heading": "EnumSet and EnumMap: The Hidden Performance Gems",
    "difficulty": 2,
    "group": null
   },
@@ -886,6 +931,7 @@
    "section": "collections-generics",
    "n": 14,
    "title": "Stream API Gotchas",
+   "heading": "Stream API Gotchas",
    "difficulty": 2,
    "group": null
   },
@@ -894,6 +940,7 @@
    "section": "collections-generics",
    "n": 15,
    "title": "ConcurrentModificationException: The One That Doesn't Throw",
+   "heading": "ConcurrentModificationException: The One That Doesn't Throw",
    "difficulty": 3,
    "group": null
   },
@@ -902,6 +949,7 @@
    "section": "collections-generics",
    "n": 16,
    "title": "WeakHashMap: The Self-Cleaning Map",
+   "heading": "WeakHashMap: The Self-Cleaning Map",
    "difficulty": 2,
    "group": null
   },
@@ -910,6 +958,7 @@
    "section": "collections-generics",
    "n": 17,
    "title": "ArrayDeque vs LinkedList as Queue/Stack",
+   "heading": "ArrayDeque vs LinkedList as Queue/Stack",
    "difficulty": 2,
    "group": null
   },
@@ -918,6 +967,7 @@
    "section": "collections-generics",
    "n": 18,
    "title": "Stream Collectors: groupingBy, partitioningBy, and toUnmodifiableList Gotchas",
+   "heading": "Stream Collectors: groupingBy, partitioningBy, and toUnmodifiableList Gotchas",
    "difficulty": 3,
    "group": null
   },
@@ -926,6 +976,7 @@
    "section": "collections-generics",
    "n": 19,
    "title": "BlockingQueue: Producer-Consumer with put/take",
+   "heading": "BlockingQueue: Producer-Consumer with put/take",
    "difficulty": 3,
    "group": null
   },
@@ -934,6 +985,7 @@
    "section": "collections-generics",
    "n": 20,
    "title": "NavigableMap and NavigableSet: Floor, Ceiling, and Subset Views",
+   "heading": "NavigableMap and NavigableSet: Floor, Ceiling, and Subset Views",
    "difficulty": 2,
    "group": null
   },
@@ -942,6 +994,7 @@
    "section": "concurrency",
    "n": 1,
    "title": "Thread vs Runnable vs Callable",
+   "heading": "Thread vs Runnable vs Callable",
    "difficulty": 1,
    "group": null
   },
@@ -950,6 +1003,7 @@
    "section": "concurrency",
    "n": 2,
    "title": "synchronized -- Method vs Block, Class-Level vs Object-Level Locking",
+   "heading": "synchronized -- Method vs Block, Class-Level vs Object-Level Locking",
    "difficulty": 2,
    "group": null
   },
@@ -958,6 +1012,7 @@
    "section": "concurrency",
    "n": 3,
    "title": "volatile -- What It Guarantees and What It DOESN'T",
+   "heading": "volatile -- What It Guarantees and What It DOESN'T",
    "difficulty": 2,
    "group": null
   },
@@ -966,6 +1021,7 @@
    "section": "concurrency",
    "n": 4,
    "title": "wait()/notify()/notifyAll() -- Why Inside synchronized?",
+   "heading": "wait()/notify()/notifyAll() -- Why Inside synchronized?",
    "difficulty": 2,
    "group": null
   },
@@ -974,6 +1030,7 @@
    "section": "concurrency",
    "n": 5,
    "title": "Thread Lifecycle and States",
+   "heading": "Thread Lifecycle and States",
    "difficulty": 1,
    "group": null
   },
@@ -982,6 +1039,7 @@
    "section": "concurrency",
    "n": 6,
    "title": "Deadlock, Livelock, Starvation",
+   "heading": "Deadlock, Livelock, Starvation",
    "difficulty": 3,
    "group": null
   },
@@ -990,6 +1048,7 @@
    "section": "concurrency",
    "n": 7,
    "title": "ThreadLocal -- Use Cases and Memory Leak Risks",
+   "heading": "ThreadLocal -- Use Cases and Memory Leak Risks",
    "difficulty": 2,
    "group": null
   },
@@ -998,6 +1057,7 @@
    "section": "concurrency",
    "n": 8,
    "title": "CompletableFuture Thread Ambiguity and Future Exception Handling",
+   "heading": "CompletableFuture Thread Ambiguity and Future Exception Handling",
    "difficulty": 2,
    "group": null
   },
@@ -1006,6 +1066,7 @@
    "section": "concurrency",
    "n": 9,
    "title": "ReentrantLock vs synchronized",
+   "heading": "ReentrantLock vs synchronized",
    "difficulty": 2,
    "group": null
   },
@@ -1014,6 +1075,7 @@
    "section": "concurrency",
    "n": 10,
    "title": "CountDownLatch, CyclicBarrier, Semaphore",
+   "heading": "CountDownLatch, CyclicBarrier, Semaphore",
    "difficulty": 2,
    "group": null
   },
@@ -1022,6 +1084,7 @@
    "section": "concurrency",
    "n": 11,
    "title": "Atomic Classes and CAS",
+   "heading": "Atomic Classes and CAS",
    "difficulty": 3,
    "group": null
   },
@@ -1030,6 +1093,7 @@
    "section": "concurrency",
    "n": 12,
    "title": "Happens-Before Relationship",
+   "heading": "Happens-Before Relationship",
    "difficulty": 3,
    "group": null
   },
@@ -1038,6 +1102,7 @@
    "section": "concurrency",
    "n": 13,
    "title": "Producer-Consumer Problem",
+   "heading": "Producer-Consumer Problem",
    "difficulty": 2,
    "group": null
   },
@@ -1046,6 +1111,7 @@
    "section": "concurrency",
    "n": 14,
    "title": "Thread Safety of Collections",
+   "heading": "Thread Safety of Collections",
    "difficulty": 2,
    "group": null
   },
@@ -1054,6 +1120,7 @@
    "section": "concurrency",
    "n": 15,
    "title": "Fork/Join Framework",
+   "heading": "Fork/Join Framework",
    "difficulty": 3,
    "group": null
   },
@@ -1062,6 +1129,7 @@
    "section": "concurrency",
    "n": 16,
    "title": "Virtual Threads (Java 21)",
+   "heading": "Virtual Threads (Java 21)",
    "difficulty": 2,
    "group": null
   },
@@ -1070,6 +1138,7 @@
    "section": "concurrency",
    "n": 17,
    "title": "StampedLock -- Optimistic Read Pattern",
+   "heading": "StampedLock -- Optimistic Read Pattern",
    "difficulty": 3,
    "group": null
   },
@@ -1078,6 +1147,7 @@
    "section": "concurrency",
    "n": 18,
    "title": "CompletableFuture Composition -- thenCompose vs thenApply",
+   "heading": "CompletableFuture Composition -- thenCompose vs thenApply",
    "difficulty": 2,
    "group": null
   },
@@ -1086,6 +1156,7 @@
    "section": "concurrency",
    "n": 19,
    "title": "Safe Publication",
+   "heading": "Safe Publication",
    "difficulty": 2,
    "group": null
   },
@@ -1094,6 +1165,7 @@
    "section": "concurrency",
    "n": 20,
    "title": "Structured Concurrency (Java 21 Preview)",
+   "heading": "Structured Concurrency (Java 21 Preview)",
    "difficulty": 3,
    "group": null
   },
@@ -1102,6 +1174,7 @@
    "section": "jvm-internals",
    "n": 1,
    "title": "JVM Architecture -- Three Subsystems",
+   "heading": "Describe the high-level architecture of the JVM. What are the three main subsystems and how do they interact? Given the following program, trace which subsystem handles each step from class file to execution:",
    "difficulty": 2,
    "group": null
   },
@@ -1110,6 +1183,7 @@
    "section": "jvm-internals",
    "n": 2,
    "title": "JVM Memory Layout",
+   "heading": "Explain the JVM memory layout. Given this code, draw what is on the Heap versus the Stack when execution reaches the line marked // HERE:",
    "difficulty": 2,
    "group": null
   },
@@ -1118,6 +1192,7 @@
    "section": "jvm-internals",
    "n": 3,
    "title": "GC Roots and Live Object Identification",
+   "heading": "Walk through what happens when a GC cycle identifies live objects. What qualifies as a GC root? After line 8 below, which objects are eligible for garbage collection and why?",
    "difficulty": 3,
    "group": null
   },
@@ -1126,6 +1201,7 @@
    "section": "jvm-internals",
    "n": 4,
    "title": "ClassLoader Delegation Model",
+   "heading": "Explain the ClassLoader delegation model. Study the code below and answer: which ClassLoader loads each class, and what happens if MyClassLoader tries to load its own version of java.lang.String?",
    "difficulty": 2,
    "group": null
   },
@@ -1134,6 +1210,7 @@
    "section": "jvm-internals",
    "n": 5,
    "title": "Class Loading Process: Loading, Linking, Initialization",
+   "heading": "What are the three phases of class loading (Loading, Linking, Initialization)? During Linking, what happens in Verification, Preparation, and Resolution? Look at this code -- explain why Config is loaded but never initialized:",
    "difficulty": 3,
    "group": null
   },
@@ -1142,6 +1219,7 @@
    "section": "jvm-internals",
    "n": 6,
    "title": "Tiered Compilation and JIT (C1, C2)",
+   "heading": "Explain tiered compilation in HotSpot. What do C1 and C2 compilers each optimize for, what are the five compilation tiers, and how does the JVM decide to promote a method from interpreted to compiled? Given this code, predict the compilation progression:",
    "difficulty": 3,
    "group": null
   },
@@ -1150,6 +1228,7 @@
    "section": "jvm-internals",
    "n": 7,
    "title": "String Pool Location Across Java Versions",
+   "heading": "Where does the String pool live in Java 6, Java 7, and Java 8+? What practical problems did the old location cause? Predict the output of each comparison below and explain why:",
    "difficulty": 2,
    "group": null
   },
@@ -1158,6 +1237,7 @@
    "section": "jvm-internals",
    "n": 8,
    "title": "PermGen vs Metaspace",
+   "heading": "What is the difference between PermGen and Metaspace? Why was PermGen removed, and can Metaspace still run out of memory? What happens when this code runs in a loop inside an application server with hot-deploy:",
    "difficulty": 2,
    "group": null
   },
@@ -1166,6 +1246,7 @@
    "section": "jvm-internals",
    "n": 9,
    "title": "Memory Leaks in Java",
+   "heading": "Java has garbage collection, yet memory leaks still occur. Look at this cache implementation and identify why it leaks. Then describe two more distinct patterns that cause memory leaks in long-running applications:",
    "difficulty": 3,
    "group": null
   },
@@ -1174,6 +1255,7 @@
    "section": "jvm-internals",
    "n": 10,
    "title": "JVM Tuning Flags and Diagnosis",
+   "heading": "You inherit a Java service that suffers frequent Full GC pauses averaging 3 seconds. The current flags are:",
    "difficulty": 2,
    "group": null
   },
@@ -1182,6 +1264,7 @@
    "section": "jvm-internals",
    "n": 11,
    "title": "JVM Safepoints",
+   "heading": "What are JVM safepoints? When does the JVM need to reach a safepoint, and what are common causes of long \"time to safepoint\" pauses? Consider this code -- why might it prevent the JVM from reaching a safepoint promptly?",
    "difficulty": 3,
    "group": null
   },
@@ -1190,6 +1273,7 @@
    "section": "jvm-internals",
    "n": 12,
    "title": "Escape Analysis and Stack Allocation",
+   "heading": "What is Escape Analysis and when does the JVM skip heap allocation? In the code below, which objects are candidates for scalar replacement and which must be heap-allocated? Explain your reasoning:",
    "difficulty": 3,
    "group": null
   },
@@ -1198,6 +1282,7 @@
    "section": "jvm-internals",
    "n": 13,
    "title": "Compressed Oops (Ordinary Object Pointers)",
+   "heading": "What are Compressed Oops (Ordinary Object Pointers)? Why does the JVM use them by default, and at what heap size do they stop working? What is the practical consequence of increasing your heap from 31 GB to 33 GB in terms of actual usable memory?",
    "difficulty": 2,
    "group": null
   },
@@ -1206,6 +1291,7 @@
    "section": "jvm-internals",
    "n": 14,
    "title": "String Deduplication (G1 GC)",
+   "heading": "How does G1 GC's String Deduplication (-XX:+UseStringDeduplication) work? When is it useful versus wasteful? Consider this scenario:",
    "difficulty": 2,
    "group": null
   },
@@ -1214,6 +1300,7 @@
    "section": "jvm-internals",
    "n": 15,
    "title": "What Happens When You Run java MyClass",
+   "heading": "What happens when you run java MyClass from the command line? Trace the complete JVM startup sequence from the OS process creation to the first line of main() executing, covering: JVM bootstrap, classloading, bytecode verification, linking, initialization, interpreter startup, and JIT compilation. Use this program as a concrete example:",
    "difficulty": 3,
    "group": null
   },
@@ -1222,6 +1309,7 @@
    "section": "design-patterns",
    "n": 1,
    "title": "Singleton: Thread-Safe Implementations",
+   "heading": "Singleton: Thread-Safe Implementations",
    "difficulty": 3,
    "group": null
   },
@@ -1230,6 +1318,7 @@
    "section": "design-patterns",
    "n": 2,
    "title": "Factory Method vs Abstract Factory vs Builder",
+   "heading": "Factory Method vs Abstract Factory vs Builder",
    "difficulty": 2,
    "group": null
   },
@@ -1238,6 +1327,7 @@
    "section": "design-patterns",
    "n": 3,
    "title": "Strategy vs State",
+   "heading": "Strategy vs State",
    "difficulty": 2,
    "group": null
   },
@@ -1246,6 +1336,7 @@
    "section": "design-patterns",
    "n": 4,
    "title": "Observer Pattern and Java's Built-In Mechanisms",
+   "heading": "Observer Pattern and Java's Built-In Mechanisms",
    "difficulty": 2,
    "group": null
   },
@@ -1254,6 +1345,7 @@
    "section": "design-patterns",
    "n": 5,
    "title": "Decorator vs Proxy",
+   "heading": "Decorator vs Proxy",
    "difficulty": 3,
    "group": null
   },
@@ -1262,6 +1354,7 @@
    "section": "design-patterns",
    "n": 6,
    "title": "Template Method vs Strategy",
+   "heading": "Template Method vs Strategy",
    "difficulty": 2,
    "group": null
   },
@@ -1270,6 +1363,7 @@
    "section": "design-patterns",
    "n": 7,
    "title": "Adapter vs Facade vs Bridge",
+   "heading": "Adapter vs Facade vs Bridge",
    "difficulty": 2,
    "group": null
   },
@@ -1278,6 +1372,7 @@
    "section": "design-patterns",
    "n": 8,
    "title": "Dependency Injection",
+   "heading": "Dependency Injection",
    "difficulty": 1,
    "group": null
   },
@@ -1286,6 +1381,7 @@
    "section": "design-patterns",
    "n": 9,
    "title": "Immutable Object Pattern",
+   "heading": "Immutable Object Pattern",
    "difficulty": 2,
    "group": null
   },
@@ -1294,6 +1390,7 @@
    "section": "design-patterns",
    "n": 10,
    "title": "SOLID Principles -- Real-World Violations",
+   "heading": "SOLID Principles -- Real-World Violations",
    "difficulty": 3,
    "group": null
   },
@@ -1302,6 +1399,7 @@
    "section": "design-patterns",
    "n": 11,
    "title": "Iterator Pattern",
+   "heading": "Iterator Pattern",
    "difficulty": 2,
    "group": null
   },
@@ -1310,6 +1408,7 @@
    "section": "design-patterns",
    "n": 12,
    "title": "Command Pattern",
+   "heading": "Command Pattern",
    "difficulty": 2,
    "group": null
   },
@@ -1318,6 +1417,7 @@
    "section": "design-patterns",
    "n": 13,
    "title": "Chain of Responsibility",
+   "heading": "Chain of Responsibility",
    "difficulty": 3,
    "group": null
   },
@@ -1326,6 +1426,7 @@
    "section": "design-patterns",
    "n": 14,
    "title": "Builder vs Constructor Telescoping",
+   "heading": "Builder vs Constructor Telescoping",
    "difficulty": 2,
    "group": null
   },
@@ -1334,6 +1435,7 @@
    "section": "design-patterns",
    "n": 15,
    "title": "Java Stream API: Which Design Patterns?",
+   "heading": "Java Stream API: Which Design Patterns?",
    "difficulty": 3,
    "group": null
   },
@@ -1342,6 +1444,7 @@
    "section": "networking-os-web",
    "n": 1,
    "title": "TCP vs UDP -- beyond \"reliable vs unreliable\"",
+   "heading": "TCP vs UDP -- beyond \"reliable vs unreliable\"",
    "difficulty": 2,
    "group": "NETWORKING"
   },
@@ -1350,6 +1453,7 @@
    "section": "networking-os-web",
    "n": 2,
    "title": "TCP three-way handshake",
+   "heading": "TCP three-way handshake -- what happens at each step and why",
    "difficulty": 2,
    "group": "NETWORKING"
   },
@@ -1358,6 +1462,7 @@
    "section": "networking-os-web",
    "n": 3,
    "title": "HTTP/1.1 vs HTTP/2 vs HTTP/3",
+   "heading": "HTTP/1.1 vs HTTP/2 vs HTTP/3 -- key differences",
    "difficulty": 3,
    "group": "NETWORKING"
   },
@@ -1366,6 +1471,7 @@
    "section": "networking-os-web",
    "n": 4,
    "title": "DNS resolution process",
+   "heading": "DNS resolution process -- recursive vs iterative",
    "difficulty": 2,
    "group": "NETWORKING"
   },
@@ -1374,6 +1480,7 @@
    "section": "networking-os-web",
    "n": 5,
    "title": "What happens when you type a URL and press Enter",
+   "heading": "What happens when you type a URL in the browser and press Enter?",
    "difficulty": 3,
    "group": "NETWORKING"
   },
@@ -1382,6 +1489,7 @@
    "section": "networking-os-web",
    "n": 6,
    "title": "Process vs Thread at the OS level",
+   "heading": "Process vs Thread at the OS level",
    "difficulty": 1,
    "group": "OPERATING SYSTEMS"
   },
@@ -1390,6 +1498,7 @@
    "section": "networking-os-web",
    "n": 7,
    "title": "Context switching -- what actually happens",
+   "heading": "Context switching -- what actually happens",
    "difficulty": 2,
    "group": "OPERATING SYSTEMS"
   },
@@ -1398,6 +1507,7 @@
    "section": "networking-os-web",
    "n": 8,
    "title": "Virtual memory, paging, and page faults",
+   "heading": "Virtual memory, paging, and page faults",
    "difficulty": 3,
    "group": "OPERATING SYSTEMS"
   },
@@ -1406,6 +1516,7 @@
    "section": "networking-os-web",
    "n": 9,
    "title": "Mutex vs Semaphore at the OS level",
+   "heading": "Mutex vs Semaphore at the OS level",
    "difficulty": 2,
    "group": "OPERATING SYSTEMS"
   },
@@ -1414,6 +1525,7 @@
    "section": "networking-os-web",
    "n": 10,
    "title": "Deadlock conditions -- the four Coffman conditions",
+   "heading": "Deadlock conditions -- the four Coffman conditions",
    "difficulty": 2,
    "group": "OPERATING SYSTEMS"
   },
@@ -1422,6 +1534,7 @@
    "section": "networking-os-web",
    "n": 11,
    "title": "REST constraints -- all six",
+   "heading": "REST constraints -- can you name all six?",
    "difficulty": 2,
    "group": "WEB"
   },
@@ -1430,6 +1543,7 @@
    "section": "networking-os-web",
    "n": 12,
    "title": "HTTP methods: PUT vs PATCH, POST vs PUT",
+   "heading": "HTTP methods: PUT vs PATCH, POST vs PUT",
    "difficulty": 2,
    "group": "WEB"
   },
@@ -1438,6 +1552,7 @@
    "section": "networking-os-web",
    "n": 13,
    "title": "HTTP status codes -- 401 vs 403, 301 vs 302",
+   "heading": "HTTP status codes -- when to use 401 vs 403, 301 vs 302",
    "difficulty": 2,
    "group": "WEB"
   },
@@ -1446,6 +1561,7 @@
    "section": "networking-os-web",
    "n": 14,
    "title": "Cookies, Sessions, and JWTs -- how they relate and differ",
+   "heading": "Cookies, Sessions, and JWTs -- how they relate and differ",
    "difficulty": 3,
    "group": "WEB"
   },
@@ -1454,6 +1570,7 @@
    "section": "networking-os-web",
    "n": 15,
    "title": "CORS -- what problem does it solve and how",
+   "heading": "CORS -- what problem does it solve and how",
    "difficulty": 2,
    "group": "WEB"
   },
@@ -1462,6 +1579,7 @@
    "section": "networking-os-web",
    "n": 16,
    "title": "TLS/SSL handshake -- step by step",
+   "heading": "TLS/SSL handshake -- step by step",
    "difficulty": 3,
    "group": "WEB"
   },
@@ -1470,6 +1588,7 @@
    "section": "networking-os-web",
    "n": 17,
    "title": "WebSocket vs SSE vs long polling",
+   "heading": "WebSocket vs SSE vs long polling -- real-time communication",
    "difficulty": 3,
    "group": "WEB"
   },
@@ -1478,6 +1597,7 @@
    "section": "networking-os-web",
    "n": 18,
    "title": "REST vs gRPC vs GraphQL -- trade-offs",
+   "heading": "REST vs gRPC vs GraphQL -- trade-offs",
    "difficulty": 3,
    "group": "WEB"
   },
@@ -1486,6 +1606,7 @@
    "section": "networking-os-web",
    "n": 19,
    "title": "Connection pooling (HTTP and database) -- why it matters",
+   "heading": "Connection pooling (HTTP and database) -- why it matters",
    "difficulty": 2,
    "group": "WEB"
   },
@@ -1494,6 +1615,7 @@
    "section": "networking-os-web",
    "n": 20,
    "title": "Non-blocking I/O -- epoll, kqueue, and Java NIO",
+   "heading": "Non-blocking I/O -- epoll, kqueue, and Java NIO",
    "difficulty": 3,
    "group": "WEB"
   },
@@ -1502,6 +1624,7 @@
    "section": "networking-os-web",
    "n": 21,
    "title": "OWASP Top 10 -- spot the vulnerabilities",
+   "heading": "OWASP Top 10 -- spot the vulnerabilities",
    "difficulty": 3,
    "group": "SECURITY"
   },
@@ -1510,6 +1633,7 @@
    "section": "networking-os-web",
    "n": 22,
    "title": "OAuth2 / OpenID Connect -- Authorization Code flow",
+   "heading": "OAuth2 / OpenID Connect -- Authorization Code flow",
    "difficulty": 3,
    "group": "SECURITY"
   },
@@ -1518,6 +1642,7 @@
    "section": "networking-os-web",
    "n": 23,
    "title": "Password storage -- what's wrong with this code?",
+   "heading": "Password storage -- what's wrong with this code?",
    "difficulty": 2,
    "group": "SECURITY"
   },
@@ -1526,6 +1651,7 @@
    "section": "databases",
    "n": 1,
    "title": "ACID Properties",
+   "heading": "ACID Properties",
    "difficulty": 1,
    "group": null
   },
@@ -1534,6 +1660,7 @@
    "section": "databases",
    "n": 2,
    "title": "Transaction Isolation Levels",
+   "heading": "Transaction Isolation Levels",
    "difficulty": 3,
    "group": null
   },
@@ -1542,6 +1669,7 @@
    "section": "databases",
    "n": 3,
    "title": "Indexing: B-Tree vs Hash",
+   "heading": "Indexing: B-Tree vs Hash",
    "difficulty": 2,
    "group": null
   },
@@ -1550,6 +1678,7 @@
    "section": "databases",
    "n": 4,
    "title": "SQL JOIN Types",
+   "heading": "SQL JOIN Types",
    "difficulty": 2,
    "group": null
   },
@@ -1558,6 +1687,7 @@
    "section": "databases",
    "n": 5,
    "title": "The N+1 Query Problem",
+   "heading": "The N+1 Query Problem",
    "difficulty": 2,
    "group": null
   },
@@ -1566,6 +1696,7 @@
    "section": "databases",
    "n": 6,
    "title": "Normalization: 1NF through 3NF",
+   "heading": "Normalization: 1NF through 3NF",
    "difficulty": 2,
    "group": null
   },
@@ -1574,6 +1705,7 @@
    "section": "databases",
    "n": 7,
    "title": "CAP Theorem",
+   "heading": "CAP Theorem",
    "difficulty": 3,
    "group": null
   },
@@ -1582,6 +1714,7 @@
    "section": "databases",
    "n": 8,
    "title": "SQL vs NoSQL",
+   "heading": "SQL vs NoSQL",
    "difficulty": 1,
    "group": null
   },
@@ -1590,6 +1723,7 @@
    "section": "databases",
    "n": 9,
    "title": "Connection Pooling (HikariCP)",
+   "heading": "Connection Pooling (HikariCP)",
    "difficulty": 2,
    "group": null
   },
@@ -1598,6 +1732,7 @@
    "section": "databases",
    "n": 10,
    "title": "Optimistic vs Pessimistic Locking",
+   "heading": "Optimistic vs Pessimistic Locking",
    "difficulty": 3,
    "group": null
   },
@@ -1606,6 +1741,7 @@
    "section": "databases",
    "n": 11,
    "title": "MVCC (Multi-Version Concurrency Control)",
+   "heading": "MVCC (Multi-Version Concurrency Control)",
    "difficulty": 3,
    "group": null
   },
@@ -1614,6 +1750,7 @@
    "section": "databases",
    "n": 12,
    "title": "Query Execution Plans",
+   "heading": "Query Execution Plans",
    "difficulty": 2,
    "group": null
   },
@@ -1622,6 +1759,7 @@
    "section": "databases",
    "n": 13,
    "title": "Composite Indexes and the Leftmost Prefix Rule",
+   "heading": "Composite Indexes and the Leftmost Prefix Rule",
    "difficulty": 2,
    "group": null
   },
@@ -1630,6 +1768,7 @@
    "section": "databases",
    "n": 14,
    "title": "SQL Injection",
+   "heading": "SQL Injection",
    "difficulty": 2,
    "group": null
   },
@@ -1638,6 +1777,7 @@
    "section": "databases",
    "n": 15,
    "title": "Redis as a Cache -- Cache-Aside Pattern",
+   "heading": "Redis as a Cache -- Cache-Aside Pattern",
    "difficulty": 2,
    "group": null
   },
@@ -1646,6 +1786,7 @@
    "section": "spring-framework",
    "n": 1,
    "title": "What problem does Spring's IoC container solve?",
+   "heading": "What concrete problem does Spring's IoC container solve that you *couldn't* solve with plain new and factory methods? Give an example where IoC gives you something factories alone cannot.",
    "difficulty": 2,
    "group": "IoC and Dependency Injection"
   },
@@ -1654,6 +1795,7 @@
    "section": "spring-framework",
    "n": 2,
    "title": "Field vs. constructor vs. setter injection",
+   "heading": "@Autowired can be placed on a field, a setter, or a constructor. Which should you prefer and why? What breaks if you rely exclusively on field injection in a large codebase?",
    "difficulty": 3,
    "group": "IoC and Dependency Injection"
   },
@@ -1662,6 +1804,7 @@
    "section": "spring-framework",
    "n": 3,
    "title": "Complete bean lifecycle",
+   "heading": "What does this bean print during startup and shutdown, and in what order? Where do BeanPostProcessor callbacks fit relative to these methods?",
    "difficulty": 3,
    "group": "Bean Lifecycle and Scopes"
   },
@@ -1670,6 +1813,7 @@
    "section": "spring-framework",
    "n": 4,
    "title": "Bean scopes and the prototype-in-singleton trap",
+   "heading": "Name the two standard bean scopes in Spring (and the four additional web-aware scopes). What happens if you inject a prototype-scoped bean into a singleton-scoped bean without any special handling?",
    "difficulty": 2,
    "group": "Bean Lifecycle and Scopes"
   },
@@ -1678,6 +1822,7 @@
    "section": "spring-framework",
    "n": 5,
    "title": "Fixing the stale prototype problem",
+   "heading": "How would you fix the \"stale prototype inside a singleton\" problem? Describe at least two approaches and explain the trade-offs.",
    "difficulty": 3,
    "group": "Bean Lifecycle and Scopes"
   },
@@ -1686,6 +1831,7 @@
    "section": "spring-framework",
    "n": 6,
    "title": "@Component vs @Service vs @Repository vs @Controller",
+   "heading": "@Component, @Service, @Repository, and @Controller all register a bean. Is there any *functional* difference between them, or are the names purely cosmetic?",
    "difficulty": 1,
    "group": "Stereotype Annotations"
   },
@@ -1694,6 +1840,7 @@
    "section": "spring-framework",
    "n": 7,
    "title": "JDK dynamic proxy vs. CGLIB",
+   "heading": "Spring AOP uses either JDK dynamic proxies or CGLIB proxies. When does it choose each one? What limitation does a JDK dynamic proxy have that CGLIB avoids, and what limitation does CGLIB introduce?",
    "difficulty": 3,
    "group": "Spring AOP and Proxies"
   },
@@ -1702,6 +1849,7 @@
    "section": "spring-framework",
    "n": 8,
    "title": "@Transactional self-invocation bug",
+   "heading": "The developer expects saveOrder to run inside a transaction, but it does not. What is wrong, and how does the proxy-based architecture explain it? Give at least two fixes.",
    "difficulty": 3,
    "group": "Spring AOP and Proxies"
   },
@@ -1710,6 +1858,7 @@
    "section": "spring-framework",
    "n": 9,
    "title": "Rollback behavior with checked exceptions",
+   "heading": "Will this code rollback the database insert when sendConfirmation() throws? Why or why not?",
    "difficulty": 2,
    "group": "@Transactional Deep Dive"
   },
@@ -1718,6 +1867,7 @@
    "section": "spring-framework",
    "n": 10,
    "title": "REQUIRED vs. REQUIRES_NEW vs. NESTED, and isolation levels",
+   "heading": "Explain the difference between REQUIRED, REQUIRES_NEW, and NESTED propagation levels. For each one, describe a concrete scenario where it is the correct choice and a scenario where it causes problems.",
    "difficulty": 3,
    "group": "@Transactional Deep Dive"
   },
@@ -1726,6 +1876,7 @@
    "section": "spring-framework",
    "n": 11,
    "title": "Spring Boot auto-configuration",
+   "heading": "How does Spring Boot's auto-configuration actually work? Trace the journey from @SpringBootApplication down to a conditional bean being registered. What role do spring.factories / AutoConfiguration.imports play?",
    "difficulty": 2,
    "group": "Spring Boot Auto-Configuration"
   },
@@ -1734,6 +1885,7 @@
    "section": "spring-framework",
    "n": 12,
    "title": "Spring Security filter chain",
+   "heading": "Describe what happens to an HTTP request as it passes through the Spring Security filter chain. At what point is authentication performed vs. authorization? Where would you insert a custom filter, and how?",
    "difficulty": 3,
    "group": "Spring Security"
   },
@@ -1742,6 +1894,7 @@
    "section": "spring-framework",
    "n": 13,
    "title": "Spring MVC request lifecycle",
+   "heading": "An HTTP request hits a Spring MVC application. Trace its path from the servlet container through DispatcherServlet, handler mapping, handler adapter, interceptors, controller, view resolver, and back. Where does @RestController short-circuit this flow compared to @Controller?",
    "difficulty": 2,
    "group": "Spring MVC Request Lifecycle"
   },
@@ -1750,6 +1903,7 @@
    "section": "spring-framework",
    "n": 14,
    "title": "@RequestBody vs @RequestParam vs @PathVariable",
+   "heading": "Explain the difference between @RequestBody, @RequestParam, and @PathVariable. When would you use each, and what happens if a @RequestParam is missing from the query string?",
    "difficulty": 1,
    "group": "Spring MVC Request Lifecycle"
   },
@@ -1758,6 +1912,7 @@
    "section": "spring-framework",
    "n": 15,
    "title": "Circular dependencies",
+   "heading": "How does Spring handle circular dependencies between two singleton beans using constructor injection vs. setter/field injection? When does it fail, and why was the \"early reference\" workaround removed by default in recent Spring versions?",
    "difficulty": 2,
    "group": "Profiles, Conditional Beans, Circular Dependencies, and Exception Handling"
   },
@@ -1766,6 +1921,7 @@
    "section": "spring-framework",
    "n": 16,
    "title": "Profiles and conditional beans",
+   "heading": "What are Spring profiles? Give an example of @Conditional bean registration that does *not* use @Profile. When would you prefer @ConditionalOnProperty over @Profile?",
    "difficulty": 2,
    "group": "Profiles, Conditional Beans, Circular Dependencies, and Exception Handling"
   },
@@ -1774,6 +1930,7 @@
    "section": "spring-framework",
    "n": 17,
    "title": "@ControllerAdvice and @ExceptionHandler",
+   "heading": "How do @ControllerAdvice and @ExceptionHandler work together to provide centralized exception handling? What is the resolution order when both a local @ExceptionHandler in a controller and a global one in @ControllerAdvice match the same exception type?",
    "difficulty": 2,
    "group": "Profiles, Conditional Beans, Circular Dependencies, and Exception Handling"
   },
@@ -1782,6 +1939,7 @@
    "section": "spring-framework",
    "n": 18,
    "title": "Spring Data JPA: derived queries, @Query, projections",
+   "heading": "How do Spring Data JPA derived query methods work under the hood? Consider this repository:",
    "difficulty": 2,
    "group": "Spring Data JPA"
   },
@@ -1790,6 +1948,7 @@
    "section": "spring-framework",
    "n": 19,
    "title": "@Cacheable: proxy trap, SpEL keys, eviction",
+   "heading": "How does @Cacheable work in Spring? What is wrong with this code?",
    "difficulty": 2,
    "group": "Caching"
   },
@@ -1798,6 +1957,7 @@
    "section": "spring-framework",
    "n": 20,
    "title": "@Async: proxy trap, executor config, return types",
+   "heading": "The developer expects sendEmail to run on a separate thread, but it runs synchronously. Why?",
    "difficulty": 3,
    "group": "@Async"
   },
@@ -1806,6 +1966,7 @@
    "section": "spring-framework",
    "n": 21,
    "title": "Spring WebFlux: Mono, Flux, and blocking pitfalls",
+   "heading": "What are Mono and Flux in Spring WebFlux, and when would you choose reactive (WebFlux) over servlet-based (Spring MVC)? What is wrong with this reactive endpoint?",
    "difficulty": 2,
    "group": "Spring WebFlux"
   },
@@ -1814,6 +1975,7 @@
    "section": "spring-framework",
    "n": 22,
    "title": "Spring Events: @EventListener vs @TransactionalEventListener",
+   "heading": "How does Spring's event system work? What is the difference between @EventListener and @TransactionalEventListener, and when would you use each?",
    "difficulty": 2,
    "group": "Spring Events"
   },
@@ -1822,6 +1984,7 @@
    "section": "system-design",
    "n": 1,
    "title": "Horizontal vs Vertical Scaling",
+   "heading": "Horizontal vs Vertical Scaling",
    "difficulty": 2,
    "group": null
   },
@@ -1830,6 +1993,7 @@
    "section": "system-design",
    "n": 2,
    "title": "Load Balancing Algorithms",
+   "heading": "Load Balancing Algorithms",
    "difficulty": 2,
    "group": null
   },
@@ -1838,6 +2002,7 @@
    "section": "system-design",
    "n": 3,
    "title": "Caching Strategies",
+   "heading": "Caching Strategies",
    "difficulty": 3,
    "group": null
   },
@@ -1846,6 +2011,7 @@
    "section": "system-design",
    "n": 4,
    "title": "Content Delivery Networks (CDN)",
+   "heading": "Content Delivery Networks (CDN)",
    "difficulty": 1,
    "group": null
   },
@@ -1854,6 +2020,7 @@
    "section": "system-design",
    "n": 5,
    "title": "Message Queues -- Kafka vs RabbitMQ",
+   "heading": "Message Queues -- Kafka vs RabbitMQ",
    "difficulty": 2,
    "group": null
   },
@@ -1862,6 +2029,7 @@
    "section": "system-design",
    "n": 6,
    "title": "Database Sharding",
+   "heading": "Database Sharding",
    "difficulty": 3,
    "group": null
   },
@@ -1870,6 +2038,7 @@
    "section": "system-design",
    "n": 7,
    "title": "Microservices vs Monolith",
+   "heading": "Microservices vs Monolith",
    "difficulty": 2,
    "group": null
   },
@@ -1878,6 +2047,7 @@
    "section": "system-design",
    "n": 8,
    "title": "API Gateway Pattern",
+   "heading": "API Gateway Pattern",
    "difficulty": 2,
    "group": null
   },
@@ -1886,6 +2056,7 @@
    "section": "system-design",
    "n": 9,
    "title": "Rate Limiting Algorithms",
+   "heading": "Rate Limiting Algorithms",
    "difficulty": 2,
    "group": null
   },
@@ -1894,6 +2065,7 @@
    "section": "system-design",
    "n": 10,
    "title": "Eventual Consistency",
+   "heading": "Eventual Consistency",
    "difficulty": 3,
    "group": null
   },
@@ -1902,6 +2074,7 @@
    "section": "system-design",
    "n": 11,
    "title": "Circuit Breaker Pattern",
+   "heading": "Circuit Breaker Pattern",
    "difficulty": 2,
    "group": null
   },
@@ -1910,6 +2083,7 @@
    "section": "system-design",
    "n": 12,
    "title": "CQRS and Event Sourcing",
+   "heading": "CQRS and Event Sourcing",
    "difficulty": 3,
    "group": null
   },
@@ -1918,6 +2092,7 @@
    "section": "system-design",
    "n": 13,
    "title": "Saga Pattern",
+   "heading": "Saga Pattern",
    "difficulty": 3,
    "group": null
   },
@@ -1926,6 +2101,7 @@
    "section": "system-design",
    "n": 14,
    "title": "Idempotency in Distributed Systems",
+   "heading": "Idempotency in Distributed Systems",
    "difficulty": 2,
    "group": null
   },
@@ -1934,6 +2110,7 @@
    "section": "system-design",
    "n": 15,
    "title": "Distributed Tracing",
+   "heading": "Distributed Tracing",
    "difficulty": 2,
    "group": null
   },
@@ -1942,6 +2119,7 @@
    "section": "java-io-serialization",
    "n": 1,
    "title": "Byte Streams vs Character Streams",
+   "heading": "What's the difference between InputStream/OutputStream and Reader/Writer? When would you use one over the other?",
    "difficulty": 2,
    "group": null
   },
@@ -1950,6 +2128,7 @@
    "section": "java-io-serialization",
    "n": 2,
    "title": "Why Buffering Matters",
+   "heading": "Why does buffering matter? What's the output of the following timing comparison?",
    "difficulty": 2,
    "group": null
   },
@@ -1958,6 +2137,7 @@
    "section": "java-io-serialization",
    "n": 3,
    "title": "Try-with-Resources: Close Order and Suppressed Exceptions",
+   "heading": "What's the output? What if close() throws?",
    "difficulty": 2,
    "group": null
   },
@@ -1966,6 +2146,7 @@
    "section": "java-io-serialization",
    "n": 4,
    "title": "Non-Serializable Field",
+   "heading": "What happens when you run this? Why?",
    "difficulty": 2,
    "group": null
   },
@@ -1974,6 +2155,7 @@
    "section": "java-io-serialization",
    "n": 5,
    "title": "serialVersionUID and Schema Evolution",
+   "heading": "What happens when you deserialize old data after adding a field?",
    "difficulty": 2,
    "group": null
   },
@@ -1982,6 +2164,7 @@
    "section": "java-io-serialization",
    "n": 6,
    "title": "transient vs static in Serialization",
+   "heading": "What's the output after serialization and deserialization?",
    "difficulty": 2,
    "group": null
   },
@@ -1990,6 +2173,7 @@
    "section": "java-io-serialization",
    "n": 7,
    "title": "Externalizable vs Serializable",
+   "heading": "What's the output? Why does the default constructor matter?",
    "difficulty": 3,
    "group": null
   },
@@ -1998,6 +2182,7 @@
    "section": "java-io-serialization",
    "n": 8,
    "title": "Deserialization Security Risks",
+   "heading": "Why is deserialization considered a security risk? What does this code demonstrate?",
    "difficulty": 3,
    "group": null
   },
@@ -2006,6 +2191,7 @@
    "section": "java-io-serialization",
    "n": 9,
    "title": "NIO ByteBuffer: flip, compact, clear",
+   "heading": "What's the output? Where is the common mistake?",
    "difficulty": 3,
    "group": null
   },
@@ -2014,6 +2200,7 @@
    "section": "java-io-serialization",
    "n": 10,
    "title": "Files API: walk vs list, Path vs File, WatchService",
+   "heading": "What's the difference between Files.walk() and Files.list()? What about Path vs File?",
    "difficulty": 2,
    "group": null
   },
@@ -2022,6 +2209,7 @@
    "section": "java-io-serialization",
    "n": 11,
    "title": "Character Encoding Mismatch",
+   "heading": "What's the output? Why does the last line produce garbage?",
    "difficulty": 2,
    "group": null
   },
@@ -2030,6 +2218,7 @@
    "section": "java-io-serialization",
    "n": 12,
    "title": "Serialization Proxy Pattern",
+   "heading": "What is the serialization proxy pattern? Why is it more secure than default serialization?",
    "difficulty": 3,
    "group": null
   },
@@ -2038,6 +2227,7 @@
    "section": "testing",
    "n": 1,
    "title": "JUnit 5 Lifecycle -- @BeforeAll vs @BeforeEach, @Nested, Test Instance Lifecycle",
+   "heading": "JUnit 5 Lifecycle -- @BeforeAll vs @BeforeEach, @Nested, Test Instance Lifecycle",
    "difficulty": 2,
    "group": null
   },
@@ -2046,6 +2236,7 @@
    "section": "testing",
    "n": 2,
    "title": "@ParameterizedTest -- @ValueSource, @CsvSource, @MethodSource",
+   "heading": "@ParameterizedTest -- @ValueSource, @CsvSource, @MethodSource",
    "difficulty": 2,
    "group": null
   },
@@ -2054,6 +2245,7 @@
    "section": "testing",
    "n": 3,
    "title": "Mockito Fundamentals -- mock vs spy vs stub",
+   "heading": "Mockito Fundamentals -- mock vs spy vs stub",
    "difficulty": 2,
    "group": null
   },
@@ -2062,6 +2254,7 @@
    "section": "testing",
    "n": 4,
    "title": "Mockito verify vs assert -- When Does verify Add Value?",
+   "heading": "Mockito verify vs assert -- When Does verify Add Value?",
    "difficulty": 2,
    "group": null
   },
@@ -2070,6 +2263,7 @@
    "section": "testing",
    "n": 5,
    "title": "Argument Captors -- ArgumentCaptor vs argThat",
+   "heading": "Argument Captors -- ArgumentCaptor vs argThat",
    "difficulty": 2,
    "group": null
   },
@@ -2078,6 +2272,7 @@
    "section": "testing",
    "n": 6,
    "title": "@SpringBootTest vs @WebMvcTest vs @DataJpaTest",
+   "heading": "@SpringBootTest vs @WebMvcTest vs @DataJpaTest",
    "difficulty": 3,
    "group": null
   },
@@ -2086,6 +2281,7 @@
    "section": "testing",
    "n": 7,
    "title": "Test Doubles -- mock, stub, fake, dummy, spy",
+   "heading": "Test Doubles -- mock, stub, fake, dummy, spy",
    "difficulty": 2,
    "group": null
   },
@@ -2094,6 +2290,7 @@
    "section": "testing",
    "n": 8,
    "title": "Testing @Transactional Behavior -- Auto-Rollback Pitfalls",
+   "heading": "Testing @Transactional Behavior -- Auto-Rollback Pitfalls",
    "difficulty": 3,
    "group": null
   },
@@ -2102,6 +2299,7 @@
    "section": "testing",
    "n": 9,
    "title": "Code Coverage Trap -- 100% Coverage, Broken Code",
+   "heading": "Code Coverage Trap -- 100% Coverage, Broken Code",
    "difficulty": 2,
    "group": null
   },
@@ -2110,6 +2308,7 @@
    "section": "testing",
    "n": 10,
    "title": "TDD vs BDD -- What Problem Does Each Solve?",
+   "heading": "TDD vs BDD -- What Problem Does Each Solve?",
    "difficulty": 2,
    "group": null
   },
@@ -2118,6 +2317,7 @@
    "section": "testing",
    "n": 11,
    "title": "Testing Async Code -- CompletableFuture, @Async, Scheduled Tasks",
+   "heading": "Testing Async Code -- CompletableFuture, @Async, Scheduled Tasks",
    "difficulty": 3,
    "group": null
   },
@@ -2126,6 +2326,7 @@
    "section": "testing",
    "n": 12,
    "title": "Integration Testing Pitfalls -- Test Pollution, Port Conflicts, State Leaks",
+   "heading": "Integration Testing Pitfalls -- Test Pollution, Port Conflicts, State Leaks",
    "difficulty": 3,
    "group": null
   },
@@ -2134,6 +2335,7 @@
    "section": "modern-java-features",
    "n": 1,
    "title": "Optional Misuse Spotter",
+   "heading": "Optional Misuse Spotter",
    "difficulty": 2,
    "group": null
   },
@@ -2142,6 +2344,7 @@
    "section": "modern-java-features",
    "n": 2,
    "title": "var Type Inference",
+   "heading": "var Type Inference: Which Lines Compile?",
    "difficulty": 2,
    "group": null
   },
@@ -2150,6 +2353,7 @@
    "section": "modern-java-features",
    "n": 3,
    "title": "Switch Expressions and Pattern Matching",
+   "heading": "Switch Expressions and Pattern Matching",
    "difficulty": 2,
    "group": null
   },
@@ -2158,6 +2362,7 @@
    "section": "modern-java-features",
    "n": 4,
    "title": "Text Blocks",
+   "heading": "Text Blocks: What Does This Produce?",
    "difficulty": 2,
    "group": null
   },
@@ -2166,6 +2371,7 @@
    "section": "modern-java-features",
    "n": 5,
    "title": "Module System (JPMS)",
+   "heading": "Module System (JPMS)",
    "difficulty": 3,
    "group": null
   },
@@ -2174,6 +2380,7 @@
    "section": "modern-java-features",
    "n": 6,
    "title": "Stream API Advanced",
+   "heading": "Stream API Advanced",
    "difficulty": 3,
    "group": null
   },
@@ -2182,6 +2389,7 @@
    "section": "modern-java-features",
    "n": 7,
    "title": "Records and Compact Constructors",
+   "heading": "Records and Compact Constructors",
    "difficulty": 2,
    "group": null
   },
@@ -2190,6 +2398,7 @@
    "section": "modern-java-features",
    "n": 8,
    "title": "Sealed Interfaces + Pattern Matching",
+   "heading": "Sealed Interfaces + Pattern Matching",
    "difficulty": 3,
    "group": null
   },
@@ -2198,6 +2407,7 @@
    "section": "modern-java-features",
    "n": 9,
    "title": "String Enhancements",
+   "heading": "String Enhancements (Java 11-17)",
    "difficulty": 2,
    "group": null
   },
@@ -2206,6 +2416,7 @@
    "section": "modern-java-features",
    "n": 10,
    "title": "instanceof Pattern Matching and Flow Scoping",
+   "heading": "instanceof Pattern Matching and Guarded Patterns",
    "difficulty": 2,
    "group": null
   }
