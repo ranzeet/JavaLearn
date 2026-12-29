@@ -2,6 +2,7 @@
 
 ---
 
+<!-- id: system-design/horizontal-vs-vertical-scaling -->
 ## A1. Horizontal vs Vertical Scaling ★★
 
 **Horizontal scaling** (scale out) adds more machines to a pool. **Vertical scaling** (scale up) adds more CPU, RAM, or disk to an existing machine.
@@ -68,6 +69,7 @@ Stack Overflow serves millions of requests per day from a small number of vertic
 
 ---
 
+<!-- id: system-design/load-balancing-algorithms -->
 ## A2. Load Balancing Algorithms ★★
 
 ### Algorithm selection for each workload
@@ -136,6 +138,7 @@ Hashes the request key (e.g., user ID) to a position on a virtual ring. The requ
 
 ---
 
+<!-- id: system-design/caching-strategies -->
 ## A3. Caching Strategies ★★★
 
 ### Cache-Aside (Lazy Loading)
@@ -272,6 +275,7 @@ public class ProductCatalogService {
 
 ---
 
+<!-- id: system-design/content-delivery-networks-cdn -->
 ## A4. Content Delivery Networks (CDN) ★
 
 A CDN is a geographically distributed network of edge servers that caches content close to users.
@@ -336,6 +340,7 @@ Netflix uses CDN edge servers (their own Open Connect appliances) placed inside 
 
 ---
 
+<!-- id: system-design/message-queues-kafka-vs-rabbitmq -->
 ## A5. Message Queues -- Kafka vs RabbitMQ ★★
 
 ### Core architecture difference
@@ -392,6 +397,7 @@ Order Placed Event
 
 ---
 
+<!-- id: system-design/database-sharding -->
 ## A6. Database Sharding ★★★
 
 Sharding splits a single database into multiple smaller databases (shards), each holding a subset of the data.
@@ -498,6 +504,7 @@ Instagram shards its PostgreSQL databases by user ID. They use hash-based shardi
 
 ---
 
+<!-- id: system-design/microservices-vs-monolith -->
 ## A7. Microservices vs Monolith ★★
 
 ### Honest trade-offs
@@ -542,6 +549,7 @@ Extract a service when:
 
 ---
 
+<!-- id: system-design/api-gateway-pattern -->
 ## A8. API Gateway Pattern ★★
 
 ### Before and after architecture
@@ -610,6 +618,7 @@ One call: DNS + TLS + JWT validation once = ~100ms. Gateway fans out internally.
 
 ---
 
+<!-- id: system-design/rate-limiting-algorithms -->
 ## A9. Rate Limiting Algorithms ★★
 
 ### Why the prospect's script breaks
@@ -702,6 +711,7 @@ In a distributed system, rate limit state must be shared. Redis is the most comm
 
 ---
 
+<!-- id: system-design/eventual-consistency -->
 ## A10. Eventual Consistency ★★★
 
 ### The scenario problem
@@ -817,6 +827,7 @@ public class AddressService {
 
 ---
 
+<!-- id: system-design/circuit-breaker-pattern -->
 ## A11. Circuit Breaker Pattern ★★
 
 ```mermaid
@@ -951,6 +962,7 @@ Request --> Circuit Breaker --> Retry (2 attempts) --> Payment Gateway
 
 ---
 
+<!-- id: system-design/cqrs-and-event-sourcing -->
 ## A12. CQRS and Event Sourcing ★★★
 
 ### The problem
@@ -1095,6 +1107,7 @@ public class BalanceProjection {
 
 ---
 
+<!-- id: system-design/saga-pattern -->
 ## A13. Saga Pattern ★★★
 
 ### The problem: distributed transactions without 2PC
@@ -1229,6 +1242,7 @@ If `inventory.release()` fails during compensation:
 
 ---
 
+<!-- id: system-design/idempotency-in-distributed-systems -->
 ## A14. Idempotency in Distributed Systems ★★
 
 ### The double-charge problem
@@ -1358,6 +1372,7 @@ Best practice: use a database table with a unique constraint on the idempotency 
 
 ---
 
+<!-- id: system-design/distributed-tracing -->
 ## A15. Distributed Tracing ★★
 
 ### The observability problem

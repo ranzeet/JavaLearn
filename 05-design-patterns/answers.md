@@ -2,6 +2,7 @@
 
 ---
 
+<!-- id: design-patterns/singleton-thread-safe-implementations -->
 ## A1. Singleton: Thread-Safe Implementations ★★★
 
 **Direct answer:** There are five common implementations. The enum singleton is the best general-purpose choice; the static holder idiom is best when you need a class (not an enum).
@@ -102,6 +103,7 @@ The corrected version is the DCL singleton shown in section 3 above.
 
 ---
 
+<!-- id: design-patterns/factory-method-vs-abstract-factory-vs -->
 ## A2. Factory Method vs Abstract Factory vs Builder ★★
 
 **Direct answer:**
@@ -225,6 +227,7 @@ Adding a new notification type (e.g., `"SLACK"`) requires only calling `register
 
 ---
 
+<!-- id: design-patterns/strategy-vs-state -->
 ## A3. Strategy vs State ★★
 
 **Direct answer:** Strategy lets the *client* choose the algorithm. State lets the *object* change its own behavior when its internal state changes -- and the state objects themselves typically trigger the transitions.
@@ -306,6 +309,7 @@ The *state objects* decide the transitions. The `Order` does not contain `if/els
 
 ---
 
+<!-- id: design-patterns/observer-pattern-and-javas-built-in -->
 ## A4. Observer Pattern and Java's Built-In Mechanisms ★★
 
 **Direct answer:** Observer defines a one-to-many dependency so that when one object (the subject) changes state, all dependents (observers) are notified automatically.
@@ -373,6 +377,7 @@ public class FlowDemo {
 
 ---
 
+<!-- id: design-patterns/decorator-vs-proxy -->
 ## A5. Decorator vs Proxy ★★★
 
 **Direct answer:**
@@ -451,6 +456,7 @@ public class LazyConnectionProxy implements Connection {
 
 ---
 
+<!-- id: design-patterns/template-method-vs-strategy -->
 ## A6. Template Method vs Strategy ★★
 
 **Direct answer:**
@@ -499,6 +505,7 @@ Despite "prefer composition over inheritance," Template Method wins when:
 
 ---
 
+<!-- id: design-patterns/adapter-vs-facade-vs-bridge -->
 ## A7. Adapter vs Facade vs Bridge ★★
 
 **Direct answer:**
@@ -596,6 +603,7 @@ An Adapter wraps **one** interface and makes it conform to **another specific** 
 
 ---
 
+<!-- id: design-patterns/dependency-injection -->
 ## A8. Dependency Injection ★
 
 **Direct answer:** DI solves the problem of *tight coupling*: when a class creates its own dependencies, it cannot be tested, reused, or reconfigured without modifying the class itself.
@@ -667,6 +675,7 @@ public class OrderService {
 
 ---
 
+<!-- id: design-patterns/immutable-object-pattern -->
 ## A9. Immutable Object Pattern ★★
 
 **Direct answer:** To create a truly immutable class: make the class `final`, make all fields `private final`, provide no setters, perform defensive copies of mutable inputs and outputs, and ensure no mutable state leaks via methods.
@@ -785,6 +794,7 @@ public final class Event {
 
 ---
 
+<!-- id: design-patterns/solid-principles-real-world-violations -->
 ## A10. SOLID Principles -- Real-World Violations ★★★
 
 ### S -- Single Responsibility Principle
@@ -950,6 +960,7 @@ Now `ReportGenerator` can work with MySQL, PostgreSQL, an in-memory mock, or a C
 
 ---
 
+<!-- id: design-patterns/iterator-pattern -->
 ## A11. Iterator Pattern ★★
 
 **Direct answer:** The Iterator pattern provides a way to access elements of a collection sequentially without exposing its internal structure. Java's `Iterator` has `remove()` to allow safe removal during traversal -- something the enhanced for-loop cannot do.
@@ -1020,6 +1031,7 @@ The contract requires `next()` before each `remove()`. The iterator tracks wheth
 
 ---
 
+<!-- id: design-patterns/command-pattern -->
 ## A12. Command Pattern ★★
 
 **Direct answer:** The Command pattern encapsulates a request as an object, decoupling the invoker (who triggers the action) from the receiver (who performs it). This makes it possible to queue, log, and undo operations.
@@ -1155,6 +1167,7 @@ Each stage is a Command object that the framework invokes when the previous stag
 
 ---
 
+<!-- id: design-patterns/chain-of-responsibility -->
 ## A13. Chain of Responsibility ★★★
 
 **Direct answer:** Chain of Responsibility passes a request along a chain of handlers. Each handler either processes the request and stops the chain, or passes it to the next handler. It eliminates long `if/else` chains and makes the processing pipeline configurable.
@@ -1298,6 +1311,7 @@ public class AuthInterceptor implements HandlerInterceptor {
 
 ---
 
+<!-- id: design-patterns/builder-vs-constructor-telescoping -->
 ## A14. Builder vs Constructor Telescoping ★★
 
 **Direct answer:** The Builder pattern becomes essential when a class has more than 3-4 optional parameters. The "telescoping constructor" anti-pattern creates exponential constructor overloads -- unreadable, error-prone (parameter order mistakes), and impossible to maintain as the parameter count grows.
@@ -1397,6 +1411,7 @@ ServerConfig config = new ServerConfig.Builder("api.example.com", 443)
 
 ---
 
+<!-- id: design-patterns/java-stream-api-which-design-patterns -->
 ## A15. Java Stream API: Which Design Patterns? ★★★
 
 **Direct answer:** The Stream API is a masterclass in combining multiple design patterns. At least four patterns are at work in a single pipeline.

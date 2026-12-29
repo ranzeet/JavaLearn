@@ -1,0 +1,4 @@
+#!/bin/sh
+# Keeps docs/data in sync with the markdown and blocks broken content. Enable once with:
+#   git config core.hooksPath .githooks
+node scripts/content.js check || { echo "pre-commit: fix the content or run 'node scripts/content.js build', then git add docs/data"; exit 1; }

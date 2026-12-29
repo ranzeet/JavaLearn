@@ -2,6 +2,7 @@
 
 ---
 
+<!-- id: java-io-serialization/byte-streams-vs-character-streams -->
 ### A1 — Byte Streams vs Character Streams
 
 **Output:**
@@ -22,6 +23,7 @@ H e l l o
 
 ---
 
+<!-- id: java-io-serialization/why-buffering-matters -->
 ### A2 — Why Buffering Matters
 
 **Typical output (varies by hardware):**
@@ -48,6 +50,7 @@ The ratio is typically 10x-50x depending on the OS and storage medium.
 
 ---
 
+<!-- id: java-io-serialization/try-with-resources-close-order-and -->
 ### A3 — Try-with-Resources: Close Order and Suppressed Exceptions
 
 **Output:**
@@ -78,6 +81,7 @@ Suppressed: A failed to close
 
 ---
 
+<!-- id: java-io-serialization/non-serializable-field -->
 ### A4 — Non-Serializable Field
 
 **Output:**
@@ -115,6 +119,7 @@ This writes `Manager`'s data manually and reconstructs it on deserialization.
 
 ---
 
+<!-- id: java-io-serialization/serialversionuid-and-schema-evolution -->
 ### A5 — serialVersionUID and Schema Evolution
 
 **When deserializing old data with Version 2 (same UID = 1L):**
@@ -139,6 +144,7 @@ The JVM **auto-generates** one at runtime based on the class structure (fields, 
 
 ---
 
+<!-- id: java-io-serialization/transient-vs-static-in-serialization -->
 ### A6 — transient vs static in Serialization
 
 **Output:**
@@ -161,6 +167,7 @@ After:  name=prod, password=null, environment=STAGING
 
 ---
 
+<!-- id: java-io-serialization/externalizable-vs-serializable -->
 ### A7 — Externalizable vs Serializable
 
 **Output:**
@@ -200,6 +207,7 @@ java.io.InvalidClassException: ExternPerson; no valid constructor
 
 ---
 
+<!-- id: java-io-serialization/deserialization-security-risks -->
 ### A8 — Deserialization Security Risks
 
 **Direct answer:** Java deserialization is dangerous because `ObjectInputStream.readObject()` can instantiate **any class** on the classpath and invoke its `readObject()`, `readResolve()`, or `finalize()` methods -- all controlled by the byte stream. An attacker who controls the input bytes controls which classes are instantiated and what data they receive.
@@ -231,6 +239,7 @@ The filter inspects each class **before** it is instantiated. By allowlisting on
 
 ---
 
+<!-- id: java-io-serialization/nio-bytebuffer-flip-compact-clear -->
 ### A9 — NIO ByteBuffer: flip, compact, clear
 
 **Output:**
@@ -271,6 +280,7 @@ After compact: pos=0, lim=10, cap=10
 
 ---
 
+<!-- id: java-io-serialization/files-api-walk-vs-list-path-vs-file -->
 ### A10 — Files API: walk vs list, Path vs File, WatchService
 
 **`Files.list()` vs `Files.walk()`:**
@@ -314,6 +324,7 @@ while (true) {
 
 ---
 
+<!-- id: java-io-serialization/character-encoding-mismatch -->
 ### A11 — Character Encoding Mismatch
 
 **Output:**
@@ -345,6 +356,7 @@ ISO-8859-1 is a single-byte encoding where every byte maps to exactly one charac
 
 ---
 
+<!-- id: java-io-serialization/serialization-proxy-pattern -->
 ### A12 — Serialization Proxy Pattern
 
 **Output:**

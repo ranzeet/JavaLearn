@@ -1,0 +1,212 @@
+section	n	id	title	pair_check
+core-java	1	core-java/integer-cache-gotcha	Integer Cache Gotcha	ok
+core-java	2	core-java/string-pool-and-intern	String Pool and intern()	ok
+core-java	3	core-java/initialization-order	Initialization Order	ok
+core-java	4	core-java/constructor-calls-overridden-method	Constructor Calls Overridden Method	ok
+core-java	5	core-java/finally-runs-even-after-return	finally Runs Even After return	ok
+core-java	6	core-java/finally-modifies-a-primitive-after-return	finally Modifies a Primitive After return	ok
+core-java	7	core-java/pattern-matching-instanceof-java-16	Pattern Matching instanceof (Java 16+)	ok
+core-java	8	core-java/swap-doesnt-work	Swap Doesn't Work	ok
+core-java	9	core-java/implicit-casting-with-compound-assignment	Implicit Casting with Compound Assignment	ok
+core-java	10	core-java/equals-and-reference-equality-with-mixed	equals() and Reference Equality with Mixed Types	ok
+core-java	11	core-java/static-method-hiding	Static Method Hiding	ok
+core-java	12	core-java/hashcode-equals-contract	hashCode/equals Contract	ok
+core-java	13	core-java/stringbuilder-doesnt-override-equals	StringBuilder Doesn't Override equals()	ok
+core-java	14	core-java/exception-swallowed-by-finally	Exception Swallowed by finally	ok
+core-java	15	core-java/abstract-class-vs-interface-java-8	Abstract Class vs Interface (Java 8+)	ok
+core-java	16	core-java/variable-shadowing	Variable Shadowing	ok
+core-java	17	core-java/method-overloading-resolution-order	Method Overloading Resolution Order	ok
+core-java	18	core-java/final-reference-vs-final-object	final Reference vs final Object	ok
+core-java	19	core-java/sealed-classes-and-exhaustive-pattern	Sealed Classes and Exhaustive Pattern Matching (Java 17+/21+)	ok
+core-java	20	core-java/nan-weirdness	NaN Weirdness	ok
+core-java	21	core-java/enum-constructor	Enum Constructor	ok
+core-java	22	core-java/advanced-enum-features	Advanced Enum Features	ok
+core-java	23	core-java/covariant-return-types	Covariant Return Types	ok
+core-java	24	core-java/diamond-problem-class-wins-rule	Diamond Problem: "Class Wins" Rule	ok
+core-java	25	core-java/lambdas-and-effectively-final-variables	Lambdas and Effectively Final Variables	ok
+core-java	26	core-java/stream-api-reuse-and-lazy-evaluation	Stream API: Reuse and Lazy Evaluation	ok
+core-java	27	core-java/records-java-16	Records (Java 16+)	ok
+core-java	28	core-java/try-with-resources-and-suppressed	Try-with-Resources and Suppressed Exceptions	ok
+core-java	29	core-java/array-covariance	Array Covariance	ok
+core-java	30	core-java/object-class-methods	Object Class Methods	ok
+core-java	31	core-java/reflection-risks-encapsulation-bypass-and	Reflection: risks, encapsulation bypass, and performance	ok
+core-java	32	core-java/custom-annotations-retry	Custom Annotations: @Retry	ok
+collections-generics	1	collections-generics/arraylist-vs-linkedlist-when-does	ArrayList vs LinkedList: When Does LinkedList Actually Win?	ok
+collections-generics	2	collections-generics/hashmap-internals	HashMap Internals	ok
+collections-generics	3	collections-generics/hashmap-vs-hashtable-vs-concurrenthashmap	HashMap vs Hashtable vs ConcurrentHashMap	ok
+collections-generics	4	collections-generics/hashsets-dirty-secret	HashSet's Dirty Secret	ok
+collections-generics	5	collections-generics/treemap-vs-linkedhashmap	TreeMap vs LinkedHashMap	ok
+collections-generics	6	collections-generics/fail-fast-vs-fail-safe-iterators	Fail-Fast vs Fail-Safe Iterators	ok
+collections-generics	7	collections-generics/comparable-vs-comparator	Comparable vs Comparator	ok
+collections-generics	8	collections-generics/type-erasure	Type Erasure	ok
+collections-generics	9	collections-generics/wildcards-and-pecs	Wildcards and PECS	ok
+collections-generics	10	collections-generics/unmodifiable-lists-three-ways-three-traps	Unmodifiable Lists: Three Ways, Three Traps	ok
+collections-generics	11	collections-generics/the-equals-hashcode-catastrophe	The equals/hashCode Catastrophe	ok
+collections-generics	12	collections-generics/priorityqueue-behavior	PriorityQueue Behavior	CHECK-PAIRING
+collections-generics	13	collections-generics/enumset-and-enummap	EnumSet and EnumMap	ok
+collections-generics	14	collections-generics/stream-api-gotchas	Stream API Gotchas	ok
+collections-generics	15	collections-generics/concurrentmodificationexception-the-one	ConcurrentModificationException: The One That Doesn't Throw	ok
+collections-generics	16	collections-generics/weakhashmap-the-self-cleaning-map	WeakHashMap: The Self-Cleaning Map	ok
+collections-generics	17	collections-generics/arraydeque-vs-linkedlist-as-queue-stack	ArrayDeque vs LinkedList as Queue/Stack	ok
+collections-generics	18	collections-generics/stream-collectors-groupingby	Stream Collectors: groupingBy, partitioningBy, and toUnmodifiableList Gotchas	ok
+collections-generics	19	collections-generics/blockingqueue-producer-consumer-with-put	BlockingQueue: Producer-Consumer with put/take	ok
+collections-generics	20	collections-generics/navigablemap-and-navigableset-floor	NavigableMap and NavigableSet: Floor, Ceiling, and Subset Views	ok
+concurrency	1	concurrency/thread-vs-runnable-vs-callable	Thread vs Runnable vs Callable	ok
+concurrency	2	concurrency/synchronized-method-vs-block-class-level	synchronized -- Method vs Block, Class-Level vs Object-Level Locking	ok
+concurrency	3	concurrency/volatile-what-it-guarantees-and-what-it	volatile -- What It Guarantees and What It DOESN'T	ok
+concurrency	4	concurrency/wait-notify-notifyall-why-inside	wait()/notify()/notifyAll() -- Why Inside synchronized?	ok
+concurrency	5	concurrency/thread-lifecycle-and-states	Thread Lifecycle and States	ok
+concurrency	6	concurrency/deadlock-livelock-starvation	Deadlock, Livelock, Starvation	ok
+concurrency	7	concurrency/threadlocal-use-cases-and-memory-leak	ThreadLocal -- Use Cases and Memory Leak Risks	ok
+concurrency	8	concurrency/completablefuture-thread-ambiguity-and	CompletableFuture Thread Ambiguity and Future Exception Handling	ok
+concurrency	9	concurrency/reentrantlock-vs-synchronized	ReentrantLock vs synchronized	ok
+concurrency	10	concurrency/countdownlatch-cyclicbarrier-semaphore	CountDownLatch, CyclicBarrier, Semaphore	ok
+concurrency	11	concurrency/atomic-classes-and-cas	Atomic Classes and CAS	ok
+concurrency	12	concurrency/happens-before-relationship	Happens-Before Relationship	ok
+concurrency	13	concurrency/producer-consumer-problem	Producer-Consumer Problem	ok
+concurrency	14	concurrency/thread-safety-of-collections	Thread Safety of Collections	ok
+concurrency	15	concurrency/fork-join-framework	Fork/Join Framework	ok
+concurrency	16	concurrency/virtual-threads-java-21	Virtual Threads (Java 21)	ok
+concurrency	17	concurrency/stampedlock-optimistic-read-pattern	StampedLock -- Optimistic Read Pattern	ok
+concurrency	18	concurrency/completablefuture-composition-thencompose	CompletableFuture Composition -- thenCompose vs thenApply	ok
+concurrency	19	concurrency/safe-publication	Safe Publication	ok
+concurrency	20	concurrency/structured-concurrency-java-21-preview	Structured Concurrency (Java 21 Preview)	ok
+jvm-internals	1	jvm-internals/jvm-architecture-three-subsystems	JVM Architecture -- Three Subsystems	ok
+jvm-internals	2	jvm-internals/jvm-memory-layout	JVM Memory Layout	ok
+jvm-internals	3	jvm-internals/gc-roots-and-live-object-identification	GC Roots and Live Object Identification	ok
+jvm-internals	4	jvm-internals/classloader-delegation-model	ClassLoader Delegation Model	ok
+jvm-internals	5	jvm-internals/class-loading-process-loading-linking	Class Loading Process: Loading, Linking, Initialization	ok
+jvm-internals	6	jvm-internals/tiered-compilation-and-jit-c1-c2	Tiered Compilation and JIT (C1, C2)	ok
+jvm-internals	7	jvm-internals/string-pool-location-across-java-versions	String Pool Location Across Java Versions	ok
+jvm-internals	8	jvm-internals/permgen-vs-metaspace	PermGen vs Metaspace	ok
+jvm-internals	9	jvm-internals/memory-leaks-in-java	Memory Leaks in Java	ok
+jvm-internals	10	jvm-internals/jvm-tuning-flags-and-diagnosis	JVM Tuning Flags and Diagnosis	ok
+jvm-internals	11	jvm-internals/jvm-safepoints	JVM Safepoints	ok
+jvm-internals	12	jvm-internals/escape-analysis-and-stack-allocation	Escape Analysis and Stack Allocation	ok
+jvm-internals	13	jvm-internals/compressed-oops-ordinary-object-pointers	Compressed Oops (Ordinary Object Pointers)	ok
+jvm-internals	14	jvm-internals/string-deduplication-g1-gc	String Deduplication (G1 GC)	ok
+jvm-internals	15	jvm-internals/what-happens-when-you-run-java-myclass	What Happens When You Run java MyClass	ok
+design-patterns	1	design-patterns/singleton-thread-safe-implementations	Singleton: Thread-Safe Implementations	ok
+design-patterns	2	design-patterns/factory-method-vs-abstract-factory-vs	Factory Method vs Abstract Factory vs Builder	ok
+design-patterns	3	design-patterns/strategy-vs-state	Strategy vs State	ok
+design-patterns	4	design-patterns/observer-pattern-and-javas-built-in	Observer Pattern and Java's Built-In Mechanisms	ok
+design-patterns	5	design-patterns/decorator-vs-proxy	Decorator vs Proxy	ok
+design-patterns	6	design-patterns/template-method-vs-strategy	Template Method vs Strategy	ok
+design-patterns	7	design-patterns/adapter-vs-facade-vs-bridge	Adapter vs Facade vs Bridge	ok
+design-patterns	8	design-patterns/dependency-injection	Dependency Injection	ok
+design-patterns	9	design-patterns/immutable-object-pattern	Immutable Object Pattern	ok
+design-patterns	10	design-patterns/solid-principles-real-world-violations	SOLID Principles -- Real-World Violations	ok
+design-patterns	11	design-patterns/iterator-pattern	Iterator Pattern	ok
+design-patterns	12	design-patterns/command-pattern	Command Pattern	ok
+design-patterns	13	design-patterns/chain-of-responsibility	Chain of Responsibility	ok
+design-patterns	14	design-patterns/builder-vs-constructor-telescoping	Builder vs Constructor Telescoping	ok
+design-patterns	15	design-patterns/java-stream-api-which-design-patterns	Java Stream API: Which Design Patterns?	ok
+networking-os-web	1	networking-os-web/tcp-vs-udp-beyond-reliable-vs-unreliable	TCP vs UDP -- beyond "reliable vs unreliable"	ok
+networking-os-web	2	networking-os-web/tcp-three-way-handshake	TCP three-way handshake	ok
+networking-os-web	3	networking-os-web/http-1-1-vs-http-2-vs-http-3	HTTP/1.1 vs HTTP/2 vs HTTP/3	ok
+networking-os-web	4	networking-os-web/dns-resolution-process	DNS resolution process	ok
+networking-os-web	5	networking-os-web/what-happens-when-you-type-a-url-and	What happens when you type a URL and press Enter	ok
+networking-os-web	6	networking-os-web/process-vs-thread-at-the-os-level	Process vs Thread at the OS level	ok
+networking-os-web	7	networking-os-web/context-switching-what-actually-happens	Context switching -- what actually happens	ok
+networking-os-web	8	networking-os-web/virtual-memory-paging-and-page-faults	Virtual memory, paging, and page faults	ok
+networking-os-web	9	networking-os-web/mutex-vs-semaphore-at-the-os-level	Mutex vs Semaphore at the OS level	ok
+networking-os-web	10	networking-os-web/deadlock-conditions-the-four-coffman	Deadlock conditions -- the four Coffman conditions	ok
+networking-os-web	11	networking-os-web/rest-constraints-all-six	REST constraints -- all six	ok
+networking-os-web	12	networking-os-web/http-methods-put-vs-patch-post-vs-put	HTTP methods: PUT vs PATCH, POST vs PUT	ok
+networking-os-web	13	networking-os-web/http-status-codes-401-vs-403-301-vs-302	HTTP status codes -- 401 vs 403, 301 vs 302	ok
+networking-os-web	14	networking-os-web/cookies-sessions-and-jwts-how-they-relate	Cookies, Sessions, and JWTs -- how they relate and differ	ok
+networking-os-web	15	networking-os-web/cors-what-problem-does-it-solve-and-how	CORS -- what problem does it solve and how	ok
+networking-os-web	16	networking-os-web/tls-ssl-handshake-step-by-step	TLS/SSL handshake -- step by step	ok
+networking-os-web	17	networking-os-web/websocket-vs-sse-vs-long-polling	WebSocket vs SSE vs long polling	ok
+networking-os-web	18	networking-os-web/rest-vs-grpc-vs-graphql-trade-offs	REST vs gRPC vs GraphQL -- trade-offs	ok
+networking-os-web	19	networking-os-web/connection-pooling-http-and-database-why	Connection pooling (HTTP and database) -- why it matters	ok
+networking-os-web	20	networking-os-web/non-blocking-i-o-epoll-kqueue-and-java	Non-blocking I/O -- epoll, kqueue, and Java NIO	ok
+networking-os-web	21	networking-os-web/owasp-top-10-spot-the-vulnerabilities	OWASP Top 10 -- spot the vulnerabilities	ok
+networking-os-web	22	networking-os-web/oauth2-openid-connect-authorization-code	OAuth2 / OpenID Connect -- Authorization Code flow	ok
+networking-os-web	23	networking-os-web/password-storage-whats-wrong-with-this	Password storage -- what's wrong with this code?	ok
+databases	1	databases/acid-properties	ACID Properties	ok
+databases	2	databases/transaction-isolation-levels	Transaction Isolation Levels	ok
+databases	3	databases/indexing-b-tree-vs-hash	Indexing: B-Tree vs Hash	ok
+databases	4	databases/sql-join-types	SQL JOIN Types	ok
+databases	5	databases/the-n-1-query-problem	The N+1 Query Problem	ok
+databases	6	databases/normalization-1nf-through-3nf	Normalization: 1NF through 3NF	ok
+databases	7	databases/cap-theorem	CAP Theorem	ok
+databases	8	databases/sql-vs-nosql	SQL vs NoSQL	ok
+databases	9	databases/connection-pooling-hikaricp	Connection Pooling (HikariCP)	ok
+databases	10	databases/optimistic-vs-pessimistic-locking	Optimistic vs Pessimistic Locking	ok
+databases	11	databases/mvcc-multi-version-concurrency-control	MVCC (Multi-Version Concurrency Control)	ok
+databases	12	databases/query-execution-plans	Query Execution Plans	ok
+databases	13	databases/composite-indexes-and-the-leftmost-prefix	Composite Indexes and the Leftmost Prefix Rule	ok
+databases	14	databases/sql-injection	SQL Injection	ok
+databases	15	databases/redis-as-a-cache-cache-aside-pattern	Redis as a Cache -- Cache-Aside Pattern	ok
+spring-framework	1	spring-framework/what-problem-does-springs-ioc-container	What problem does Spring's IoC container solve?	ok
+spring-framework	2	spring-framework/field-vs-constructor-vs-setter-injection	Field vs. constructor vs. setter injection	ok
+spring-framework	3	spring-framework/complete-bean-lifecycle	Complete bean lifecycle	ok
+spring-framework	4	spring-framework/bean-scopes-and-the-prototype-in	Bean scopes and the prototype-in-singleton trap	ok
+spring-framework	5	spring-framework/fixing-the-stale-prototype-problem	Fixing the stale prototype problem	ok
+spring-framework	6	spring-framework/component-vs-service-vs-repository-vs	@Component vs @Service vs @Repository vs @Controller	ok
+spring-framework	7	spring-framework/jdk-dynamic-proxy-vs-cglib	JDK dynamic proxy vs. CGLIB	ok
+spring-framework	8	spring-framework/transactional-self-invocation-bug	@Transactional self-invocation bug	ok
+spring-framework	9	spring-framework/rollback-behavior-with-checked-exceptions	Rollback behavior with checked exceptions	ok
+spring-framework	10	spring-framework/required-vs-requires-new-vs-nested-and	REQUIRED vs. REQUIRES_NEW vs. NESTED, and isolation levels	ok
+spring-framework	11	spring-framework/spring-boot-auto-configuration	Spring Boot auto-configuration	ok
+spring-framework	12	spring-framework/spring-security-filter-chain	Spring Security filter chain	ok
+spring-framework	13	spring-framework/spring-mvc-request-lifecycle	Spring MVC request lifecycle	ok
+spring-framework	14	spring-framework/requestbody-vs-requestparam-vs	@RequestBody vs @RequestParam vs @PathVariable	ok
+spring-framework	15	spring-framework/circular-dependencies	Circular dependencies	ok
+spring-framework	16	spring-framework/profiles-and-conditional-beans	Profiles and conditional beans	ok
+spring-framework	17	spring-framework/controlleradvice-and-exceptionhandler	@ControllerAdvice and @ExceptionHandler	ok
+spring-framework	18	spring-framework/spring-data-jpa-derived-queries-query	Spring Data JPA: derived queries, @Query, projections	ok
+spring-framework	19	spring-framework/cacheable-proxy-trap-spel-keys-eviction	@Cacheable: proxy trap, SpEL keys, eviction	ok
+spring-framework	20	spring-framework/async-proxy-trap-executor-config-return	@Async: proxy trap, executor config, return types	ok
+spring-framework	21	spring-framework/spring-webflux-mono-flux-and-blocking	Spring WebFlux: Mono, Flux, and blocking pitfalls	ok
+spring-framework	22	spring-framework/spring-events-eventlistener-vs	Spring Events: @EventListener vs @TransactionalEventListener	ok
+system-design	1	system-design/horizontal-vs-vertical-scaling	Horizontal vs Vertical Scaling	ok
+system-design	2	system-design/load-balancing-algorithms	Load Balancing Algorithms	ok
+system-design	3	system-design/caching-strategies	Caching Strategies	ok
+system-design	4	system-design/content-delivery-networks-cdn	Content Delivery Networks (CDN)	ok
+system-design	5	system-design/message-queues-kafka-vs-rabbitmq	Message Queues -- Kafka vs RabbitMQ	ok
+system-design	6	system-design/database-sharding	Database Sharding	ok
+system-design	7	system-design/microservices-vs-monolith	Microservices vs Monolith	ok
+system-design	8	system-design/api-gateway-pattern	API Gateway Pattern	ok
+system-design	9	system-design/rate-limiting-algorithms	Rate Limiting Algorithms	ok
+system-design	10	system-design/eventual-consistency	Eventual Consistency	ok
+system-design	11	system-design/circuit-breaker-pattern	Circuit Breaker Pattern	ok
+system-design	12	system-design/cqrs-and-event-sourcing	CQRS and Event Sourcing	ok
+system-design	13	system-design/saga-pattern	Saga Pattern	ok
+system-design	14	system-design/idempotency-in-distributed-systems	Idempotency in Distributed Systems	ok
+system-design	15	system-design/distributed-tracing	Distributed Tracing	ok
+java-io-serialization	1	java-io-serialization/byte-streams-vs-character-streams	Byte Streams vs Character Streams	ok
+java-io-serialization	2	java-io-serialization/why-buffering-matters	Why Buffering Matters	ok
+java-io-serialization	3	java-io-serialization/try-with-resources-close-order-and	Try-with-Resources: Close Order and Suppressed Exceptions	ok
+java-io-serialization	4	java-io-serialization/non-serializable-field	Non-Serializable Field	CHECK-PAIRING
+java-io-serialization	5	java-io-serialization/serialversionuid-and-schema-evolution	serialVersionUID and Schema Evolution	ok
+java-io-serialization	6	java-io-serialization/transient-vs-static-in-serialization	transient vs static in Serialization	ok
+java-io-serialization	7	java-io-serialization/externalizable-vs-serializable	Externalizable vs Serializable	ok
+java-io-serialization	8	java-io-serialization/deserialization-security-risks	Deserialization Security Risks	ok
+java-io-serialization	9	java-io-serialization/nio-bytebuffer-flip-compact-clear	NIO ByteBuffer: flip, compact, clear	ok
+java-io-serialization	10	java-io-serialization/files-api-walk-vs-list-path-vs-file	Files API: walk vs list, Path vs File, WatchService	ok
+java-io-serialization	11	java-io-serialization/character-encoding-mismatch	Character Encoding Mismatch	ok
+java-io-serialization	12	java-io-serialization/serialization-proxy-pattern	Serialization Proxy Pattern	ok
+testing	1	testing/junit-5-lifecycle-beforeall-vs-beforeeach	JUnit 5 Lifecycle -- @BeforeAll vs @BeforeEach, @Nested, Test Instance Lifecycle	ok
+testing	2	testing/parameterizedtest-valuesource-csvsource	@ParameterizedTest -- @ValueSource, @CsvSource, @MethodSource	ok
+testing	3	testing/mockito-fundamentals-mock-vs-spy-vs-stub	Mockito Fundamentals -- mock vs spy vs stub	ok
+testing	4	testing/mockito-verify-vs-assert-when-does-verify	Mockito verify vs assert -- When Does verify Add Value?	ok
+testing	5	testing/argument-captors-argumentcaptor-vs	Argument Captors -- ArgumentCaptor vs argThat	ok
+testing	6	testing/springboottest-vs-webmvctest-vs	@SpringBootTest vs @WebMvcTest vs @DataJpaTest	ok
+testing	7	testing/test-doubles-mock-stub-fake-dummy-spy	Test Doubles -- mock, stub, fake, dummy, spy	ok
+testing	8	testing/testing-transactional-behavior-auto	Testing @Transactional Behavior -- Auto-Rollback Pitfalls	ok
+testing	9	testing/code-coverage-trap-100-coverage-broken	Code Coverage Trap -- 100% Coverage, Broken Code	ok
+testing	10	testing/tdd-vs-bdd-what-problem-does-each-solve	TDD vs BDD -- What Problem Does Each Solve?	ok
+testing	11	testing/testing-async-code-completablefuture	Testing Async Code -- CompletableFuture, @Async, Scheduled Tasks	ok
+testing	12	testing/integration-testing-pitfalls-test	Integration Testing Pitfalls -- Test Pollution, Port Conflicts, State Leaks	ok
+modern-java-features	1	modern-java-features/optional-misuse-spotter	Optional Misuse Spotter	ok
+modern-java-features	2	modern-java-features/var-type-inference	var Type Inference	ok
+modern-java-features	3	modern-java-features/switch-expressions-and-pattern-matching	Switch Expressions and Pattern Matching	ok
+modern-java-features	4	modern-java-features/text-blocks	Text Blocks	ok
+modern-java-features	5	modern-java-features/module-system-jpms	Module System (JPMS)	ok
+modern-java-features	6	modern-java-features/stream-api-advanced	Stream API Advanced	ok
+modern-java-features	7	modern-java-features/records-and-compact-constructors	Records and Compact Constructors	ok
+modern-java-features	8	modern-java-features/sealed-interfaces-pattern-matching	Sealed Interfaces + Pattern Matching	ok
+modern-java-features	9	modern-java-features/string-enhancements	String Enhancements	ok
+modern-java-features	10	modern-java-features/instanceof-pattern-matching-and-flow	instanceof Pattern Matching and Flow Scoping	ok

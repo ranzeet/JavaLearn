@@ -4,6 +4,7 @@
 
 ---
 
+<!-- id: jvm-internals/jvm-architecture-three-subsystems -->
 ### Q1. ★★ Describe the high-level architecture of the JVM. What are the three main subsystems and how do they interact? Given the following program, trace which subsystem handles each step from class file to execution:
 
 ```java
@@ -18,6 +19,7 @@ public class App {
 
 ---
 
+<!-- id: jvm-internals/jvm-memory-layout -->
 ### Q2. ★★ Explain the JVM memory layout. Given this code, draw what is on the Heap versus the Stack when execution reaches the line marked `// HERE`:
 
 ```java
@@ -42,6 +44,7 @@ Which areas are shared between threads and which are per-thread?
 
 ---
 
+<!-- id: jvm-internals/gc-roots-and-live-object-identification -->
 ### Q3. ★★★ Walk through what happens when a GC cycle identifies live objects. What qualifies as a GC root? After line 8 below, which objects are eligible for garbage collection and why?
 
 ```java
@@ -60,6 +63,7 @@ Explain why a circular reference between two unreachable objects is still collec
 
 ---
 
+<!-- id: jvm-internals/classloader-delegation-model -->
 ### Q4. ★★ Explain the ClassLoader delegation model. Study the code below and answer: which ClassLoader loads each class, and what happens if `MyClassLoader` tries to load its own version of `java.lang.String`?
 
 ```java
@@ -81,6 +85,7 @@ public class MyClassLoader extends ClassLoader {
 
 ---
 
+<!-- id: jvm-internals/class-loading-process-loading-linking -->
 ### Q5. ★★★ What are the three phases of class loading (Loading, Linking, Initialization)? During Linking, what happens in Verification, Preparation, and Resolution? Look at this code -- explain why `Config` is loaded but never initialized:
 
 ```java
@@ -101,6 +106,7 @@ What would change if `MAX_SIZE` were assigned from a method call instead of a li
 
 ---
 
+<!-- id: jvm-internals/tiered-compilation-and-jit-c1-c2 -->
 ### Q6. ★★★ Explain tiered compilation in HotSpot. What do C1 and C2 compilers each optimize for, what are the five compilation tiers, and how does the JVM decide to promote a method from interpreted to compiled? Given this code, predict the compilation progression:
 
 ```java
@@ -123,6 +129,7 @@ public class HotLoop {
 
 ---
 
+<!-- id: jvm-internals/string-pool-location-across-java-versions -->
 ### Q7. ★★ Where does the String pool live in Java 6, Java 7, and Java 8+? What practical problems did the old location cause? Predict the output of each comparison below and explain why:
 
 ```java
@@ -139,6 +146,7 @@ System.out.println(s4 == s5);   // ?
 
 ---
 
+<!-- id: jvm-internals/permgen-vs-metaspace -->
 ### Q8. ★★ What is the difference between PermGen and Metaspace? Why was PermGen removed, and can Metaspace still run out of memory? What happens when this code runs in a loop inside an application server with hot-deploy:
 
 ```java
@@ -152,6 +160,7 @@ public void contextInitialized(ServletContextEvent e) {
 
 ---
 
+<!-- id: jvm-internals/memory-leaks-in-java -->
 ### Q9. ★★★ Java has garbage collection, yet memory leaks still occur. Look at this cache implementation and identify why it leaks. Then describe two more distinct patterns that cause memory leaks in long-running applications:
 
 ```java
@@ -171,6 +180,7 @@ public class LeakyCache {
 
 ---
 
+<!-- id: jvm-internals/jvm-tuning-flags-and-diagnosis -->
 ### Q10. ★★ You inherit a Java service that suffers frequent Full GC pauses averaging 3 seconds. The current flags are:
 
 ```
@@ -181,6 +191,7 @@ Walk through the JVM flags and tools you would use to diagnose and tune this. Ex
 
 ---
 
+<!-- id: jvm-internals/jvm-safepoints -->
 ### Q11. ★★★ What are JVM safepoints? When does the JVM need to reach a safepoint, and what are common causes of long "time to safepoint" pauses? Consider this code -- why might it prevent the JVM from reaching a safepoint promptly?
 
 ```java
@@ -197,6 +208,7 @@ public long processArray(int[] data) {
 
 ---
 
+<!-- id: jvm-internals/escape-analysis-and-stack-allocation -->
 ### Q12. ★★★ What is Escape Analysis and when does the JVM skip heap allocation? In the code below, which objects are candidates for scalar replacement and which must be heap-allocated? Explain your reasoning:
 
 ```java
@@ -220,10 +232,12 @@ public class EscapeDemo {
 
 ---
 
+<!-- id: jvm-internals/compressed-oops-ordinary-object-pointers -->
 ### Q13. ★★ What are Compressed Oops (Ordinary Object Pointers)? Why does the JVM use them by default, and at what heap size do they stop working? What is the practical consequence of increasing your heap from 31 GB to 33 GB in terms of actual usable memory?
 
 ---
 
+<!-- id: jvm-internals/string-deduplication-g1-gc -->
 ### Q14. ★★ How does G1 GC's String Deduplication (`-XX:+UseStringDeduplication`) work? When is it useful versus wasteful? Consider this scenario:
 
 ```java
@@ -236,6 +250,7 @@ public class EscapeDemo {
 
 ---
 
+<!-- id: jvm-internals/what-happens-when-you-run-java-myclass -->
 ### Q15. ★★★ What happens when you run `java MyClass` from the command line? Trace the complete JVM startup sequence from the OS process creation to the first line of `main()` executing, covering: JVM bootstrap, classloading, bytecode verification, linking, initialization, interpreter startup, and JIT compilation. Use this program as a concrete example:
 
 ```java

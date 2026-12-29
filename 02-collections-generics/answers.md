@@ -2,6 +2,7 @@
 
 ---
 
+<!-- id: collections-generics/arraylist-vs-linkedlist-when-does -->
 ### A1 ★★ — ArrayList vs LinkedList: When Does LinkedList Actually Win?
 
 **Direct answer:** In practice, `LinkedList` only wins convincingly for **Operation C** (insert at head) and **Operation D** (`iterator.remove()` mid-traversal). The textbook answer is misleading because it ignores CPU cache locality and constant factors.
@@ -25,6 +26,7 @@
 
 ---
 
+<!-- id: collections-generics/hashmap-internals -->
 ### A2 ★★★ — HashMap Internals
 
 **Step-by-step for `put("apple", 1)`:**
@@ -83,6 +85,7 @@ graph TD
 
 ---
 
+<!-- id: collections-generics/hashmap-vs-hashtable-vs-concurrenthashmap -->
 ### A3 ★★ — HashMap vs Hashtable vs ConcurrentHashMap
 
 **Direct answer:**
@@ -110,6 +113,7 @@ It is an ambiguity problem. If `map.get(key)` returns `null`, is the key absent 
 
 ---
 
+<!-- id: collections-generics/hashsets-dirty-secret -->
 ### A4 ★ — HashSet's Dirty Secret
 
 **Direct answer:** `HashSet` is backed by a `HashMap<E, Object>`. The elements are stored as **keys** of the internal map. The value for every entry is a shared singleton dummy object:
@@ -130,6 +134,7 @@ public boolean add(E e) {
 
 ---
 
+<!-- id: collections-generics/treemap-vs-linkedhashmap -->
 ### A5 ★ — TreeMap vs LinkedHashMap
 
 **Output:**
@@ -163,6 +168,7 @@ protected boolean removeEldestEntry(Map.Entry<String, Integer> eldest) {
 
 ---
 
+<!-- id: collections-generics/fail-fast-vs-fail-safe-iterators -->
 ### A6 ★★ — Fail-Fast vs Fail-Safe Iterators
 
 **First snippet (4-element list): Throws `ConcurrentModificationException`.**
@@ -183,6 +189,7 @@ The enhanced for-loop uses an `Iterator` internally. After `remove()` is called 
 
 ---
 
+<!-- id: collections-generics/comparable-vs-comparator -->
 ### A7 ★★ — Comparable vs Comparator
 
 **The bug: integer overflow.**
@@ -214,6 +221,7 @@ This means a `TreeSet` and a `HashSet` containing the same elements can have dif
 
 ---
 
+<!-- id: collections-generics/type-erasure -->
 ### A8 ★★★ — Type Erasure
 
 **After erasure, `Box<T>` becomes:**
@@ -245,6 +253,7 @@ These work because the generic info is in the **metadata** (class file signature
 
 ---
 
+<!-- id: collections-generics/wildcards-and-pecs -->
 ### A9 ★★★ — Wildcards and PECS
 
 **Line-by-line:**
@@ -276,6 +285,7 @@ public static <T> void copy(List<? super T> dest, List<? extends T> src) {
 
 ---
 
+<!-- id: collections-generics/unmodifiable-lists-three-ways-three-traps -->
 ### A10 ★★ — Unmodifiable Lists: Three Ways, Three Traps
 
 **Output:**
@@ -306,6 +316,7 @@ copied.add("x"); // UnsupportedOperationException
 
 ---
 
+<!-- id: collections-generics/the-equals-hashcode-catastrophe -->
 ### A11 ★★★ — The equals/hashCode Catastrophe
 
 **First scenario output:** Almost certainly `false` -- but not guaranteed.
@@ -328,6 +339,7 @@ copied.add("x"); // UnsupportedOperationException
 
 ---
 
+<!-- id: collections-generics/priorityqueue-behavior -->
 ### A12 ★★ — PriorityQueue Behavior
 
 **Line A:** No, `toString()` does NOT print `[1, 2, 3, 4, 5]`.
@@ -354,6 +366,7 @@ Each `poll()` is O(log n), making a full drain O(n log n) -- equivalent to heap 
 
 ---
 
+<!-- id: collections-generics/enumset-and-enummap -->
 ### A13 ★★ — EnumSet and EnumMap
 
 **EnumSet internals:**
@@ -381,6 +394,7 @@ Due to type erasure, the generic parameter `Day` is not available at runtime. Th
 
 ---
 
+<!-- id: collections-generics/stream-api-gotchas -->
 ### A14 ★★ — Stream API Gotchas
 
 **Gotcha 1: Stream reuse**
@@ -415,6 +429,7 @@ map: 2
 
 ---
 
+<!-- id: collections-generics/concurrentmodificationexception-the-one -->
 ### A15 ★★★ — ConcurrentModificationException: The One That Doesn't Throw
 
 **Scenario A: Most likely throws `ConcurrentModificationException`** -- but this is not guaranteed.
@@ -454,6 +469,7 @@ toRemove.forEach(map::remove);
 
 ---
 
+<!-- id: collections-generics/weakhashmap-the-self-cleaning-map -->
 ### A16 ★★ — WeakHashMap: The Self-Cleaning Map
 
 **First `size()` call:** `2` -- both entries are present because `key1` and `key2` are strongly reachable local variables.
@@ -487,6 +503,7 @@ map.put(key, someObjectThatReferencesKey);
 
 ---
 
+<!-- id: collections-generics/arraydeque-vs-linkedlist-as-queue-stack -->
 ### A17 ★★ — ArrayDeque vs LinkedList as Queue/Stack
 
 **Direct answer:** `ArrayDeque` is faster than `LinkedList` for both stack (LIFO) and queue (FIFO) operations in virtually all scenarios. The JDK Javadoc states: *"This class is likely to be faster than Stack when used as a stack, and faster than LinkedList when used as a queue."*
@@ -527,6 +544,7 @@ queue.poll(); // "first"
 
 ---
 
+<!-- id: collections-generics/stream-collectors-groupingby -->
 ### A18 ★★★ — Stream Collectors: groupingBy, partitioningBy, and toUnmodifiableList Gotchas
 
 **Gotcha 1 -- `groupingBy`:**
@@ -583,6 +601,7 @@ Map<Character, Map<Integer, List<String>>> nested = words.stream()
 
 ---
 
+<!-- id: collections-generics/blockingqueue-producer-consumer-with-put -->
 ### A19 ★★★ — BlockingQueue: Producer-Consumer with put/take
 
 **What happens at `queue.put("C")`:**
@@ -637,6 +656,7 @@ void consume() throws InterruptedException {
 
 ---
 
+<!-- id: collections-generics/navigablemap-and-navigableset-floor -->
 ### A20 ★★ — NavigableMap and NavigableSet: Floor, Ceiling, and Subset Views
 
 **Method outputs:**

@@ -1,0 +1,294 @@
+{
+ "section": "core-java",
+ "title": "Core Java",
+ "items": [
+  {
+   "id": "core-java/integer-cache-gotcha",
+   "n": 1,
+   "title": "Integer Cache Gotcha",
+   "difficulty": 2,
+   "group": null,
+   "q": "What's the output?\n\n```java\npublic class Test {\n    public static void main(String[] args) {\n        Integer a = 127;\n        Integer b = 127;\n        Integer c = 128;\n        Integer d = 128;\n\n        System.out.println(a == b);\n        System.out.println(c == d);\n    }\n}\n```",
+   "a": "**Output:**\n```\ntrue\nfalse\n```\n\n**Why:** Java caches `Integer` objects for values in the range **-128 to 127** (the `IntegerCache`). When you assign `Integer a = 127`, autoboxing calls `Integer.valueOf(127)`, which returns a cached instance. Both `a` and `b` point to the same cached object, so `==` is `true`.\n\nFor `128`, the value is outside the guaranteed cache range, so `c` and `d` are **not guaranteed to be the same object**. Some JVM implementations may cache beyond -128..127, but the JLS does not require it. Since the references may point to distinct objects, `==` is `false`.\n\n**Common misconception:** Thinking `==` on wrapper types always compares values. It compares **references**, not values. Always use `.equals()` for wrapper comparisons."
+  },
+  {
+   "id": "core-java/string-pool-and-intern",
+   "n": 2,
+   "title": "String Pool and intern()",
+   "difficulty": 2,
+   "group": null,
+   "q": "What's the output?\n\n```java\npublic class Test {\n    public static void main(String[] args) {\n        String s1 = \"hello\";\n        String s2 = \"hello\";\n        String s3 = new String(\"hello\");\n        String s4 = new String(\"hello\").intern();\n\n        System.out.println(s1 == s2);\n        System.out.println(s1 == s3);\n        System.out.println(s1 == s4);\n    }\n}\n```",
+   "a": "**Output:**\n```\ntrue\nfalse\ntrue\n```\n\n**Why:**\n- `s1 == s2` is `true` because both string literals `\"hello\"` resolve to the **same object** in the String pool.\n- `s1 == s3` is `false` because `new String(\"hello\")` explicitly creates a new object on the heap, bypassing the pool.\n- `s1 == s4` is `true` because `.intern()` returns the canonical pool reference for `\"hello\"`, which is the same object as `s1`.\n\n**Common misconception:** Believing `new String(\"hello\")` creates only one object. It actually involves two: one in the pool (the literal) and one on the heap (the `new` object)."
+  },
+  {
+   "id": "core-java/initialization-order",
+   "n": 3,
+   "title": "Initialization Order",
+   "difficulty": 2,
+   "group": null,
+   "q": "What's the output?\n\n```java\npublic class Test {\n    static {\n        System.out.println(\"Static block\");\n    }\n\n    {\n        System.out.println(\"Instance block\");\n    }\n\n    public Test() {\n        System.out.println(\"Constructor\");\n    }\n\n    public static void main(String[] args) {\n        System.out.println(\"Main\");\n        new Test();\n        new Test();\n    }\n}\n```",
+   "a": "**Output:**\n```\nStatic block\nMain\nInstance block\nConstructor\nInstance block\nConstructor\n```\n\n**Why:** The execution order is:\n1. **Static blocks** run once when the class is first loaded (before `main` starts executing its body).\n2. `main` executes and prints `\"Main\"`.\n3. `new Test()` triggers: **instance initializer block** first, then **constructor**.\n4. Second `new Test()`: instance block again, then constructor again.\n\n**Key rules:**\n- Static blocks run **once per class**, in declaration order.\n- Instance blocks run **every time** an object is created, before the constructor body, in declaration order.\n- Instance blocks are copied by the compiler into every constructor, right after the `super()` call."
+  },
+  {
+   "id": "core-java/constructor-calls-overridden-method",
+   "n": 4,
+   "title": "Constructor Calls Overridden Method",
+   "difficulty": 3,
+   "group": null,
+   "q": "What's the output?\n\n```java\n// assume separate files\npublic class Parent {\n    public Parent() {\n        print();\n    }\n    public void print() {\n        System.out.println(\"Parent\");\n    }\n}\n\npublic class Child extends Parent {\n    private int x = 10;\n\n    @Override\n    public void print() {\n        System.out.println(\"Child: x = \" + x);\n    }\n\n    public static void main(String[] args) {\n        new Child();\n    }\n}\n```",
+   "a": "**Output:**\n```\nChild: x = 0\n```\n\n**Why:** When `new Child()` is called, the first thing `Child`'s constructor does (implicitly) is call `super()`, which is `Parent()`. Inside `Parent()`, the call to `print()` is **dynamically dispatched** to `Child.print()` because the actual object is a `Child`. However, at this point, `Child`'s instance variable `x` has **not yet been initialized** to 10 — it still holds the default value `0` for `int`.\n\nThe initialization order is: (1) allocate memory and zero-fill fields, (2) parent constructor runs, (3) child field initializers run, (4) child constructor body runs.\n\n**Common misconception:** Expecting `x = 10` because it's declared with an initializer. The initializer runs **after** the superclass constructor completes.\n\n**Takeaway:** Never call overridable methods from a constructor."
+  },
+  {
+   "id": "core-java/finally-runs-even-after-return",
+   "n": 5,
+   "title": "finally Runs Even After return",
+   "difficulty": 2,
+   "group": null,
+   "q": "What's the output?\n\n```java\npublic class Test {\n    public static void main(String[] args) {\n        try {\n            System.out.println(\"try\");\n            return;\n        } finally {\n            System.out.println(\"finally\");\n        }\n    }\n}\n```",
+   "a": "**Output:**\n```\ntry\nfinally\n```\n\n**Why:** The `finally` block **always** executes, even if the `try` block contains a `return`, `break`, `continue`, or throws an exception. The only exception: `System.exit()` or the JVM crashing.\n\nThe `return` in `try` is deferred — `finally` runs before the method actually returns."
+  },
+  {
+   "id": "core-java/finally-modifies-a-primitive-after-return",
+   "n": 6,
+   "title": "finally Modifies a Primitive After return",
+   "difficulty": 3,
+   "group": null,
+   "q": "What's the output?\n\n```java\npublic class Test {\n    public static int getValue() {\n        int x = 1;\n        try {\n            return x;\n        } finally {\n            x = 99;\n        }\n    }\n\n    public static void main(String[] args) {\n        System.out.println(getValue());\n    }\n}\n```",
+   "a": "**Output:**\n```\n1\n```\n\n**Why:** When `return x` is reached, the **value** of `x` (which is `1`) is saved as the return value. The `finally` block then sets `x = 99`, but this modifies the local variable, **not** the saved return value. For primitives, the return value is a copy.\n\n**Common misconception:** Expecting `99` because `finally` runs after the `return`. The return value is \"captured\" before `finally` modifies `x`.\n\n**Note:** If you returned a mutable object and modified its state in `finally`, the caller **would** see the modification, because the saved return value is a reference to the same object."
+  },
+  {
+   "id": "core-java/pattern-matching-instanceof-java-16",
+   "n": 7,
+   "title": "Pattern Matching instanceof (Java 16+)",
+   "difficulty": 2,
+   "group": null,
+   "q": "What's the output? Does Line A compile?\n\n```java\npublic class Test {\n    public static String describe(Object obj) {\n        if (!(obj instanceof String s)) {\n            return \"Not a string\";\n        }\n        return s.toUpperCase();   // Line A\n    }\n\n    public static void main(String[] args) {\n        System.out.println(describe(\"hello\"));\n        System.out.println(describe(42));\n        System.out.println(describe(null));\n    }\n}\n```",
+   "a": "**Output:**\n```\nHELLO\nNot a string\nNot a string\n```\n\n**Yes, Line A compiles.** This is the key insight of the question.\n\n**Why:** Java 16+ pattern matching introduces **flow scoping** for pattern variables. After the negated check `if (!(obj instanceof String s)) { return; }`, the compiler knows that any code past the `if` block can only be reached when `obj` **is** a `String`. Therefore `s` is in scope at Line A.\n\nThree behaviors to note:\n- `describe(\"hello\")`: `obj instanceof String s` matches, the negated check is false, so we skip the `if` body and reach Line A. `s.toUpperCase()` returns `\"HELLO\"`.\n- `describe(42)`: `obj instanceof String s` fails (Integer is not String), the negated check is true, returns `\"Not a string\"`.\n- `describe(null)`: `null instanceof <any type>` is **always false** per the JLS. So the negated check is true, returns `\"Not a string\"`.\n\n**Common misconception:** Thinking the pattern variable `s` goes out of scope after the `if` block. With flow scoping, the compiler tracks definite assignment: if the only path that skips the assignment also exits the method (via `return`, `throw`, etc.), the variable remains in scope afterward.\n\n**Bonus:** This would NOT compile with `||`: `if (obj instanceof String s || s.length() > 5)` — with `||`, the right side can execute when the left side is false, meaning `s` might not be bound."
+  },
+  {
+   "id": "core-java/swap-doesnt-work",
+   "n": 8,
+   "title": "Swap Doesn't Work",
+   "difficulty": 2,
+   "group": null,
+   "q": "What's the output?\n\n```java\npublic class Test {\n    public static void swap(Integer a, Integer b) {\n        Integer temp = a;\n        a = b;\n        b = temp;\n    }\n\n    public static void main(String[] args) {\n        Integer x = 1;\n        Integer y = 2;\n        swap(x, y);\n        System.out.println(\"x = \" + x + \", y = \" + y);\n    }\n}\n```",
+   "a": "**Output:**\n```\nx = 1, y = 2\n```\n\n**Why:** Since Java is pass-by-value, the `swap` method receives **copies** of the references to the `Integer` objects. Reassigning `a` and `b` inside the method only changes the local copies, not the caller's variables `x` and `y`. Additionally, `Integer` is immutable, so there's no way to modify the underlying value through the reference either."
+  },
+  {
+   "id": "core-java/implicit-casting-with-compound-assignment",
+   "n": 9,
+   "title": "Implicit Casting with Compound Assignment",
+   "difficulty": 2,
+   "group": null,
+   "q": "What's the output?\n\n```java\npublic class Test {\n    public static void main(String[] args) {\n        byte b = 10;\n        // b = b + 1;      // Line A\n        b += 1;             // Line B\n\n        short s = 100;\n        // s = s + 1;       // Line C\n        s += 1;             // Line D\n        s++;                // Line E\n\n        System.out.println(b + \", \" + s);\n    }\n}\n```\n\nWill this compile? What's the output? Why do Lines A and C fail to compile if uncommented, while Lines B, D, and E work?",
+   "a": "**Answer:** Yes, it compiles as written. Output:\n\n```\n11, 102\n```\n\n**Why:** Lines A and C fail to compile if uncommented because the expression `b + 1` (or `s + 1`) promotes the left operand to `int` (since `1` is an `int` literal). The result is `int`, and assigning `int` back to `byte` or `short` is a narrowing conversion requiring an explicit cast: `b = (byte)(b + 1)`.\n\nHowever, compound assignment operators (`+=`) and increment/decrement (`++`, `--`) include an **implicit narrowing cast**. Per [JLS 15.26.2](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.26.2):\n- `b += 1` is equivalent to `b = (byte)(b + 1)`\n- `s += 1` is equivalent to `s = (short)(s + 1)`\n- `s++` is equivalent to `s = (short)(s + 1)`\n\nThis is a deliberate design decision to make compound operators and increment/decrement practical for `byte`, `short`, and `char` types. Without the implicit cast, `+=` and `++` on these types would always require explicit casts, defeating their purpose."
+  },
+  {
+   "id": "core-java/equals-and-reference-equality-with-mixed",
+   "n": 10,
+   "title": "equals() and Reference Equality with Mixed Types",
+   "difficulty": 2,
+   "group": null,
+   "q": "What's the output?\n\n```java\npublic class Test {\n    public static void main(String[] args) {\n        Object obj = \"hello\";\n        String str = \"hello\";\n\n        System.out.println(obj == str);\n        System.out.println(obj.equals(str));\n\n        obj = new Object();\n        System.out.println(obj.equals(\"hello\"));\n    }\n}\n```",
+   "a": "**Output:**\n```\ntrue\ntrue\nfalse\n```\n\n**Why:**\n- `obj == str`: Both point to the same string literal `\"hello\"` in the pool. `obj` is declared as `Object` but still references the pooled `String`. Same reference, so `true`.\n- `obj.equals(str)`: `obj`'s runtime type is `String`, so `String.equals()` is called. The contents match, so `true`.\n- After `obj = new Object()`, calling `obj.equals(\"hello\")` uses `Object.equals()`, which is just `==` (reference comparison). An `Object` and a `String` are never the same reference, so `false`.\n\n**Common misconception:** Thinking the declared type (`Object`) determines which `equals()` runs. It's the **runtime type** that matters (dynamic dispatch)."
+  },
+  {
+   "id": "core-java/static-method-hiding",
+   "n": 11,
+   "title": "Static Method Hiding",
+   "difficulty": 2,
+   "group": null,
+   "q": "Can you override a static method? What about hiding? What's the output?\n\n```java\n// assume separate files\npublic class Parent {\n    public static void greet() {\n        System.out.println(\"Hello from Parent\");\n    }\n}\n\npublic class Child extends Parent {\n    public static void greet() {\n        System.out.println(\"Hello from Child\");\n    }\n\n    public static void main(String[] args) {\n        Parent p = new Child();\n        p.greet();\n    }\n}\n```",
+   "a": "**Output:**\n```\nHello from Parent\n```\n\n**Why:** Static methods are **not** overridden — they are **hidden**. Method dispatch for static methods is resolved at **compile time** based on the declared type, not the runtime type. Since `p` is declared as `Parent`, `Parent.greet()` is called.\n\nIf `greet()` were an instance method, the output would be `\"Hello from Child\"` due to dynamic dispatch.\n\n**Common misconception:** Expecting polymorphism to work with static methods. Static methods belong to the class, not the instance."
+  },
+  {
+   "id": "core-java/hashcode-equals-contract",
+   "n": 12,
+   "title": "hashCode/equals Contract",
+   "difficulty": 2,
+   "group": null,
+   "q": "Why must you override hashCode() when you override equals()? What breaks if you don't?",
+   "a": "**Direct answer:** If two objects are equal according to `equals()`, they **must** have the same `hashCode()`. Violating this contract breaks hash-based collections (`HashMap`, `HashSet`, `Hashtable`).\n\n**What breaks:**\n```java\n// import java.util.*;\nclass Key {\n    int id;\n    Key(int id) { this.id = id; }\n    // equals() uses id, but hashCode() is not overridden\n}\n\nMap<Key, String> map = new HashMap<>();\nKey k = new Key(1);\nmap.put(k, \"value\");\nmap.get(new Key(1)); // Returns null!\n```\n\nThe `get` call creates a new `Key` object. It's `equal` to `k`, but has a different `hashCode()` (inherited from `Object` -- HotSpot's default implementation derives hashCode from an internal value, not necessarily the memory address, despite common belief). The `HashMap` looks in the **wrong bucket** and never finds the entry.\n\n**Rules:**\n1. If `a.equals(b)`, then `a.hashCode() == b.hashCode()`.\n2. If `a.hashCode() != b.hashCode()`, then `!a.equals(b)`.\n3. The reverse is not required: unequal objects **may** have the same hash code (collisions are allowed)."
+  },
+  {
+   "id": "core-java/stringbuilder-doesnt-override-equals",
+   "n": 13,
+   "title": "StringBuilder Doesn't Override equals()",
+   "difficulty": 2,
+   "group": null,
+   "q": "What's the output?\n\n```java\npublic class Test {\n    public static void main(String[] args) {\n        String s1 = \"Java\";\n        String s2 = \"Java\";\n        StringBuilder sb1 = new StringBuilder(\"Java\");\n        StringBuilder sb2 = new StringBuilder(\"Java\");\n\n        System.out.println(s1.equals(s2));\n        System.out.println(sb1.equals(sb2));\n    }\n}\n```",
+   "a": "**Output:**\n```\ntrue\nfalse\n```\n\n**Why:** `String` overrides `equals()` to compare **character content**. `StringBuilder` does **not** override `equals()` — it inherits `Object.equals()`, which compares **references**. `sb1` and `sb2` are different objects, so `false`.\n\n**Common misconception:** Assuming all similar-looking classes behave the same with `equals()`. Always check whether the class overrides it."
+  },
+  {
+   "id": "core-java/exception-swallowed-by-finally",
+   "n": 14,
+   "title": "Exception Swallowed by finally",
+   "difficulty": 3,
+   "group": null,
+   "q": "What's the output?\n\n```java\npublic class Test {\n    public static void main(String[] args) {\n        try {\n            try {\n                throw new RuntimeException(\"inner\");\n            } finally {\n                throw new RuntimeException(\"finally\");\n            }\n        } catch (RuntimeException e) {\n            System.out.println(e.getMessage());\n        }\n    }\n}\n```",
+   "a": "**Output:**\n```\nfinally\n```\n\n**Why:** The inner `try` throws `RuntimeException(\"inner\")`. Before it propagates, the `finally` block runs and throws `RuntimeException(\"finally\")`. This **replaces** the original exception — the `\"inner\"` exception is lost (swallowed). The outer `catch` catches `\"finally\"`.\n\nThis is a dangerous antipattern. In production code, if `finally` can throw, the original exception is silently discarded.\n\n**Note:** Java 7+ try-with-resources handles this differently by attaching the secondary exception as a **suppressed** exception (see Q28)."
+  },
+  {
+   "id": "core-java/abstract-class-vs-interface-java-8",
+   "n": 15,
+   "title": "Abstract Class vs Interface (Java 8+)",
+   "difficulty": 2,
+   "group": null,
+   "q": "Compare abstract classes and interfaces in Java 8+. When would you choose one over the other?",
+   "a": "| Feature | Abstract Class | Interface |\n|---|---|---|\n| Constructors | Yes | No |\n| Instance fields | Yes | No (only `public static final`) |\n| Access modifiers | Any | `public` and `private` (Java 9+) |\n| Multiple inheritance | No (single class extends) | Yes (class can implement many) |\n| Default methods | No (use regular methods) | Yes (Java 8+) |\n| Static methods | Yes | Yes (Java 8+) |\n| State | Can hold mutable state | Cannot hold instance state |\n\n**When to choose abstract class:**\n- You need constructors, instance state, or non-public members.\n- You want to provide a common base with partial implementation (Template Method pattern).\n- You want to enforce an IS-A relationship.\n\n**When to choose interface:**\n- You need multiple inheritance of behavior.\n- You want to define a capability/contract without dictating hierarchy.\n- You want to allow unrelated classes to share behavior.\n\n**Key Java 8+ change:** Interfaces can have `default` and `static` methods, blurring the line. But interfaces still cannot hold instance state — that remains the fundamental difference."
+  },
+  {
+   "id": "core-java/variable-shadowing",
+   "n": 16,
+   "title": "Variable Shadowing",
+   "difficulty": 2,
+   "group": null,
+   "q": "What's the output?\n\n```java\npublic class Test {\n    int x = 10;\n    static int y = 20;\n\n    public static void main(String[] args) {\n        int y = 30;\n        System.out.println(y);\n        System.out.println(Test.y);\n\n        Test t = new Test();\n        t.print(40);\n    }\n\n    void print(int x) {\n        System.out.println(x);\n        System.out.println(this.x);\n    }\n}\n```",
+   "a": "**Output:**\n```\n30\n20\n40\n10\n```\n\n**Why:**\n- `System.out.println(y)` in `main`: The local variable `y = 30` **shadows** the static field `Test.y = 20`. The compiler resolves `y` to the nearest enclosing scope, which is the local variable.\n- `System.out.println(Test.y)`: The qualified name bypasses shadowing and accesses the static field directly. Prints `20`.\n- `System.out.println(x)` in `print(int x)`: The parameter `x = 40` **shadows** the instance field `this.x = 10`. Prints `40`.\n- `System.out.println(this.x)`: Using `this` explicitly accesses the instance field, bypassing the parameter shadow. Prints `10`.\n\n**Key rules:**\n- Local variables and parameters shadow fields with the same name.\n- Use `this.field` to access a shadowed instance field.\n- Use `ClassName.field` to access a shadowed static field.\n- Shadowing is legal but discouraged — it makes code harder to read and is a common source of bugs.\n\n**Common misconception:** Thinking the local variable `y = 30` in `main` modifies the static field. Local variables and fields are entirely separate storage locations; shadowing only affects **name resolution**, not the field's value."
+  },
+  {
+   "id": "core-java/method-overloading-resolution-order",
+   "n": 17,
+   "title": "Method Overloading Resolution Order",
+   "difficulty": 3,
+   "group": null,
+   "q": "What's the output?\n\n```java\npublic class Test {\n    public static void print(int x) {\n        System.out.println(\"int: \" + x);\n    }\n    public static void print(long x) {\n        System.out.println(\"long: \" + x);\n    }\n    public static void print(Integer x) {\n        System.out.println(\"Integer: \" + x);\n    }\n    public static void print(Object x) {\n        System.out.println(\"Object: \" + x);\n    }\n\n    public static void main(String[] args) {\n        print(5);\n    }\n}\n```\n\nWhat if the `print(int)` method is removed? And then if `print(long)` is also removed?",
+   "a": "**Output with all methods present:**\n```\nint: 5\n```\n\nThe compiler picks the **most specific** match without any conversions first. `5` is an `int` literal, so `print(int)` is an exact match.\n\n**If `print(int)` is removed:**\n```\nlong: 5\n```\nThe compiler **widens** `int` to `long`. Widening has higher priority than autoboxing.\n\n**If `print(long)` is also removed:**\n```\nInteger: 5\n```\nThe compiler **autoboxes** `int` to `Integer`. Autoboxing has higher priority than var-args (if any existed).\n\n**Resolution order:** Exact match > Widening > Autoboxing > Var-args.\n\n**Common misconception:** Thinking autoboxing happens before widening. The JLS specifies that widening (a Java 1.0 feature) takes precedence over autoboxing (added in Java 5)."
+  },
+  {
+   "id": "core-java/final-reference-vs-final-object",
+   "n": 18,
+   "title": "final Reference vs final Object",
+   "difficulty": 2,
+   "group": null,
+   "q": "What's the output?\n\n```java\npublic class Test {\n    private final int[] arr = {1, 2, 3};\n\n    public static void main(String[] args) {\n        Test t = new Test();\n        t.arr[0] = 99;\n        System.out.println(t.arr[0]);\n        // t.arr = new int[]{4, 5, 6};  // Uncomment this — what happens?\n    }\n}\n```",
+   "a": "**Output:**\n```\n99\n```\n\nUncommenting the last line causes a **compilation error**.\n\n**Why:** `final` on a reference means the **reference cannot be reassigned** — it must always point to the same array. But the **contents** of the array are not protected by `final`. You can freely modify elements.\n\n`final int[] arr` means: `arr` always points to `{1, 2, 3}`, but `arr[0]` can be changed to `99`.\n\n**Common misconception:** Thinking `final` makes objects immutable. It only prevents reassignment of the variable. For true immutability, the object itself must be immutable (like `String`)."
+  },
+  {
+   "id": "core-java/sealed-classes-and-exhaustive-pattern",
+   "n": 19,
+   "title": "Sealed Classes and Exhaustive Pattern Matching (Java 17+/21+)",
+   "difficulty": 3,
+   "group": null,
+   "q": "Does this compile? What's the output? Why is no default branch required in the switch?\n\n```java\nsealed interface Shape permits Circle, Square {}\nrecord Circle(double radius) implements Shape {}\nrecord Square(double side) implements Shape {}\n// record Triangle(double base, double height) implements Shape {}  // Line A\n\npublic class Test {\n    static double area(Shape s) {\n        return switch (s) {\n            case Circle c  -> Math.PI * c.radius() * c.radius();\n            case Square sq -> sq.side() * sq.side();\n        };\n    }\n\n    public static void main(String[] args) {\n        System.out.printf(\"%.2f%n\", area(new Circle(5)));\n        System.out.printf(\"%.2f%n\", area(new Square(3)));\n    }\n}\n```\n\nCan Line A be uncommented?",
+   "a": "> `// Requires Java 21+ (or Java 17+ with --enable-preview)` for switch pattern matching on sealed types.\n\n**Yes, it compiles.** Output:\n\n```\n78.54\n9.00\n```\n\n**Why no `default` branch is needed:** `Shape` is a `sealed` interface that **permits only** `Circle` and `Square` as implementations. The compiler can verify at compile time that the `switch` expression covers every possible subtype. Since both `Circle` and `Square` are handled, the switch is **exhaustive** — no `default` is required.\n\nThis is a key advantage of sealed types: they enable the compiler to enforce exhaustiveness in `switch` expressions and `if-else` chains, catching missing cases at compile time rather than runtime.\n\n**Line A:** Cannot be uncommented. `Triangle` is not listed in the `permits` clause of `Shape`, so it cannot implement `Shape`. Compilation error: `Triangle` is not allowed in the sealed hierarchy.\n\n**Three rules for permitted subtypes:**\n1. Each permitted class must directly extend/implement the sealed type.\n2. Each permitted class must be declared `final`, `sealed`, or `non-sealed`.\n3. `record` types are implicitly `final`, so records work naturally as permitted subtypes.\n\n**`non-sealed` escape hatch:** A permitted subtype declared `non-sealed` reopens the hierarchy — any class can extend it. This breaks exhaustiveness guarantees for the `non-sealed` branch, requiring a `default` in switch expressions.\n\n**Common misconception:** Thinking sealed types are just about restricting subclassing. The real power is **compiler-verified exhaustive matching**, which eliminates entire categories of bugs where a new subtype is added but switch/if-else chains are not updated."
+  },
+  {
+   "id": "core-java/nan-weirdness",
+   "n": 20,
+   "title": "NaN Weirdness",
+   "difficulty": 2,
+   "group": null,
+   "q": "What's the output?\n\n```java\npublic class Test {\n    public static void main(String[] args) {\n        System.out.println(1.0 == 1.0);\n        System.out.println(Double.NaN == Double.NaN);\n        System.out.println(Double.NaN != Double.NaN);\n\n        Double a = Double.NaN;\n        Double b = Double.NaN;\n        System.out.println(a.equals(b));\n    }\n}\n```",
+   "a": "**Output:**\n```\ntrue\nfalse\ntrue\ntrue\n```\n\n**Why:**\n- `1.0 == 1.0` is simply `true`.\n- `Double.NaN == Double.NaN` is `false` — by IEEE 754 specification, NaN is **not equal to anything**, including itself.\n- `Double.NaN != Double.NaN` is `true` — the only value where `x != x`.\n- `a.equals(b)` is `true` — `Double.equals()` **deliberately** treats `NaN` as equal to `NaN` to satisfy the `equals()` contract (reflexivity: `x.equals(x)` must be `true`).\n\n**Key insight:** The `==` operator follows IEEE 754 rules, but `Double.equals()` follows Java's `equals()` contract. They intentionally disagree on NaN.\n\n**Bonus trap:** `Double.equals()` also distinguishes `+0.0` and `-0.0` (they're unequal), while `==` treats them as equal. The opposite of the NaN behavior."
+  },
+  {
+   "id": "core-java/enum-constructor",
+   "n": 21,
+   "title": "Enum Constructor",
+   "difficulty": 2,
+   "group": null,
+   "q": "What's the output?\n\n```java\nenum Color {\n    RED, GREEN, BLUE;\n\n    Color() {\n        System.out.println(\"Constructor called for \" + this.name());\n    }\n}\n\npublic class Test {\n    public static void main(String[] args) {\n        Color c = Color.RED;\n    }\n}\n```",
+   "a": "**Output:**\n```\nConstructor called for RED\nConstructor called for GREEN\nConstructor called for BLUE\n```\n\n**Why:** All three enum constants are created when the enum class is loaded, **even though the code only references `Color.RED`**. Accessing any member of the enum triggers class loading, which initializes **all** constants in declaration order.\n\nEnum constructors are implicitly `private` (you cannot instantiate enums with `new`). Each constant is essentially a `public static final` singleton instance.\n\n**Common misconception:** Thinking only the referenced constant is initialized. All enum constants are created during class initialization."
+  },
+  {
+   "id": "core-java/advanced-enum-features",
+   "n": 22,
+   "title": "Advanced Enum Features",
+   "difficulty": 2,
+   "group": null,
+   "q": "Can an enum implement an interface? Can it have abstract methods? Give an example.",
+   "a": "**Yes**, an enum can implement interfaces. **Yes**, it can have abstract methods — each constant then provides its own implementation.\n\n```java\ninterface Describable {\n    String describe();\n}\n\nenum Operation implements Describable {\n    ADD {\n        @Override\n        public double apply(double a, double b) { return a + b; }\n        @Override\n        public String describe() { return \"Addition\"; }\n    },\n    MULTIPLY {\n        @Override\n        public double apply(double a, double b) { return a * b; }\n        @Override\n        public String describe() { return \"Multiplication\"; }\n    };\n\n    public abstract double apply(double a, double b);\n}\n```\n\nEach constant is an **anonymous subclass** of the enum that overrides the abstract method. This is the **Strategy pattern** baked into the language. Enums can also have fields, constructors, and regular methods — they are full-fledged classes with the constraint of a fixed set of instances.\n\n**What enums cannot do:** Extend another class (they implicitly extend `java.lang.Enum`), or be instantiated with `new`."
+  },
+  {
+   "id": "core-java/covariant-return-types",
+   "n": 23,
+   "title": "Covariant Return Types",
+   "difficulty": 2,
+   "group": null,
+   "q": "What's the output?\n\n```java\n// assume separate files\npublic class Base {\n    public Number getValue() {\n        return 42;\n    }\n}\n\npublic class Derived extends Base {\n    @Override\n    public Integer getValue() {\n        return 99;\n    }\n\n    public static void main(String[] args) {\n        Base b = new Derived();\n        System.out.println(b.getValue());\n    }\n}\n```\n\nWhy does this compile?",
+   "a": "**Output:**\n```\n99\n```\n\n**Why:** This compiles because Java supports **covariant return types** (since Java 5). An overriding method can declare a return type that is a **subtype** of the parent method's return type. `Integer` is a subclass of `Number`, so `Derived.getValue()` returning `Integer` is a valid override of `Base.getValue()` returning `Number`.\n\nAt runtime, `b.getValue()` dynamically dispatches to `Derived.getValue()`, which returns `99`.\n\n**Restriction:** Only return types are covariant. Parameter types must be **exactly** the same (not covariant or contravariant) for it to be an override — otherwise it's an overload."
+  },
+  {
+   "id": "core-java/diamond-problem-class-wins-rule",
+   "n": 24,
+   "title": "Diamond Problem: \"Class Wins\" Rule",
+   "difficulty": 3,
+   "group": null,
+   "q": "Does this compile? If so, what's the output?\n\n```java\ninterface Greeting {\n    default void hello() {\n        System.out.println(\"Hello from Greeting\");\n    }\n}\n\ninterface Farewell {\n    default void hello() {\n        System.out.println(\"Hello from Farewell\");\n    }\n}\n\nclass Base {\n    public void hello() {\n        System.out.println(\"Hello from Base\");\n    }\n}\n\npublic class Test extends Base implements Greeting, Farewell {\n    public static void main(String[] args) {\n        new Test().hello();\n    }\n}\n```\n\nWhat happens if `Test` does not extend `Base`?",
+   "a": "**Yes, it compiles.** Output:\n\n```\nHello from Base\n```\n\n**Why:** Even though `Greeting` and `Farewell` both declare a `default void hello()` method, the class `Base` provides a concrete `hello()` method. Java's resolution rules apply in this order:\n\n1. **Class wins:** A method in the class (or superclass) takes priority over any default method from an interface.\n2. **Most specific interface wins:** If `B extends A` and both have a default, `B`'s wins.\n3. **Otherwise, compile error:** The implementing class must explicitly override and choose.\n\nSince `Test extends Base`, rule 1 applies — `Base.hello()` wins over both interface defaults, and there is no ambiguity.\n\n**Without `Base`:** If `Test` does not extend `Base` (i.e., `class Test implements Greeting, Farewell`), the code **does not compile**. Neither interface is more specific than the other, so rule 3 kicks in and forces `Test` to override `hello()` explicitly:\n\n```java\npublic class Test implements Greeting, Farewell {\n    @Override\n    public void hello() {\n        Greeting.super.hello();  // Choose one, or provide new logic\n    }\n}\n```\n\nYou can call a specific interface's default using `InterfaceName.super.method()`.\n\n**Common misconception:** Thinking Java picks one default arbitrarily or uses \"first declared wins.\" Java makes this a compile-time error unless one of the resolution rules applies."
+  },
+  {
+   "id": "core-java/lambdas-and-effectively-final-variables",
+   "n": 25,
+   "title": "Lambdas and Effectively Final Variables",
+   "difficulty": 3,
+   "group": null,
+   "q": "What's the output? What happens if Line A is uncommented?\n\n```java\nimport java.util.function.*;\n\npublic class Test {\n    public static void main(String[] args) {\n        int x = 10;\n        // x++;  // Line A\n\n        Predicate<Integer> greaterThanX = n -> n > x;\n        Function<Integer, Integer> doubler = n -> n * 2;\n\n        System.out.println(greaterThanX.test(5));\n        System.out.println(greaterThanX.test(15));\n        System.out.println(doubler.andThen(n -> n + 1).apply(5));\n\n        Runnable r = () -> System.out.println(\"run\");\n        r.run();\n    }\n}\n```",
+   "a": "**Output:**\n```\nfalse\ntrue\n11\nrun\n```\n\n**Why:**\n- `greaterThanX.test(5)`: `5 > 10` is `false`.\n- `greaterThanX.test(15)`: `15 > 10` is `true`.\n- `doubler.andThen(n -> n + 1).apply(5)`: `doubler` applies first (`5 * 2 = 10`), then the `andThen` function applies (`10 + 1 = 11`). `andThen` creates a **composed function** that applies functions in sequence.\n- `r.run()`: The lambda `() -> System.out.println(\"run\")` targets the `Runnable` functional interface (single abstract method `void run()`). Prints `\"run\"`.\n\n**If Line A is uncommented:** The code **does not compile**. The lambda `n -> n > x` captures the local variable `x`. Lambdas can only capture local variables that are **effectively final** — meaning the variable is never modified after initialization. Uncommenting `x++` makes `x` non-effectively-final, so the lambda capture is illegal.\n\n**Why this restriction exists:** Lambdas capture the **value** of a local variable, not a reference to it. If the variable could change after capture, the lambda would hold a stale snapshot, leading to confusing bugs. The effectively-final rule prevents this by design.\n\n**Key distinction:** Instance and static fields **can** be freely read and modified inside lambdas — the restriction applies only to local variables and parameters. Fields are accessed through the captured `this` reference (or class reference), which does not change.\n\n**Common misconception:** Thinking `final` and \"effectively final\" are different concepts at runtime. They're the same — \"effectively final\" just means the compiler infers finality without requiring the `final` keyword."
+  },
+  {
+   "id": "core-java/stream-api-reuse-and-lazy-evaluation",
+   "n": 26,
+   "title": "Stream API: Reuse and Lazy Evaluation",
+   "difficulty": 3,
+   "group": null,
+   "q": "What's the output? What happens if Line A is uncommented?\n\n```java\nimport java.util.*;\nimport java.util.stream.*;\n\npublic class Test {\n    public static void main(String[] args) {\n        List<String> names = List.of(\"Alice\", \"Bob\", \"Charlie\", \"Dave\");\n\n        Stream<String> stream = names.stream().filter(s -> s.length() > 3);\n        System.out.println(stream.count());\n        // stream.findFirst();  // Line A\n\n        names.stream()\n            .filter(s -> {\n                System.out.println(\"Filtering: \" + s);\n                return s.startsWith(\"C\");\n            })\n            .limit(1)\n            .forEach(System.out::println);\n    }\n}\n```",
+   "a": "**Output:**\n```\n3\nFiltering: Alice\nFiltering: Bob\nFiltering: Charlie\nCharlie\n```\n\n**Why (stream count):** `names.stream().filter(s -> s.length() > 3)` matches \"Alice\" (5), \"Charlie\" (7), and \"Dave\" (4), so `count()` returns `3`. \"Bob\" (3) does not satisfy `length() > 3`.\n\n**If Line A is uncommented:** `IllegalStateException: stream has already been operated upon or closed`. A stream can only be consumed by **one terminal operation** (`count()`, `findFirst()`, `collect()`, `forEach()`, etc.). After `count()` runs, the stream is closed. Attempting `findFirst()` on the same stream instance throws at runtime.\n\n**Why lazy evaluation matters:** The second pipeline demonstrates that streams process elements **lazily** — operations are not executed until a terminal operation triggers them, and **short-circuiting** operations like `limit(1)` stop processing as soon as enough elements have been found:\n\n1. `\"Alice\"` is pulled from the source, `filter` prints `\"Filtering: Alice\"`, `startsWith(\"C\")` returns `false` — element is dropped.\n2. `\"Bob\"` is pulled, `filter` prints `\"Filtering: Bob\"`, `startsWith(\"C\")` returns `false` — dropped.\n3. `\"Charlie\"` is pulled, `filter` prints `\"Filtering: Charlie\"`, `startsWith(\"C\")` returns `true` — passed to `limit(1)`. Limit is satisfied, pipeline **stops**.\n4. `\"Dave\"` is **never processed** — `limit(1)` short-circuits the pipeline.\n\n**Common misconceptions:**\n- Thinking all elements are filtered before `limit` applies. Streams process element-by-element, not stage-by-stage.\n- Thinking intermediate operations (like `filter`) execute immediately. They are lazy — nothing happens until a terminal operation is called.\n- Thinking you can reuse a stream by calling another terminal operation. Create a new stream from the source instead."
+  },
+  {
+   "id": "core-java/records-java-16",
+   "n": 27,
+   "title": "Records (Java 16+)",
+   "difficulty": 2,
+   "group": null,
+   "q": "What's the output? Do Lines A and B compile?\n\n```java\npublic class Test {\n    record Point(int x, int y) {\n        Point {\n            if (x < 0 || y < 0) throw new IllegalArgumentException(\"Negative\");\n        }\n        // private int z;  // Line A\n    }\n\n    public static void main(String[] args) {\n        Point p1 = new Point(1, 2);\n        Point p2 = new Point(1, 2);\n\n        System.out.println(p1.x());\n        System.out.println(p1.equals(p2));\n        System.out.println(p1.hashCode() == p2.hashCode());\n        System.out.println(p1);\n        // p1.x = 10;  // Line B\n    }\n}\n```",
+   "a": "**Output:**\n```\n1\ntrue\ntrue\nPoint[x=1, y=2]\n```\n\n**Line A does not compile.** Records cannot declare additional instance fields. A record's state is **completely described** by its components (the parameters in the record header). This is fundamental to their design — records are \"transparent carriers for immutable data.\"\n\n**Line B does not compile.** Record components are implicitly `final`. You cannot reassign them after construction. Records are **immutable by design**.\n\n**What records auto-generate:**\n- A `private final` field for each component.\n- A canonical constructor (all components as parameters).\n- Accessor methods named after each component (`x()`, `y()` — not `getX()`).\n- `equals()` based on **all** components (why `p1.equals(p2)` is `true`).\n- `hashCode()` based on **all** components (why the hash codes match).\n- `toString()` in the form `ClassName[field1=value1, field2=value2]`.\n\n**The compact constructor** (shown as `Point { ... }` without parameters) runs **before** the fields are assigned. It is used for validation and normalization. The implicit field assignments happen automatically at the end of the compact constructor.\n\n**What you CAN do with records:**\n- Implement interfaces.\n- Add instance methods.\n- Override the auto-generated `equals()`, `hashCode()`, `toString()`, or accessors.\n\n**What you CANNOT do:**\n- Add instance fields (Line A).\n- Extend another class (records implicitly extend `java.lang.Record`).\n- Be extended (records are implicitly `final`)."
+  },
+  {
+   "id": "core-java/try-with-resources-and-suppressed",
+   "n": 28,
+   "title": "Try-with-Resources and Suppressed Exceptions",
+   "difficulty": 3,
+   "group": null,
+   "q": "What's the output?\n\n```java\npublic class Test {\n    public static void main(String[] args) {\n        try (AutoCloseable a = () -> System.out.println(\"Close A\");\n             AutoCloseable b = () -> System.out.println(\"Close B\")) {\n            System.out.println(\"Try body\");\n            throw new RuntimeException(\"from try\");\n        } catch (Exception e) {\n            System.out.println(\"Caught: \" + e.getMessage());\n            Throwable[] suppressed = e.getSuppressed();\n            System.out.println(\"Suppressed count: \" + suppressed.length);\n        }\n    }\n}\n```",
+   "a": "**Output:**\n```\nTry body\nClose B\nClose A\nCaught: from try\nSuppressed count: 0\n```\n\n**Why:**\n- The try body runs and prints `\"Try body\"`, then throws `RuntimeException(\"from try\")`.\n- Before the catch block runs, the resources are closed in **reverse declaration order**: `b` first, then `a`.\n- The close methods just print and do not throw, so there are **no suppressed exceptions**.\n- The catch block catches the original `\"from try\"` exception.\n\n**If a close method also threw:** That exception would be **suppressed** (attached via `addSuppressed()`) rather than replacing the original — unlike the raw `finally` behavior in Q14. This is a key advantage of try-with-resources.\n\n**Reverse order:** Resources are closed in reverse order because later resources may depend on earlier ones (e.g., a `BufferedWriter` wrapping a `FileOutputStream`)."
+  },
+  {
+   "id": "core-java/array-covariance",
+   "n": 29,
+   "title": "Array Covariance",
+   "difficulty": 2,
+   "group": null,
+   "q": "What's the output?\n\n```java\npublic class Test {\n    public static void main(String[] args) {\n        Object[] arr = new String[3];\n        arr[0] = \"hello\";\n        arr[1] = 42;\n    }\n}\n```\n\nDoes this compile? What happens at runtime?",
+   "a": "**Answer:** It compiles. It throws `ArrayStoreException` at runtime on line `arr[1] = 42`.\n\n**Why:** Java arrays are **covariant**: `String[]` is a subtype of `Object[]`, so the assignment `Object[] arr = new String[3]` is legal at compile time. `arr[0] = \"hello\"` works because `\"hello\"` is a `String`.\n\nBut `arr[1] = 42` autoboxes to `Integer`, and the actual array is a `String[]`. At runtime, the JVM checks the actual component type and throws `ArrayStoreException` because `Integer` is not a `String`.\n\n**Key insight:** This is a known type-safety hole in Java's type system. It exists for historical reasons (generics didn't exist in Java 1.0, and methods like `Arrays.sort(Object[])` needed to work on all arrays). Generics (e.g., `List<T>`) are **invariant** (not covariant) specifically to avoid this problem — `List<String>` is **not** a subtype of `List<Object>`."
+  },
+  {
+   "id": "core-java/object-class-methods",
+   "n": 30,
+   "title": "Object Class Methods",
+   "difficulty": 3,
+   "group": null,
+   "q": "What are the methods defined in java.lang.Object? Which ones are final? Why does clone() have protected access?",
+   "a": "`java.lang.Object` defines **11 methods**:\n\n| Method | Final? | Description |\n|---|---|---|\n| `getClass()` | **Yes** | Returns the runtime class |\n| `hashCode()` | No | Returns hash code (identity-based by default) |\n| `equals(Object)` | No | Reference equality by default |\n| `clone()` | No | Creates a shallow copy |\n| `toString()` | No | Returns `ClassName@hexHashCode` by default |\n| `notify()` | **Yes** | Wakes one thread waiting on this monitor |\n| `notifyAll()` | **Yes** | Wakes all threads waiting on this monitor |\n| `wait()` | **Yes** | Current thread waits on this monitor |\n| `wait(long)` | **Yes** | Waits with timeout |\n| `wait(long, int)` | **Yes** | Waits with timeout (nanos precision) |\n| `finalize()` | No | Called before GC (deprecated since Java 9) |\n\n**Final methods:** `getClass()`, `notify()`, `notifyAll()`, and all three `wait()` variants. These are final because they interact directly with the JVM's internal mechanisms (class metadata, thread scheduling, monitor management) — allowing them to be overridden would break the JVM's concurrency guarantees.\n\n**Why is `clone()` protected?**\n- It signals that cloning is **opt-in**: a class must explicitly override `clone()` as `public` and implement `Cloneable` to support it.\n- If `clone()` were public by default, any code could clone any object — even objects not designed for it.\n- The `protected` access means only the class itself, its subclasses, and classes in the same package can call it, until the class decides to expose it publicly.\n\n**Common misconception:** Thinking `Cloneable` declares a `clone()` method. It doesn't — it's a **marker interface** with no methods. `clone()` is defined in `Object`, and `Cloneable` just tells the JVM that `Object.clone()` should not throw `CloneNotSupportedException`."
+  },
+  {
+   "id": "core-java/reflection-risks-encapsulation-bypass-and",
+   "n": 31,
+   "title": "Reflection: risks, encapsulation bypass, and performance",
+   "difficulty": 3,
+   "group": null,
+   "q": "Reflection -- risks, encapsulation bypass, and performance\n\nGiven this code that uses reflection to call a private method:\n\n```java\npublic class Secret {\n    private String getSecret() {\n        return \"top-secret-value\";\n    }\n}\n\npublic class ReflectionDemo {\n    public static void main(String[] args) throws Exception {\n        Secret obj = new Secret();\n        Method m = Secret.class.getDeclaredMethod(\"getSecret\");\n        m.setAccessible(true);\n        String value = (String) m.invoke(obj);\n        System.out.println(value);\n    }\n}\n```\n\n1. What are the risks of using reflection like this?\n2. How does `setAccessible(true)` bypass encapsulation? What does it\n   actually do at the JVM level?\n3. How does the Java Platform Module System (JPMS, Java 9+) change\n   the behavior of this code? What is `--add-opens` and when would\n   you use it?\n4. What is the performance cost of reflective invocation vs direct\n   method calls? How can you mitigate it?",
+   "a": "**1. Risks of using reflection:**\n\n- **Breaks encapsulation:** Private methods and fields are private for a reason -- they represent internal invariants. Accessing them bypasses the class's public contract. If the internal implementation changes, reflective code silently breaks.\n- **No compile-time safety:** Method names are strings. Typos, renamed methods, and wrong parameter types become runtime errors, not compile errors.\n- **Security vulnerabilities:** Reflection can bypass access controls, modify final fields, and instantiate objects without constructors. If untrusted input controls the reflected method/class name, it becomes a remote code execution vector.\n- **Breaks refactoring tools:** IDEs cannot track reflective access, so \"Find Usages\" and \"Rename\" miss these call sites.\n\n**2. What `setAccessible(true)` actually does:**\n\n```java\nm.setAccessible(true);  // suppresses access checks for this Method object\n```\n\nIt does NOT change the visibility of the method itself. It tells the JVM to skip the access check when this specific `Method` (or `Field`, `Constructor`) object is used. Other code using a different `Method` object for the same method would still be blocked.\n\nUnder the hood, the JVM maintains an `override` flag on `AccessibleObject`. When `override = true`, the JVM skips the `checkAccess()` call that normally verifies the caller has permission.\n\n**3. JPMS (Java 9+) changes everything:**\n\nIn modular Java, `setAccessible(true)` throws `InaccessibleObjectException` if the target class is in a module that does not `opens` the package:\n\n```\njava.lang.reflect.InaccessibleObjectException:\n  Unable to make private java.lang.String Secret.getSecret() accessible:\n  module com.example does not \"opens com.example\" to unnamed module\n```\n\n**Module system controls:**\n\n```java\n// module-info.java\nmodule com.example {\n    exports com.example.api;          // public API -- compile + reflect\n    opens com.example.internal;       // allows reflection into this package\n    opens com.example.model to\n        com.fasterxml.jackson.databind; // opens only to specific modules\n}\n```\n\n**`--add-opens` JVM flag:**\n```bash\njava --add-opens com.example/com.example.internal=ALL-UNNAMED -jar app.jar\n```\n\nUsed when you need reflection into a module you do not control (e.g., frameworks reflecting into `java.base`). This is a workaround, not a best practice.\n\n| Access level | Pre-JPMS | With JPMS (not opened) | With JPMS (opened) |\n|---|---|---|---|\n| `public` method | Allowed | Allowed (if exported) | Allowed |\n| `private` + `setAccessible` | Allowed | `InaccessibleObjectException` | Allowed |\n| Deep reflection on JDK internals | Allowed (warning in Java 9-15) | Blocked (Java 16+) | Requires `--add-opens` |\n\n**4. Performance cost:**\n\nReflective invocation is **50-100x slower** than direct invocation for a single call, due to:\n\n- Access check overhead (even when `setAccessible(true)` skips some checks).\n- Method lookup via string name.\n- Boxing/unboxing of arguments and return values.\n- No JIT inlining -- the JVM cannot inline a reflective call.\n\n**Mitigation strategies:**\n\n```java\n// 1. Cache the Method object (avoid repeated lookups)\nprivate static final Method SECRET_METHOD;\nstatic {\n    try {\n        SECRET_METHOD = Secret.class.getDeclaredMethod(\"getSecret\");\n        SECRET_METHOD.setAccessible(true);\n    } catch (NoSuchMethodException e) {\n        throw new ExceptionInInitializerError(e);\n    }\n}\n\n// 2. Use MethodHandle (Java 7+) -- JIT can inline these\nMethodHandles.Lookup lookup = MethodHandles.privateLookupIn(\n    Secret.class, MethodHandles.lookup());\nMethodHandle mh = lookup.findVirtual(Secret.class, \"getSecret\",\n    MethodType.methodType(String.class));\nString value = (String) mh.invoke(obj);  // near direct-call performance\n\n// 3. Use LambdaMetafactory (Java 8+) -- generates a direct call site\n// Used internally by lambda expressions; can be used for maximum performance\n```\n\n| Approach | Relative speed | JIT inlinable | Compile-time safety |\n|---|---|---|---|\n| Direct call | 1x (baseline) | Yes | Yes |\n| `MethodHandle` (cached) | ~1-2x | Yes (after warmup) | No |\n| `Method.invoke` (cached) | ~5-10x | No | No |\n| `Method.invoke` (uncached) | ~50-100x | No | No |\n\n**Common misconception:** Thinking reflection is always slow. A cached `MethodHandle` can be as fast as a direct call after JIT warmup. The real costs are (1) uncached lookups and (2) the loss of compile-time safety, not raw speed."
+  },
+  {
+   "id": "core-java/custom-annotations-retry",
+   "n": 32,
+   "title": "Custom Annotations: @Retry",
+   "difficulty": 2,
+   "group": null,
+   "q": "Custom Annotations -- write a @Retry annotation\n\nWrite a custom `@Retry` annotation with `maxAttempts` and `delay`\nparameters. Answer:\n\n1. What `@Retention` and `@Target` do you need, and why?\n2. What is the difference between `RetentionPolicy.SOURCE`,\n   `RetentionPolicy.CLASS`, and `RetentionPolicy.RUNTIME`?\n3. Show how Spring AOP (or a plain `InvocationHandler` proxy) would\n   process this annotation at runtime to automatically retry a method\n   on failure.\n4. Can annotation values be determined at runtime (e.g., from a config\n   file)? Why or why not?",
+   "a": "**1. The annotation definition:**\n\n```java\nimport java.lang.annotation.ElementType;\nimport java.lang.annotation.Retention;\nimport java.lang.annotation.RetentionPolicy;\nimport java.lang.annotation.Target;\n\n@Retention(RetentionPolicy.RUNTIME)   // available via reflection at runtime\n@Target(ElementType.METHOD)           // can only annotate methods\npublic @interface Retry {\n    int maxAttempts() default 3;\n    long delay() default 1000;         // milliseconds\n    Class<? extends Throwable>[] retryOn() default { Exception.class };\n}\n```\n\n**2. Retention policies explained:**\n\n| Policy | Kept in .class file? | Available at runtime? | Use case |\n|---|---|---|---|\n| `SOURCE` | No | No | Compile-time tools only (e.g., `@Override`, `@SuppressWarnings`) |\n| `CLASS` | Yes | No | Bytecode processing tools (default if not specified) |\n| `RUNTIME` | Yes | Yes | Frameworks that read annotations via reflection |\n\nFor `@Retry`, we need `RUNTIME` because Spring AOP reads annotations at runtime via reflection.\n\n`@Target(ElementType.METHOD)` restricts where the annotation can be placed. Without it, the annotation can go anywhere (class, field, parameter, etc.), which would be meaningless for retry logic.\n\n**3. Spring AOP implementation:**\n\n```java\nimport org.aspectj.lang.ProceedingJoinPoint;\nimport org.aspectj.lang.annotation.Around;\nimport org.aspectj.lang.annotation.Aspect;\nimport org.aspectj.lang.reflect.MethodSignature;\nimport org.springframework.stereotype.Component;\n\n@Aspect\n@Component\npublic class RetryAspect {\n\n    @Around(\"@annotation(Retry)\")\n    public Object retry(ProceedingJoinPoint joinPoint) throws Throwable {\n        MethodSignature signature = (MethodSignature) joinPoint.getSignature();\n        Retry retry = signature.getMethod().getAnnotation(Retry.class);\n\n        int maxAttempts = retry.maxAttempts();\n        long delay = retry.delay();\n        Class<? extends Throwable>[] retryOn = retry.retryOn();\n\n        Throwable lastException = null;\n\n        for (int attempt = 1; attempt <= maxAttempts; attempt++) {\n            try {\n                return joinPoint.proceed();\n            } catch (Throwable t) {\n                if (!isRetryable(t, retryOn)) {\n                    throw t;  // not a retryable exception -- fail immediately\n                }\n                lastException = t;\n                if (attempt < maxAttempts) {\n                    Thread.sleep(delay);\n                }\n            }\n        }\n        throw lastException;  // all attempts exhausted\n    }\n\n    private boolean isRetryable(Throwable t,\n                                 Class<? extends Throwable>[] retryOn) {\n        for (Class<? extends Throwable> clazz : retryOn) {\n            if (clazz.isAssignableFrom(t.getClass())) {\n                return true;\n            }\n        }\n        return false;\n    }\n}\n```\n\n**Usage:**\n\n```java\n@Service\npublic class PaymentService {\n\n    @Retry(maxAttempts = 3, delay = 2000, retryOn = { IOException.class })\n    public PaymentResult processPayment(PaymentRequest request) {\n        return paymentGateway.charge(request);  // may throw IOException\n    }\n}\n```\n\n**Plain Java alternative (without Spring AOP) using `InvocationHandler`:**\n\n```java\npublic class RetryProxy {\n\n    @SuppressWarnings(\"unchecked\")\n    public static <T> T create(T target, Class<T> iface) {\n        return (T) Proxy.newProxyInstance(\n            iface.getClassLoader(),\n            new Class<?>[]{ iface },\n            (proxy, method, args) -> {\n                Retry retry = method.getAnnotation(Retry.class);\n                if (retry == null) {\n                    return method.invoke(target, args);\n                }\n\n                Throwable lastException = null;\n                for (int i = 1; i <= retry.maxAttempts(); i++) {\n                    try {\n                        return method.invoke(target, args);\n                    } catch (InvocationTargetException e) {\n                        lastException = e.getCause();\n                        if (i < retry.maxAttempts()) {\n                            Thread.sleep(retry.delay());\n                        }\n                    }\n                }\n                throw lastException;\n            }\n        );\n    }\n}\n```\n\n**4. Can annotation values be determined at runtime?**\n\nNo. Annotation element values must be **compile-time constants**: primitives, `String`, `Class`, enums, other annotations, or arrays of these. You cannot write:\n\n```java\n@Retry(maxAttempts = Integer.parseInt(System.getenv(\"MAX_RETRIES\")))  // DOES NOT COMPILE\n```\n\n**Workaround:** Use a placeholder string and resolve it in the aspect:\n\n```java\n@Retention(RetentionPolicy.RUNTIME)\n@Target(ElementType.METHOD)\npublic @interface Retry {\n    String maxAttemptsExpression() default \"3\";   // e.g., \"${retry.maxAttempts}\"\n}\n\n// In the aspect:\nint maxAttempts = environment.resolveRequiredPlaceholders(\n    retry.maxAttemptsExpression());\n```\n\nThis is exactly how Spring's `@Value(\"${...}\")` and `@Scheduled(cron = \"${...}\")` work.\n\n**Common misconception:** Thinking annotations can hold any type. Annotation elements are limited to: primitives, `String`, `Class<?>`, enums, other annotation types, and 1-D arrays of these. No `List`, `Map`, `Object`, or arbitrary types allowed."
+  }
+ ]
+}

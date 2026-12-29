@@ -2,6 +2,7 @@
 
 ---
 
+<!-- id: testing/junit-5-lifecycle-beforeall-vs-beforeeach -->
 ## Q1: JUnit 5 Lifecycle -- @BeforeAll vs @BeforeEach, @Nested, Test Instance Lifecycle ★★
 
 Explain the difference between `@BeforeAll` and `@BeforeEach`. What is the default test instance lifecycle, and how does `@TestInstance(Lifecycle.PER_CLASS)` change behavior? How do `@Nested` classes interact with the outer class's lifecycle methods?
@@ -55,6 +56,7 @@ Follow-up: Why must `@BeforeAll` be `static` by default? What happens if you swi
 
 ---
 
+<!-- id: testing/parameterizedtest-valuesource-csvsource -->
 ## Q2: @ParameterizedTest -- @ValueSource, @CsvSource, @MethodSource ★★
 
 What is the difference between `@ValueSource`, `@CsvSource`, and `@MethodSource`? When would you use each one? What happens if a `@MethodSource` method is not static?
@@ -98,6 +100,7 @@ Follow-up: The empty string `""` in the `@ValueSource` -- is that a valid palind
 
 ---
 
+<!-- id: testing/mockito-fundamentals-mock-vs-spy-vs-stub -->
 ## Q3: Mockito Fundamentals -- mock vs spy vs stub ★★
 
 What is the actual difference between a mock, a spy, and a stub? Most developers use `mock()` for everything -- when does that break? Show what happens when you spy on a class with side effects in its methods.
@@ -139,6 +142,7 @@ Follow-up: How do you fix the spy problem above? (Hint: `doReturn(...).when(...)
 
 ---
 
+<!-- id: testing/mockito-verify-vs-assert-when-does-verify -->
 ## Q4: Mockito verify vs assert -- When Does verify Add Value? ★★
 
 When does `verify()` actually matter, and when is it just noise? Show a test that verifies but does not assert -- explain why it gives false confidence.
@@ -178,6 +182,7 @@ Follow-up: When is `verifyNoMoreInteractions()` appropriate vs paranoid?
 
 ---
 
+<!-- id: testing/argument-captors-argumentcaptor-vs -->
 ## Q5: Argument Captors -- ArgumentCaptor vs argThat ★★
 
 When should you use `ArgumentCaptor` vs `argThat()`? Show an example of capturing a complex object to inspect its fields.
@@ -221,6 +226,7 @@ Follow-up: What happens if `send()` is called multiple times and you use `captor
 
 ---
 
+<!-- id: testing/springboottest-vs-webmvctest-vs -->
 ## Q6: @SpringBootTest vs @WebMvcTest vs @DataJpaTest ★★★
 
 What does each annotation load? Why is using `@SpringBootTest` for every test a problem? What is a "test slice"?
@@ -272,6 +278,7 @@ Follow-up: You have 500 tests. 400 use `@SpringBootTest`. Each takes 20 seconds 
 
 ---
 
+<!-- id: testing/test-doubles-mock-stub-fake-dummy-spy -->
 ## Q7: Test Doubles -- mock, stub, fake, dummy, spy ★★
 
 What is the difference between all five types of test doubles? When is each appropriate? Show code for each.
@@ -340,6 +347,7 @@ Follow-up: You need to test a service that calls an external payment API. Which 
 
 ---
 
+<!-- id: testing/testing-transactional-behavior-auto -->
 ## Q8: Testing @Transactional Behavior -- Auto-Rollback Pitfalls ★★★
 
 Why do tests annotated with `@Transactional` automatically roll back? When does this hide real bugs?
@@ -401,6 +409,7 @@ Follow-up: How do you write tests that catch these bugs?
 
 ---
 
+<!-- id: testing/code-coverage-trap-100-coverage-broken -->
 ## Q9: Code Coverage Trap -- 100% Coverage, Broken Code ★★
 
 Why can a method have 100% line coverage but still contain a bug? Show a concrete example.
@@ -448,6 +457,7 @@ Follow-up: What metric is more meaningful than line coverage? (Hint: mutation te
 
 ---
 
+<!-- id: testing/tdd-vs-bdd-what-problem-does-each-solve -->
 ## Q10: TDD vs BDD -- What Problem Does Each Solve? ★★
 
 What is the actual difference between TDD and BDD? When is TDD overkill? Show the Given/When/Then structure.
@@ -493,6 +503,7 @@ Follow-up: You have a simple CRUD app with no business logic. Is TDD worth it? W
 
 ---
 
+<!-- id: testing/testing-async-code-completablefuture -->
 ## Q11: Testing Async Code -- CompletableFuture, @Async, Scheduled Tasks ★★★
 
 How do you test asynchronous code in Java? What are the common pitfalls where tests pass but the code is broken?
@@ -570,6 +581,7 @@ Follow-up: How do you test that an `@Async` method is actually running asynchron
 
 ---
 
+<!-- id: testing/integration-testing-pitfalls-test -->
 ## Q12: Integration Testing Pitfalls -- Test Pollution, Port Conflicts, State Leaks ★★★
 
 What are the most common integration test failures that are caused by test infrastructure, not actual bugs? Show examples of test pollution, port conflicts, and database state leaks.

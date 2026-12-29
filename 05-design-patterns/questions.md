@@ -5,6 +5,7 @@
 
 ---
 
+<!-- id: design-patterns/singleton-thread-safe-implementations -->
 ### Q1. Singleton: Thread-Safe Implementations ★★★
 
 What are the different ways to implement a thread-safe Singleton in Java? Explain why double-checked locking was broken before Java 5, what the JMM change fixed, and why the enum approach is considered the best practice by Josh Bloch.
@@ -32,6 +33,7 @@ public class ConnectionManager {
 
 ---
 
+<!-- id: design-patterns/factory-method-vs-abstract-factory-vs -->
 ### Q2. Factory Method vs Abstract Factory vs Builder ★★
 
 All three are creational patterns. When would you choose one over the other? Give a concrete scenario for each where the other two would be a poor fit.
@@ -55,6 +57,7 @@ public class NotificationService {
 
 ---
 
+<!-- id: design-patterns/strategy-vs-state -->
 ### Q3. Strategy vs State ★★
 
 Both patterns use composition and delegate to an interface. An interviewer says "they look identical in a UML diagram." What is the *real* difference in intent and responsibility for switching behavior?
@@ -95,6 +98,7 @@ public class InvoiceService {
 
 ---
 
+<!-- id: design-patterns/observer-pattern-and-javas-built-in -->
 ### Q4. Observer Pattern and Java's Built-In Mechanisms ★★
 
 How does the Observer pattern work, and how does it relate to `java.util.Observer`/`Observable`, `PropertyChangeListener`, Java 9 `Flow` API, and Spring's `ApplicationEvent` system? Why was `java.util.Observable` deprecated?
@@ -123,6 +127,7 @@ public class StockTicker {
 
 ---
 
+<!-- id: design-patterns/decorator-vs-proxy -->
 ### Q5. Decorator vs Proxy ★★★
 
 Both wrap an object behind the same interface. In what fundamental way do their *intents* differ? Can a single class be both a Decorator and a Proxy? Give an example from the JDK for each.
@@ -149,6 +154,7 @@ public class CachingUserRepository implements UserRepository {
 
 ---
 
+<!-- id: design-patterns/template-method-vs-strategy -->
 ### Q6. Template Method vs Strategy ★★
 
 Both let you vary part of an algorithm. One uses inheritance, the other composition. When is Template Method actually the better choice despite the conventional preference for composition over inheritance?
@@ -182,6 +188,7 @@ public abstract class OrderProcessor {
 
 ---
 
+<!-- id: design-patterns/adapter-vs-facade-vs-bridge -->
 ### Q7. Adapter vs Facade vs Bridge ★★
 
 All three are structural patterns that sit between a client and some target code. How do their purposes differ? Draw the line: when does an Adapter stop being an Adapter and start being a Facade?
@@ -209,6 +216,7 @@ public class PaymentGateway {
 
 ---
 
+<!-- id: design-patterns/dependency-injection -->
 ### Q8. Dependency Injection ★
 
 What specific problem does Dependency Injection solve? A junior developer says "it's just passing arguments to a constructor." Are they wrong? Explain the difference between DI the *principle* and a DI *container/framework*.
@@ -230,6 +238,7 @@ public class ReportService {
 
 ---
 
+<!-- id: design-patterns/immutable-object-pattern -->
 ### Q9. Immutable Object Pattern ★★
 
 How do you create a truly immutable class in Java? What subtle mistakes can break immutability even when all fields are `final`? How does Java 14+ `record` help, and where does it fall short?
@@ -258,6 +267,7 @@ public final class Event {
 
 ---
 
+<!-- id: design-patterns/solid-principles-real-world-violations -->
 ### Q10. SOLID Principles -- Real-World Violations ★★★
 
 For each SOLID principle, give one concrete, common violation you have seen in production Java code and explain how to fix it. Focus on the two principles developers violate most often: the Single Responsibility Principle and the Dependency Inversion Principle.
@@ -290,6 +300,7 @@ public class UserController {
 
 ---
 
+<!-- id: design-patterns/iterator-pattern -->
 ### Q11. Iterator Pattern ★★
 
 Why does Java's `Iterator` interface include a `remove()` method? What happens if you call `remove()` twice without calling `next()` in between? What is `ConcurrentModificationException` and how does the fail-fast mechanism work?
@@ -312,6 +323,7 @@ for (String name : names) {
 
 ---
 
+<!-- id: design-patterns/command-pattern -->
 ### Q12. Command Pattern ★★
 
 How does the Command pattern decouple the invoker from the receiver? How does it enable undo/redo functionality? Name a real-world framework that uses the Command pattern.
@@ -342,6 +354,7 @@ public class TextEditor {
 
 ---
 
+<!-- id: design-patterns/chain-of-responsibility -->
 ### Q13. Chain of Responsibility ★★★
 
 How does the Chain of Responsibility pattern work? How do Servlet `Filter` chains and Spring `HandlerInterceptor`s use this pattern? What is the difference between a "pure" chain (only one handler processes) and a "pipeline" chain (every handler processes)?
@@ -375,6 +388,7 @@ public class RequestHandler {
 
 ---
 
+<!-- id: design-patterns/builder-vs-constructor-telescoping -->
 ### Q14. Builder vs Constructor Telescoping ★★
 
 When does the Builder pattern become essential over constructor overloading? What is the "telescoping constructor" anti-pattern and why does it fail at scale?
@@ -422,6 +436,7 @@ public class ServerConfig {
 
 ---
 
+<!-- id: design-patterns/java-stream-api-which-design-patterns -->
 ### Q15. Java Stream API: Which Design Patterns? ★★★
 
 The Java Stream API combines multiple design patterns. Identify which patterns are at work in this pipeline and explain each one:

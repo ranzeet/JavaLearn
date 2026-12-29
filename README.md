@@ -1,6 +1,6 @@
 # JavaLearn
 
-206 tricky interview questions with detailed answers across 12 topics — designed to expose shallow knowledge and build real understanding.
+211 tricky interview questions with detailed answers across 12 topics — designed to expose shallow knowledge and build real understanding.
 
 New here? Start with the [study guide](00-study-guide.md) (3-day, 1-week, 2-week and 1-month plans).
 

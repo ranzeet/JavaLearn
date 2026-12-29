@@ -2,6 +2,7 @@
 
 ---
 
+<!-- id: core-java/integer-cache-gotcha -->
 ### A1 — Integer Cache Gotcha
 
 **Output:**
@@ -18,6 +19,7 @@ For `128`, the value is outside the guaranteed cache range, so `c` and `d` are *
 
 ---
 
+<!-- id: core-java/string-pool-and-intern -->
 ### A2 — String Pool and intern()
 
 **Output:**
@@ -36,6 +38,7 @@ true
 
 ---
 
+<!-- id: core-java/initialization-order -->
 ### A3 — Initialization Order
 
 **Output:**
@@ -61,6 +64,7 @@ Constructor
 
 ---
 
+<!-- id: core-java/constructor-calls-overridden-method -->
 ### A4 — Constructor Calls Overridden Method
 
 **Output:**
@@ -78,6 +82,7 @@ The initialization order is: (1) allocate memory and zero-fill fields, (2) paren
 
 ---
 
+<!-- id: core-java/finally-runs-even-after-return -->
 ### A5 — finally Runs Even After return
 
 **Output:**
@@ -92,6 +97,7 @@ The `return` in `try` is deferred — `finally` runs before the method actually 
 
 ---
 
+<!-- id: core-java/finally-modifies-a-primitive-after-return -->
 ### A6 — finally Modifies a Primitive After return
 
 **Output:**
@@ -107,6 +113,7 @@ The `return` in `try` is deferred — `finally` runs before the method actually 
 
 ---
 
+<!-- id: core-java/pattern-matching-instanceof-java-16 -->
 ### A7 — Pattern Matching instanceof (Java 16+)
 
 **Output:**
@@ -131,6 +138,7 @@ Three behaviors to note:
 
 ---
 
+<!-- id: core-java/swap-doesnt-work -->
 ### A8 — Swap Doesn't Work
 
 **Output:**
@@ -142,6 +150,7 @@ x = 1, y = 2
 
 ---
 
+<!-- id: core-java/implicit-casting-with-compound-assignment -->
 ### A9 — Implicit Casting with Compound Assignment
 
 **Answer:** Yes, it compiles as written. Output:
@@ -161,6 +170,7 @@ This is a deliberate design decision to make compound operators and increment/de
 
 ---
 
+<!-- id: core-java/equals-and-reference-equality-with-mixed -->
 ### A10 — equals() and Reference Equality with Mixed Types
 
 **Output:**
@@ -179,6 +189,7 @@ false
 
 ---
 
+<!-- id: core-java/static-method-hiding -->
 ### A11 — Static Method Hiding
 
 **Output:**
@@ -194,6 +205,7 @@ If `greet()` were an instance method, the output would be `"Hello from Child"` d
 
 ---
 
+<!-- id: core-java/hashcode-equals-contract -->
 ### A12 — hashCode/equals Contract
 
 **Direct answer:** If two objects are equal according to `equals()`, they **must** have the same `hashCode()`. Violating this contract breaks hash-based collections (`HashMap`, `HashSet`, `Hashtable`).
@@ -222,6 +234,7 @@ The `get` call creates a new `Key` object. It's `equal` to `k`, but has a differ
 
 ---
 
+<!-- id: core-java/stringbuilder-doesnt-override-equals -->
 ### A13 — StringBuilder Doesn't Override equals()
 
 **Output:**
@@ -236,6 +249,7 @@ false
 
 ---
 
+<!-- id: core-java/exception-swallowed-by-finally -->
 ### A14 — Exception Swallowed by finally
 
 **Output:**
@@ -251,6 +265,7 @@ This is a dangerous antipattern. In production code, if `finally` can throw, the
 
 ---
 
+<!-- id: core-java/abstract-class-vs-interface-java-8 -->
 ### A15 — Abstract Class vs Interface (Java 8+)
 
 | Feature | Abstract Class | Interface |
@@ -277,6 +292,7 @@ This is a dangerous antipattern. In production code, if `finally` can throw, the
 
 ---
 
+<!-- id: core-java/variable-shadowing -->
 ### A16 — Variable Shadowing
 
 **Output:**
@@ -303,6 +319,7 @@ This is a dangerous antipattern. In production code, if `finally` can throw, the
 
 ---
 
+<!-- id: core-java/method-overloading-resolution-order -->
 ### A17 — Method Overloading Resolution Order
 
 **Output with all methods present:**
@@ -330,6 +347,7 @@ The compiler **autoboxes** `int` to `Integer`. Autoboxing has higher priority th
 
 ---
 
+<!-- id: core-java/final-reference-vs-final-object -->
 ### A18 — final Reference vs final Object
 
 **Output:**
@@ -347,6 +365,7 @@ Uncommenting the last line causes a **compilation error**.
 
 ---
 
+<!-- id: core-java/sealed-classes-and-exhaustive-pattern -->
 ### A19 — Sealed Classes and Exhaustive Pattern Matching (Java 17+/21+)
 
 > `// Requires Java 21+ (or Java 17+ with --enable-preview)` for switch pattern matching on sealed types.
@@ -375,6 +394,7 @@ This is a key advantage of sealed types: they enable the compiler to enforce exh
 
 ---
 
+<!-- id: core-java/nan-weirdness -->
 ### A20 — NaN Weirdness
 
 **Output:**
@@ -397,6 +417,7 @@ true
 
 ---
 
+<!-- id: core-java/enum-constructor -->
 ### A21 — Enum Constructor
 
 **Output:**
@@ -414,6 +435,7 @@ Enum constructors are implicitly `private` (you cannot instantiate enums with `n
 
 ---
 
+<!-- id: core-java/advanced-enum-features -->
 ### A22 — Advanced Enum Features
 
 **Yes**, an enum can implement interfaces. **Yes**, it can have abstract methods — each constant then provides its own implementation.
@@ -447,6 +469,7 @@ Each constant is an **anonymous subclass** of the enum that overrides the abstra
 
 ---
 
+<!-- id: core-java/covariant-return-types -->
 ### A23 — Covariant Return Types
 
 **Output:**
@@ -462,6 +485,7 @@ At runtime, `b.getValue()` dynamically dispatches to `Derived.getValue()`, which
 
 ---
 
+<!-- id: core-java/diamond-problem-class-wins-rule -->
 ### A24 — Diamond Problem: "Class Wins" Rule
 
 **Yes, it compiles.** Output:
@@ -495,6 +519,7 @@ You can call a specific interface's default using `InterfaceName.super.method()`
 
 ---
 
+<!-- id: core-java/lambdas-and-effectively-final-variables -->
 ### A25 — Lambdas and Effectively Final Variables
 
 **Output:**
@@ -521,6 +546,7 @@ run
 
 ---
 
+<!-- id: core-java/stream-api-reuse-and-lazy-evaluation -->
 ### A26 — Stream API: Reuse and Lazy Evaluation
 
 **Output:**
@@ -550,6 +576,7 @@ Charlie
 
 ---
 
+<!-- id: core-java/records-java-16 -->
 ### A27 — Records (Java 16+)
 
 **Output:**
@@ -586,6 +613,7 @@ Point[x=1, y=2]
 
 ---
 
+<!-- id: core-java/try-with-resources-and-suppressed -->
 ### A28 — Try-with-Resources and Suppressed Exceptions
 
 **Output:**
@@ -609,6 +637,7 @@ Suppressed count: 0
 
 ---
 
+<!-- id: core-java/array-covariance -->
 ### A29 — Array Covariance
 
 **Answer:** It compiles. It throws `ArrayStoreException` at runtime on line `arr[1] = 42`.
@@ -621,6 +650,7 @@ But `arr[1] = 42` autoboxes to `Integer`, and the actual array is a `String[]`. 
 
 ---
 
+<!-- id: core-java/object-class-methods -->
 ### A30 — Object Class Methods
 
 `java.lang.Object` defines **11 methods**:
@@ -650,6 +680,7 @@ But `arr[1] = 42` autoboxes to `Integer`, and the actual array is a `String[]`. 
 
 ---
 
+<!-- id: core-java/reflection-risks-encapsulation-bypass-and -->
 ### A31 — Reflection: risks, encapsulation bypass, and performance
 
 **1. Risks of using reflection:**
@@ -749,6 +780,7 @@ String value = (String) mh.invoke(obj);  // near direct-call performance
 
 ---
 
+<!-- id: core-java/custom-annotations-retry -->
 ### A32 — Custom Annotations: @Retry
 
 **1. The annotation definition:**

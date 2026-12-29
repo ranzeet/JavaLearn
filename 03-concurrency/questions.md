@@ -2,6 +2,7 @@
 
 ---
 
+<!-- id: concurrency/thread-vs-runnable-vs-callable -->
 ## Q1. Thread vs Runnable vs Callable ★
 
 What does the following code print? Pay close attention to each `submit` overload and the return value of `get()`.
@@ -30,6 +31,7 @@ Follow-up: Why does `f2.get()` return `null`? Why does `f3.get()` return `99` ev
 
 ---
 
+<!-- id: concurrency/synchronized-method-vs-block-class-level -->
 ## Q2. synchronized -- Method vs Block, Class-Level vs Object-Level Locking ★★
 
 Two threads call `methodA()` and `methodB()` simultaneously on the **same** instance. Can they run concurrently?
@@ -56,6 +58,7 @@ Follow-up: What if both methods used `synchronized (this)`? What if `methodA` we
 
 ---
 
+<!-- id: concurrency/volatile-what-it-guarantees-and-what-it -->
 ## Q3. volatile -- What It Guarantees and What It DOESN'T ★★
 
 Is the following class thread-safe? Explain.
@@ -78,6 +81,7 @@ Follow-up: What exactly does `volatile` guarantee? Name one thing it guarantees 
 
 ---
 
+<!-- id: concurrency/wait-notify-notifyall-why-inside -->
 ## Q4. wait()/notify()/notifyAll() -- Why Inside synchronized? ★★
 
 What exception does this code throw at runtime, and why?
@@ -100,6 +104,7 @@ Follow-up: Why did Java designers mandate calling `wait()`/`notify()` only insid
 
 ---
 
+<!-- id: concurrency/thread-lifecycle-and-states -->
 ## Q5. Thread Lifecycle and States ★
 
 What does this code print for each state? Be precise about the difference between `WAITING` and `BLOCKED`.
@@ -139,6 +144,7 @@ Follow-up: Can a thread move directly from `WAITING` to `RUNNABLE`? What is the 
 
 ---
 
+<!-- id: concurrency/deadlock-livelock-starvation -->
 ## Q6. Deadlock, Livelock, Starvation ★★★
 
 Will this code deadlock? If yes, describe the exact sequence. The `CountDownLatch` guarantees both threads hold their first lock before either tries the second. Is the deadlock now deterministic?
@@ -179,6 +185,7 @@ Follow-up: How would you detect this programmatically? How would you fix it with
 
 ---
 
+<!-- id: concurrency/threadlocal-use-cases-and-memory-leak -->
 ## Q7. ThreadLocal -- Use Cases and Memory Leak Risks ★★
 
 What does the following code print, and what is the hidden danger? Focus on what `Task 3` and `Task 4` see.
@@ -234,6 +241,7 @@ Follow-up: Why does `ThreadLocal` cause memory leaks specifically in thread pool
 
 ---
 
+<!-- id: concurrency/completablefuture-thread-ambiguity-and -->
 ## Q8. CompletableFuture Thread Ambiguity and Future Exception Handling ★★
 
 What thread runs each `thenApply` stage? Is it always the same thread?
@@ -277,6 +285,7 @@ Follow-up: What is the rule for which thread runs a non-async `thenApply`? What 
 
 ---
 
+<!-- id: concurrency/reentrantlock-vs-synchronized -->
 ## Q9. ReentrantLock vs synchronized ★★
 
 What is the output? What happens if you remove the `finally` block?
@@ -318,6 +327,7 @@ Follow-up: Name three capabilities `ReentrantLock` provides that `synchronized` 
 
 ---
 
+<!-- id: concurrency/countdownlatch-cyclicbarrier-semaphore -->
 ## Q10. CountDownLatch, CyclicBarrier, Semaphore ★★
 
 What is the output order? Can `CyclicBarrier` be used in place of `CountDownLatch` here?
@@ -362,6 +372,7 @@ Follow-up: What is the fundamental difference between `CountDownLatch` and `Cycl
 
 ---
 
+<!-- id: concurrency/atomic-classes-and-cas -->
 ## Q11. Atomic Classes and CAS ★★★
 
 Is `SafeSequence` truly thread-safe? What about `UnsafeCheck`?
@@ -395,6 +406,7 @@ Follow-up: What is CAS (Compare-And-Swap)? What is the ABA problem? How does Jav
 
 ---
 
+<!-- id: concurrency/happens-before-relationship -->
 ## Q12. Happens-Before Relationship ★★★
 
 Can the assertion fail? Explain using happens-before rules.
@@ -423,6 +435,7 @@ Follow-up: What if `flag` were NOT `volatile`? What does "happens-before" mean f
 
 ---
 
+<!-- id: concurrency/producer-consumer-problem -->
 ## Q13. Producer-Consumer Problem ★★
 
 The following code has a subtle bug. Find it.
@@ -459,6 +472,7 @@ Follow-up: What is a "spurious wakeup"? Why must `wait()` always be called in a 
 
 ---
 
+<!-- id: concurrency/thread-safety-of-collections -->
 ## Q14. Thread Safety of Collections ★★
 
 What can go wrong with this code?
@@ -491,6 +505,7 @@ Follow-up: Why does `Collections.synchronizedList()` not make iteration safe? Wh
 
 ---
 
+<!-- id: concurrency/fork-join-framework -->
 ## Q15. Fork/Join Framework ★★★
 
 What is the output? What happens if you replace `invokeAll` with sequential `fork()` calls?
@@ -539,6 +554,7 @@ Follow-up: What is work-stealing? Why is `fork()` then `compute()` then `join()`
 
 ---
 
+<!-- id: concurrency/virtual-threads-java-21 -->
 ## Q16. Virtual Threads (Java 21) ★★
 
 What is the fundamental difference between virtual threads and platform threads? What problem does Part B demonstrate?
@@ -603,6 +619,7 @@ Follow-up: What is "pinning" in the context of virtual threads? Why does `synchr
 
 ---
 
+<!-- id: concurrency/stampedlock-optimistic-read-pattern -->
 ## Q17. StampedLock -- Optimistic Read Pattern ★★★
 
 What can go wrong if you remove the `validate()` check? When would you choose `StampedLock` over `ReentrantReadWriteLock`?
@@ -661,6 +678,7 @@ Follow-up: Why is optimistic reading faster than a traditional read lock? Can `S
 
 ---
 
+<!-- id: concurrency/completablefuture-composition-thencompose -->
 ## Q18. CompletableFuture Composition -- thenCompose vs thenApply ★★
 
 What does each chain print? What is the type difference between `result1` and `result2`?
@@ -715,6 +733,7 @@ Follow-up: When do you use `thenCompose` vs `thenApply`? What is the difference 
 
 ---
 
+<!-- id: concurrency/safe-publication -->
 ## Q19. Safe Publication ★★
 
 Which reads are safe? Which might see a partially constructed object or stale data?
@@ -777,6 +796,7 @@ Follow-up: What are the four safe publication idioms in Java? Why does the `fina
 
 ---
 
+<!-- id: concurrency/structured-concurrency-java-21-preview -->
 ## Q20. Structured Concurrency (Java 21 Preview) ★★★
 
 What can go wrong in `fetchUnstructured()`? How does `fetchStructured()` fix it?

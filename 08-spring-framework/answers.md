@@ -2,6 +2,7 @@
 
 ---
 
+<!-- id: spring-framework/what-problem-does-springs-ioc-container -->
 ## A1 -- What problem does Spring's IoC container solve? ★★
 
 **Direct answer:** IoC inverts the responsibility for creating and wiring dependencies from the application code to the container. The object no longer decides *which* implementation it gets -- the container decides.
@@ -33,6 +34,7 @@ public class CheckoutService {
 
 ---
 
+<!-- id: spring-framework/field-vs-constructor-vs-setter-injection -->
 ## A2 -- Field vs. constructor vs. setter injection ★★★
 
 **Direct answer:** Prefer **constructor injection**. It is the only style that:
@@ -82,6 +84,7 @@ public class ReportService {
 
 ---
 
+<!-- id: spring-framework/complete-bean-lifecycle -->
 ## A3 -- Complete bean lifecycle ★★★
 
 ```mermaid
@@ -227,6 +230,7 @@ public class BrokenSetup {
 
 ---
 
+<!-- id: spring-framework/bean-scopes-and-the-prototype-in -->
 ## A4 -- Bean scopes and the prototype-in-singleton trap ★★
 
 **Direct answer -- standard scopes:**
@@ -257,6 +261,7 @@ The `PrototypeBean` is created **once** when the singleton is created and then r
 
 ---
 
+<!-- id: spring-framework/fixing-the-stale-prototype-problem -->
 ## A5 -- Fixing the stale prototype problem ★★★
 
 **Approach 1: `ObjectFactory` / `ObjectProvider` (recommended)**
@@ -306,6 +311,7 @@ Spring overrides the abstract method via CGLIB. Trade-off: requires the class to
 
 ---
 
+<!-- id: spring-framework/component-vs-service-vs-repository-vs -->
 ## A6 -- @Component vs @Service vs @Repository vs @Controller ★
 
 **Direct answer:** Functionally, `@Service` and `@Component` are identical. `@Repository` and `@Controller` are not.
@@ -323,6 +329,7 @@ Spring overrides the abstract method via CGLIB. Trade-off: requires the class to
 
 ---
 
+<!-- id: spring-framework/jdk-dynamic-proxy-vs-cglib -->
 ## A7 -- JDK dynamic proxy vs. CGLIB ★★★
 
 **Direct answer:**
@@ -354,6 +361,7 @@ private PaymentServiceImpl service; // ERROR: proxy is not a PaymentServiceImpl
 
 ---
 
+<!-- id: spring-framework/transactional-self-invocation-bug -->
 ## A8 -- @Transactional self-invocation bug ★★★
 
 **Direct answer:** The most common cause is **self-invocation** -- calling a `@Transactional` method from *within the same class*. The call bypasses the proxy.
@@ -390,6 +398,7 @@ public class OrderService {
 
 ---
 
+<!-- id: spring-framework/rollback-behavior-with-checked-exceptions -->
 ## A9 -- Rollback behavior with checked exceptions ★★
 
 **Direct answer: No, the database insert will NOT be rolled back.** The order is committed to the database even though `sendConfirmation()` threw `MessagingException`.
@@ -444,6 +453,7 @@ public void transferFunds(Account from, Account to, BigDecimal amount)
 
 ---
 
+<!-- id: spring-framework/required-vs-requires-new-vs-nested-and -->
 ## A10 -- REQUIRED vs. REQUIRES_NEW vs. NESTED, and isolation levels ★★★
 
 **Direct answer -- propagation levels:**
@@ -576,6 +586,7 @@ public void transferFunds(Account from, Account to, BigDecimal amount) {
 
 ---
 
+<!-- id: spring-framework/spring-boot-auto-configuration -->
 ## A11 -- Spring Boot auto-configuration ★★
 
 **Direct answer -- the chain:**
@@ -624,6 +635,7 @@ public class DataSourceAutoConfiguration {
 
 ---
 
+<!-- id: spring-framework/spring-security-filter-chain -->
 ## A12 -- Spring Security filter chain ★★★
 
 **Direct answer -- request flow:**
@@ -685,6 +697,7 @@ public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Excepti
 
 ---
 
+<!-- id: spring-framework/spring-mvc-request-lifecycle -->
 ## A13 -- Spring MVC request lifecycle ★★
 
 **Direct answer -- full path:**
@@ -733,6 +746,7 @@ public class WebController {
 
 ---
 
+<!-- id: spring-framework/requestbody-vs-requestparam-vs -->
 ## A14 -- @RequestBody vs @RequestParam vs @PathVariable ★
 
 **Direct answer:**
@@ -766,6 +780,7 @@ public Order createOrder(
 
 ---
 
+<!-- id: spring-framework/circular-dependencies -->
 ## A15 -- Circular dependencies ★★
 
 **Direct answer:**
@@ -819,6 +834,7 @@ public class A {
 
 ---
 
+<!-- id: spring-framework/profiles-and-conditional-beans -->
 ## A16 -- Profiles and conditional beans ★★
 
 **Direct answer:**
@@ -876,6 +892,7 @@ public PremiumSupportService premiumSupportService() { ... }
 
 ---
 
+<!-- id: spring-framework/controlleradvice-and-exceptionhandler -->
 ## A17 -- @ControllerAdvice and @ExceptionHandler ★★
 
 **Direct answer:**
@@ -948,6 +965,7 @@ public class OrderController {
 
 ---
 
+<!-- id: spring-framework/spring-data-jpa-derived-queries-query -->
 ## A18 -- Spring Data JPA: derived queries, @Query, projections ★★
 
 **Direct answer:**
@@ -1034,6 +1052,7 @@ List<Order> findByStatus(Status status);
 
 ---
 
+<!-- id: spring-framework/cacheable-proxy-trap-spel-keys-eviction -->
 ## A19 -- @Cacheable: proxy trap, SpEL keys, eviction ★★
 
 **Direct answer:** The code has the same proxy trap as `@Transactional`. `getProductWithFallback()` calls `this.getProduct(id)` -- a direct method call that bypasses the Spring proxy. The `@Cacheable` annotation is never intercepted, so the cache is never consulted.
@@ -1153,6 +1172,7 @@ public Product updateProduct(Product product) { ... }
 
 ---
 
+<!-- id: spring-framework/async-proxy-trap-executor-config-return -->
 ## A20 -- @Async: proxy trap, executor config, return types ★★★
 
 **Direct answer:** This is the same proxy trap as `@Transactional` and `@Cacheable`. `notifyUser()` calls `this.sendEmail(user)` -- a direct method call on the raw bean that bypasses the proxy. `@Async` is never intercepted, so the method runs synchronously on the caller's thread.
@@ -1286,6 +1306,7 @@ public void sendEmail(User user) { ... }
 
 ---
 
+<!-- id: spring-framework/spring-webflux-mono-flux-and-blocking -->
 ## A21 -- Spring WebFlux: Mono, Flux, and blocking pitfalls ★★
 
 **Direct answer:**
@@ -1369,6 +1390,7 @@ public Mono<User> getUser(@PathVariable Long id) {
 
 ---
 
+<!-- id: spring-framework/spring-events-eventlistener-vs -->
 ## A22 -- Spring Events: @EventListener vs @TransactionalEventListener ★★
 
 **Direct answer:**

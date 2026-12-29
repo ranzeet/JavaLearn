@@ -1,0 +1,2213 @@
+{
+ "version": 1,
+ "hash": "487fd99f15",
+ "total": 211,
+ "sections": [
+  {
+   "id": "core-java",
+   "folder": "01-core-java",
+   "title": "Core Java",
+   "count": 32
+  },
+  {
+   "id": "collections-generics",
+   "folder": "02-collections-generics",
+   "title": "Collections & Generics",
+   "count": 20
+  },
+  {
+   "id": "concurrency",
+   "folder": "03-concurrency",
+   "title": "Concurrency",
+   "count": 20
+  },
+  {
+   "id": "jvm-internals",
+   "folder": "04-jvm-internals",
+   "title": "JVM Internals",
+   "count": 15
+  },
+  {
+   "id": "design-patterns",
+   "folder": "05-design-patterns",
+   "title": "Design Patterns",
+   "count": 15
+  },
+  {
+   "id": "networking-os-web",
+   "folder": "06-networking-os-web",
+   "title": "Networking, OS & Web",
+   "count": 23
+  },
+  {
+   "id": "databases",
+   "folder": "07-databases",
+   "title": "Databases",
+   "count": 15
+  },
+  {
+   "id": "spring-framework",
+   "folder": "08-spring-framework",
+   "title": "Spring Framework",
+   "count": 22
+  },
+  {
+   "id": "system-design",
+   "folder": "09-system-design",
+   "title": "System Design",
+   "count": 15
+  },
+  {
+   "id": "java-io-serialization",
+   "folder": "10-java-io-serialization",
+   "title": "Java I/O & Serialization",
+   "count": 12
+  },
+  {
+   "id": "testing",
+   "folder": "11-testing",
+   "title": "Testing",
+   "count": 12
+  },
+  {
+   "id": "modern-java-features",
+   "folder": "12-modern-java-features",
+   "title": "Modern Java 9-21",
+   "count": 10
+  }
+ ],
+ "tracks": [
+  {
+   "id": "3-day",
+   "title": "3-Day Crash",
+   "description": "The questions asked in almost every Java interview.",
+   "items": [
+    {
+     "id": "core-java/integer-cache-gotcha",
+     "day": 1
+    },
+    {
+     "id": "core-java/constructor-calls-overridden-method",
+     "day": 1
+    },
+    {
+     "id": "core-java/swap-doesnt-work",
+     "day": 1
+    },
+    {
+     "id": "core-java/equals-and-reference-equality-with-mixed",
+     "day": 1
+    },
+    {
+     "id": "core-java/string-pool-and-intern",
+     "day": 1
+    },
+    {
+     "id": "core-java/hashcode-equals-contract",
+     "day": 1
+    },
+    {
+     "id": "collections-generics/hashmap-internals",
+     "day": 1
+    },
+    {
+     "id": "collections-generics/hashmap-vs-hashtable-vs-concurrenthashmap",
+     "day": 1
+    },
+    {
+     "id": "collections-generics/fail-fast-vs-fail-safe-iterators",
+     "day": 1
+    },
+    {
+     "id": "collections-generics/wildcards-and-pecs",
+     "day": 1
+    },
+    {
+     "id": "concurrency/volatile-what-it-guarantees-and-what-it",
+     "day": 2
+    },
+    {
+     "id": "concurrency/deadlock-livelock-starvation",
+     "day": 2
+    },
+    {
+     "id": "concurrency/happens-before-relationship",
+     "day": 2
+    },
+    {
+     "id": "concurrency/thread-safety-of-collections",
+     "day": 2
+    },
+    {
+     "id": "spring-framework/field-vs-constructor-vs-setter-injection",
+     "day": 2
+    },
+    {
+     "id": "spring-framework/transactional-self-invocation-bug",
+     "day": 2
+    },
+    {
+     "id": "spring-framework/rollback-behavior-with-checked-exceptions",
+     "day": 2
+    },
+    {
+     "id": "spring-framework/circular-dependencies",
+     "day": 2
+    },
+    {
+     "id": "databases/acid-properties",
+     "day": 3
+    },
+    {
+     "id": "databases/transaction-isolation-levels",
+     "day": 3
+    },
+    {
+     "id": "databases/the-n-1-query-problem",
+     "day": 3
+    },
+    {
+     "id": "databases/optimistic-vs-pessimistic-locking",
+     "day": 3
+    },
+    {
+     "id": "system-design/horizontal-vs-vertical-scaling",
+     "day": 3
+    },
+    {
+     "id": "system-design/caching-strategies",
+     "day": 3
+    }
+   ]
+  },
+  {
+   "id": "1-week",
+   "title": "1-Week Sprint",
+   "description": "Adds the next tier of commonly asked topics.",
+   "extends": "3-day",
+   "items": [
+    {
+     "id": "core-java/initialization-order"
+    },
+    {
+     "id": "core-java/implicit-casting-with-compound-assignment"
+    },
+    {
+     "id": "core-java/abstract-class-vs-interface-java-8"
+    },
+    {
+     "id": "core-java/lambdas-and-effectively-final-variables"
+    },
+    {
+     "id": "core-java/stream-api-reuse-and-lazy-evaluation"
+    },
+    {
+     "id": "core-java/records-java-16"
+    },
+    {
+     "id": "collections-generics/arraylist-vs-linkedlist-when-does"
+    },
+    {
+     "id": "collections-generics/type-erasure"
+    },
+    {
+     "id": "collections-generics/the-equals-hashcode-catastrophe"
+    },
+    {
+     "id": "collections-generics/concurrentmodificationexception-the-one"
+    },
+    {
+     "id": "concurrency/thread-vs-runnable-vs-callable"
+    },
+    {
+     "id": "concurrency/wait-notify-notifyall-why-inside"
+    },
+    {
+     "id": "concurrency/threadlocal-use-cases-and-memory-leak"
+    },
+    {
+     "id": "concurrency/completablefuture-thread-ambiguity-and"
+    },
+    {
+     "id": "concurrency/virtual-threads-java-21"
+    },
+    {
+     "id": "jvm-internals/jvm-memory-layout"
+    },
+    {
+     "id": "jvm-internals/gc-roots-and-live-object-identification"
+    },
+    {
+     "id": "jvm-internals/permgen-vs-metaspace"
+    },
+    {
+     "id": "design-patterns/singleton-thread-safe-implementations"
+    },
+    {
+     "id": "design-patterns/dependency-injection"
+    },
+    {
+     "id": "design-patterns/solid-principles-real-world-violations"
+    },
+    {
+     "id": "networking-os-web/what-happens-when-you-type-a-url-and"
+    },
+    {
+     "id": "networking-os-web/rest-constraints-all-six"
+    },
+    {
+     "id": "networking-os-web/cookies-sessions-and-jwts-how-they-relate"
+    },
+    {
+     "id": "spring-framework/complete-bean-lifecycle"
+    },
+    {
+     "id": "spring-framework/jdk-dynamic-proxy-vs-cglib"
+    },
+    {
+     "id": "spring-framework/required-vs-requires-new-vs-nested-and"
+    },
+    {
+     "id": "spring-framework/spring-boot-auto-configuration"
+    },
+    {
+     "id": "databases/indexing-b-tree-vs-hash"
+    },
+    {
+     "id": "databases/cap-theorem"
+    },
+    {
+     "id": "databases/composite-indexes-and-the-leftmost-prefix"
+    },
+    {
+     "id": "testing/mockito-fundamentals-mock-vs-spy-vs-stub"
+    },
+    {
+     "id": "testing/springboottest-vs-webmvctest-vs"
+    },
+    {
+     "id": "testing/code-coverage-trap-100-coverage-broken"
+    },
+    {
+     "id": "modern-java-features/optional-misuse-spotter"
+    },
+    {
+     "id": "modern-java-features/var-type-inference"
+    },
+    {
+     "id": "modern-java-features/switch-expressions-and-pattern-matching"
+    }
+   ]
+  },
+  {
+   "id": "2-week",
+   "title": "2-Week Deep Dive",
+   "description": "Adds depth across every section.",
+   "extends": "1-week",
+   "items": [
+    {
+     "id": "core-java/pattern-matching-instanceof-java-16"
+    },
+    {
+     "id": "core-java/variable-shadowing"
+    },
+    {
+     "id": "core-java/sealed-classes-and-exhaustive-pattern"
+    },
+    {
+     "id": "core-java/nan-weirdness"
+    },
+    {
+     "id": "core-java/try-with-resources-and-suppressed"
+    },
+    {
+     "id": "core-java/reflection-risks-encapsulation-bypass-and"
+    },
+    {
+     "id": "collections-generics/weakhashmap-the-self-cleaning-map"
+    },
+    {
+     "id": "collections-generics/arraydeque-vs-linkedlist-as-queue-stack"
+    },
+    {
+     "id": "collections-generics/stream-collectors-groupingby"
+    },
+    {
+     "id": "collections-generics/blockingqueue-producer-consumer-with-put"
+    },
+    {
+     "id": "concurrency/thread-lifecycle-and-states"
+    },
+    {
+     "id": "concurrency/reentrantlock-vs-synchronized"
+    },
+    {
+     "id": "concurrency/countdownlatch-cyclicbarrier-semaphore"
+    },
+    {
+     "id": "concurrency/atomic-classes-and-cas"
+    },
+    {
+     "id": "concurrency/stampedlock-optimistic-read-pattern"
+    },
+    {
+     "id": "concurrency/completablefuture-composition-thencompose"
+    },
+    {
+     "id": "concurrency/safe-publication"
+    },
+    {
+     "id": "jvm-internals/jvm-architecture-three-subsystems"
+    },
+    {
+     "id": "jvm-internals/classloader-delegation-model"
+    },
+    {
+     "id": "jvm-internals/tiered-compilation-and-jit-c1-c2"
+    },
+    {
+     "id": "jvm-internals/string-pool-location-across-java-versions"
+    },
+    {
+     "id": "jvm-internals/jvm-safepoints"
+    },
+    {
+     "id": "jvm-internals/escape-analysis-and-stack-allocation"
+    },
+    {
+     "id": "design-patterns/factory-method-vs-abstract-factory-vs"
+    },
+    {
+     "id": "design-patterns/decorator-vs-proxy"
+    },
+    {
+     "id": "design-patterns/adapter-vs-facade-vs-bridge"
+    },
+    {
+     "id": "design-patterns/iterator-pattern"
+    },
+    {
+     "id": "design-patterns/chain-of-responsibility"
+    },
+    {
+     "id": "networking-os-web/tcp-vs-udp-beyond-reliable-vs-unreliable"
+    },
+    {
+     "id": "networking-os-web/tcp-three-way-handshake"
+    },
+    {
+     "id": "networking-os-web/http-1-1-vs-http-2-vs-http-3"
+    },
+    {
+     "id": "networking-os-web/dns-resolution-process"
+    },
+    {
+     "id": "networking-os-web/process-vs-thread-at-the-os-level"
+    },
+    {
+     "id": "networking-os-web/context-switching-what-actually-happens"
+    },
+    {
+     "id": "networking-os-web/virtual-memory-paging-and-page-faults"
+    },
+    {
+     "id": "networking-os-web/mutex-vs-semaphore-at-the-os-level"
+    },
+    {
+     "id": "networking-os-web/deadlock-conditions-the-four-coffman"
+    },
+    {
+     "id": "networking-os-web/tls-ssl-handshake-step-by-step"
+    },
+    {
+     "id": "networking-os-web/rest-vs-grpc-vs-graphql-trade-offs"
+    },
+    {
+     "id": "databases/sql-join-types"
+    },
+    {
+     "id": "databases/mvcc-multi-version-concurrency-control"
+    },
+    {
+     "id": "databases/query-execution-plans"
+    },
+    {
+     "id": "databases/sql-injection"
+    },
+    {
+     "id": "databases/redis-as-a-cache-cache-aside-pattern"
+    },
+    {
+     "id": "spring-framework/what-problem-does-springs-ioc-container"
+    },
+    {
+     "id": "spring-framework/bean-scopes-and-the-prototype-in"
+    },
+    {
+     "id": "spring-framework/spring-security-filter-chain"
+    },
+    {
+     "id": "spring-framework/spring-data-jpa-derived-queries-query"
+    },
+    {
+     "id": "spring-framework/cacheable-proxy-trap-spel-keys-eviction"
+    },
+    {
+     "id": "spring-framework/async-proxy-trap-executor-config-return"
+    },
+    {
+     "id": "spring-framework/spring-webflux-mono-flux-and-blocking"
+    },
+    {
+     "id": "system-design/load-balancing-algorithms"
+    },
+    {
+     "id": "system-design/message-queues-kafka-vs-rabbitmq"
+    },
+    {
+     "id": "system-design/database-sharding"
+    },
+    {
+     "id": "system-design/microservices-vs-monolith"
+    },
+    {
+     "id": "system-design/circuit-breaker-pattern"
+    },
+    {
+     "id": "system-design/idempotency-in-distributed-systems"
+    },
+    {
+     "id": "java-io-serialization/try-with-resources-close-order-and"
+    },
+    {
+     "id": "java-io-serialization/non-serializable-field"
+    },
+    {
+     "id": "java-io-serialization/deserialization-security-risks"
+    },
+    {
+     "id": "java-io-serialization/nio-bytebuffer-flip-compact-clear"
+    },
+    {
+     "id": "testing/mockito-verify-vs-assert-when-does-verify"
+    },
+    {
+     "id": "testing/test-doubles-mock-stub-fake-dummy-spy"
+    },
+    {
+     "id": "testing/testing-transactional-behavior-auto"
+    },
+    {
+     "id": "testing/testing-async-code-completablefuture"
+    },
+    {
+     "id": "modern-java-features/module-system-jpms"
+    },
+    {
+     "id": "modern-java-features/stream-api-advanced"
+    },
+    {
+     "id": "modern-java-features/sealed-interfaces-pattern-matching"
+    }
+   ]
+  },
+  {
+   "id": "1-month",
+   "title": "1-Month Mastery",
+   "description": "Everything, including questions not listed in earlier tracks.",
+   "extends": "2-week",
+   "all": true,
+   "items": []
+  }
+ ],
+ "items": [
+  {
+   "id": "core-java/integer-cache-gotcha",
+   "section": "core-java",
+   "n": 1,
+   "title": "Integer Cache Gotcha",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "core-java/string-pool-and-intern",
+   "section": "core-java",
+   "n": 2,
+   "title": "String Pool and intern()",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "core-java/initialization-order",
+   "section": "core-java",
+   "n": 3,
+   "title": "Initialization Order",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "core-java/constructor-calls-overridden-method",
+   "section": "core-java",
+   "n": 4,
+   "title": "Constructor Calls Overridden Method",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "core-java/finally-runs-even-after-return",
+   "section": "core-java",
+   "n": 5,
+   "title": "finally Runs Even After return",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "core-java/finally-modifies-a-primitive-after-return",
+   "section": "core-java",
+   "n": 6,
+   "title": "finally Modifies a Primitive After return",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "core-java/pattern-matching-instanceof-java-16",
+   "section": "core-java",
+   "n": 7,
+   "title": "Pattern Matching instanceof (Java 16+)",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "core-java/swap-doesnt-work",
+   "section": "core-java",
+   "n": 8,
+   "title": "Swap Doesn't Work",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "core-java/implicit-casting-with-compound-assignment",
+   "section": "core-java",
+   "n": 9,
+   "title": "Implicit Casting with Compound Assignment",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "core-java/equals-and-reference-equality-with-mixed",
+   "section": "core-java",
+   "n": 10,
+   "title": "equals() and Reference Equality with Mixed Types",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "core-java/static-method-hiding",
+   "section": "core-java",
+   "n": 11,
+   "title": "Static Method Hiding",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "core-java/hashcode-equals-contract",
+   "section": "core-java",
+   "n": 12,
+   "title": "hashCode/equals Contract",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "core-java/stringbuilder-doesnt-override-equals",
+   "section": "core-java",
+   "n": 13,
+   "title": "StringBuilder Doesn't Override equals()",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "core-java/exception-swallowed-by-finally",
+   "section": "core-java",
+   "n": 14,
+   "title": "Exception Swallowed by finally",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "core-java/abstract-class-vs-interface-java-8",
+   "section": "core-java",
+   "n": 15,
+   "title": "Abstract Class vs Interface (Java 8+)",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "core-java/variable-shadowing",
+   "section": "core-java",
+   "n": 16,
+   "title": "Variable Shadowing",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "core-java/method-overloading-resolution-order",
+   "section": "core-java",
+   "n": 17,
+   "title": "Method Overloading Resolution Order",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "core-java/final-reference-vs-final-object",
+   "section": "core-java",
+   "n": 18,
+   "title": "final Reference vs final Object",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "core-java/sealed-classes-and-exhaustive-pattern",
+   "section": "core-java",
+   "n": 19,
+   "title": "Sealed Classes and Exhaustive Pattern Matching (Java 17+/21+)",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "core-java/nan-weirdness",
+   "section": "core-java",
+   "n": 20,
+   "title": "NaN Weirdness",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "core-java/enum-constructor",
+   "section": "core-java",
+   "n": 21,
+   "title": "Enum Constructor",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "core-java/advanced-enum-features",
+   "section": "core-java",
+   "n": 22,
+   "title": "Advanced Enum Features",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "core-java/covariant-return-types",
+   "section": "core-java",
+   "n": 23,
+   "title": "Covariant Return Types",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "core-java/diamond-problem-class-wins-rule",
+   "section": "core-java",
+   "n": 24,
+   "title": "Diamond Problem: \"Class Wins\" Rule",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "core-java/lambdas-and-effectively-final-variables",
+   "section": "core-java",
+   "n": 25,
+   "title": "Lambdas and Effectively Final Variables",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "core-java/stream-api-reuse-and-lazy-evaluation",
+   "section": "core-java",
+   "n": 26,
+   "title": "Stream API: Reuse and Lazy Evaluation",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "core-java/records-java-16",
+   "section": "core-java",
+   "n": 27,
+   "title": "Records (Java 16+)",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "core-java/try-with-resources-and-suppressed",
+   "section": "core-java",
+   "n": 28,
+   "title": "Try-with-Resources and Suppressed Exceptions",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "core-java/array-covariance",
+   "section": "core-java",
+   "n": 29,
+   "title": "Array Covariance",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "core-java/object-class-methods",
+   "section": "core-java",
+   "n": 30,
+   "title": "Object Class Methods",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "core-java/reflection-risks-encapsulation-bypass-and",
+   "section": "core-java",
+   "n": 31,
+   "title": "Reflection: risks, encapsulation bypass, and performance",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "core-java/custom-annotations-retry",
+   "section": "core-java",
+   "n": 32,
+   "title": "Custom Annotations: @Retry",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "collections-generics/arraylist-vs-linkedlist-when-does",
+   "section": "collections-generics",
+   "n": 1,
+   "title": "ArrayList vs LinkedList: When Does LinkedList Actually Win?",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "collections-generics/hashmap-internals",
+   "section": "collections-generics",
+   "n": 2,
+   "title": "HashMap Internals",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "collections-generics/hashmap-vs-hashtable-vs-concurrenthashmap",
+   "section": "collections-generics",
+   "n": 3,
+   "title": "HashMap vs Hashtable vs ConcurrentHashMap",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "collections-generics/hashsets-dirty-secret",
+   "section": "collections-generics",
+   "n": 4,
+   "title": "HashSet's Dirty Secret",
+   "difficulty": 1,
+   "group": null
+  },
+  {
+   "id": "collections-generics/treemap-vs-linkedhashmap",
+   "section": "collections-generics",
+   "n": 5,
+   "title": "TreeMap vs LinkedHashMap",
+   "difficulty": 1,
+   "group": null
+  },
+  {
+   "id": "collections-generics/fail-fast-vs-fail-safe-iterators",
+   "section": "collections-generics",
+   "n": 6,
+   "title": "Fail-Fast vs Fail-Safe Iterators",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "collections-generics/comparable-vs-comparator",
+   "section": "collections-generics",
+   "n": 7,
+   "title": "Comparable vs Comparator",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "collections-generics/type-erasure",
+   "section": "collections-generics",
+   "n": 8,
+   "title": "Type Erasure",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "collections-generics/wildcards-and-pecs",
+   "section": "collections-generics",
+   "n": 9,
+   "title": "Wildcards and PECS",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "collections-generics/unmodifiable-lists-three-ways-three-traps",
+   "section": "collections-generics",
+   "n": 10,
+   "title": "Unmodifiable Lists: Three Ways, Three Traps",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "collections-generics/the-equals-hashcode-catastrophe",
+   "section": "collections-generics",
+   "n": 11,
+   "title": "The equals/hashCode Catastrophe",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "collections-generics/priorityqueue-behavior",
+   "section": "collections-generics",
+   "n": 12,
+   "title": "PriorityQueue Behavior",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "collections-generics/enumset-and-enummap",
+   "section": "collections-generics",
+   "n": 13,
+   "title": "EnumSet and EnumMap",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "collections-generics/stream-api-gotchas",
+   "section": "collections-generics",
+   "n": 14,
+   "title": "Stream API Gotchas",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "collections-generics/concurrentmodificationexception-the-one",
+   "section": "collections-generics",
+   "n": 15,
+   "title": "ConcurrentModificationException: The One That Doesn't Throw",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "collections-generics/weakhashmap-the-self-cleaning-map",
+   "section": "collections-generics",
+   "n": 16,
+   "title": "WeakHashMap: The Self-Cleaning Map",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "collections-generics/arraydeque-vs-linkedlist-as-queue-stack",
+   "section": "collections-generics",
+   "n": 17,
+   "title": "ArrayDeque vs LinkedList as Queue/Stack",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "collections-generics/stream-collectors-groupingby",
+   "section": "collections-generics",
+   "n": 18,
+   "title": "Stream Collectors: groupingBy, partitioningBy, and toUnmodifiableList Gotchas",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "collections-generics/blockingqueue-producer-consumer-with-put",
+   "section": "collections-generics",
+   "n": 19,
+   "title": "BlockingQueue: Producer-Consumer with put/take",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "collections-generics/navigablemap-and-navigableset-floor",
+   "section": "collections-generics",
+   "n": 20,
+   "title": "NavigableMap and NavigableSet: Floor, Ceiling, and Subset Views",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "concurrency/thread-vs-runnable-vs-callable",
+   "section": "concurrency",
+   "n": 1,
+   "title": "Thread vs Runnable vs Callable",
+   "difficulty": 1,
+   "group": null
+  },
+  {
+   "id": "concurrency/synchronized-method-vs-block-class-level",
+   "section": "concurrency",
+   "n": 2,
+   "title": "synchronized -- Method vs Block, Class-Level vs Object-Level Locking",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "concurrency/volatile-what-it-guarantees-and-what-it",
+   "section": "concurrency",
+   "n": 3,
+   "title": "volatile -- What It Guarantees and What It DOESN'T",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "concurrency/wait-notify-notifyall-why-inside",
+   "section": "concurrency",
+   "n": 4,
+   "title": "wait()/notify()/notifyAll() -- Why Inside synchronized?",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "concurrency/thread-lifecycle-and-states",
+   "section": "concurrency",
+   "n": 5,
+   "title": "Thread Lifecycle and States",
+   "difficulty": 1,
+   "group": null
+  },
+  {
+   "id": "concurrency/deadlock-livelock-starvation",
+   "section": "concurrency",
+   "n": 6,
+   "title": "Deadlock, Livelock, Starvation",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "concurrency/threadlocal-use-cases-and-memory-leak",
+   "section": "concurrency",
+   "n": 7,
+   "title": "ThreadLocal -- Use Cases and Memory Leak Risks",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "concurrency/completablefuture-thread-ambiguity-and",
+   "section": "concurrency",
+   "n": 8,
+   "title": "CompletableFuture Thread Ambiguity and Future Exception Handling",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "concurrency/reentrantlock-vs-synchronized",
+   "section": "concurrency",
+   "n": 9,
+   "title": "ReentrantLock vs synchronized",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "concurrency/countdownlatch-cyclicbarrier-semaphore",
+   "section": "concurrency",
+   "n": 10,
+   "title": "CountDownLatch, CyclicBarrier, Semaphore",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "concurrency/atomic-classes-and-cas",
+   "section": "concurrency",
+   "n": 11,
+   "title": "Atomic Classes and CAS",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "concurrency/happens-before-relationship",
+   "section": "concurrency",
+   "n": 12,
+   "title": "Happens-Before Relationship",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "concurrency/producer-consumer-problem",
+   "section": "concurrency",
+   "n": 13,
+   "title": "Producer-Consumer Problem",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "concurrency/thread-safety-of-collections",
+   "section": "concurrency",
+   "n": 14,
+   "title": "Thread Safety of Collections",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "concurrency/fork-join-framework",
+   "section": "concurrency",
+   "n": 15,
+   "title": "Fork/Join Framework",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "concurrency/virtual-threads-java-21",
+   "section": "concurrency",
+   "n": 16,
+   "title": "Virtual Threads (Java 21)",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "concurrency/stampedlock-optimistic-read-pattern",
+   "section": "concurrency",
+   "n": 17,
+   "title": "StampedLock -- Optimistic Read Pattern",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "concurrency/completablefuture-composition-thencompose",
+   "section": "concurrency",
+   "n": 18,
+   "title": "CompletableFuture Composition -- thenCompose vs thenApply",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "concurrency/safe-publication",
+   "section": "concurrency",
+   "n": 19,
+   "title": "Safe Publication",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "concurrency/structured-concurrency-java-21-preview",
+   "section": "concurrency",
+   "n": 20,
+   "title": "Structured Concurrency (Java 21 Preview)",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "jvm-internals/jvm-architecture-three-subsystems",
+   "section": "jvm-internals",
+   "n": 1,
+   "title": "JVM Architecture -- Three Subsystems",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "jvm-internals/jvm-memory-layout",
+   "section": "jvm-internals",
+   "n": 2,
+   "title": "JVM Memory Layout",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "jvm-internals/gc-roots-and-live-object-identification",
+   "section": "jvm-internals",
+   "n": 3,
+   "title": "GC Roots and Live Object Identification",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "jvm-internals/classloader-delegation-model",
+   "section": "jvm-internals",
+   "n": 4,
+   "title": "ClassLoader Delegation Model",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "jvm-internals/class-loading-process-loading-linking",
+   "section": "jvm-internals",
+   "n": 5,
+   "title": "Class Loading Process: Loading, Linking, Initialization",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "jvm-internals/tiered-compilation-and-jit-c1-c2",
+   "section": "jvm-internals",
+   "n": 6,
+   "title": "Tiered Compilation and JIT (C1, C2)",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "jvm-internals/string-pool-location-across-java-versions",
+   "section": "jvm-internals",
+   "n": 7,
+   "title": "String Pool Location Across Java Versions",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "jvm-internals/permgen-vs-metaspace",
+   "section": "jvm-internals",
+   "n": 8,
+   "title": "PermGen vs Metaspace",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "jvm-internals/memory-leaks-in-java",
+   "section": "jvm-internals",
+   "n": 9,
+   "title": "Memory Leaks in Java",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "jvm-internals/jvm-tuning-flags-and-diagnosis",
+   "section": "jvm-internals",
+   "n": 10,
+   "title": "JVM Tuning Flags and Diagnosis",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "jvm-internals/jvm-safepoints",
+   "section": "jvm-internals",
+   "n": 11,
+   "title": "JVM Safepoints",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "jvm-internals/escape-analysis-and-stack-allocation",
+   "section": "jvm-internals",
+   "n": 12,
+   "title": "Escape Analysis and Stack Allocation",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "jvm-internals/compressed-oops-ordinary-object-pointers",
+   "section": "jvm-internals",
+   "n": 13,
+   "title": "Compressed Oops (Ordinary Object Pointers)",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "jvm-internals/string-deduplication-g1-gc",
+   "section": "jvm-internals",
+   "n": 14,
+   "title": "String Deduplication (G1 GC)",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "jvm-internals/what-happens-when-you-run-java-myclass",
+   "section": "jvm-internals",
+   "n": 15,
+   "title": "What Happens When You Run java MyClass",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "design-patterns/singleton-thread-safe-implementations",
+   "section": "design-patterns",
+   "n": 1,
+   "title": "Singleton: Thread-Safe Implementations",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "design-patterns/factory-method-vs-abstract-factory-vs",
+   "section": "design-patterns",
+   "n": 2,
+   "title": "Factory Method vs Abstract Factory vs Builder",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "design-patterns/strategy-vs-state",
+   "section": "design-patterns",
+   "n": 3,
+   "title": "Strategy vs State",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "design-patterns/observer-pattern-and-javas-built-in",
+   "section": "design-patterns",
+   "n": 4,
+   "title": "Observer Pattern and Java's Built-In Mechanisms",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "design-patterns/decorator-vs-proxy",
+   "section": "design-patterns",
+   "n": 5,
+   "title": "Decorator vs Proxy",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "design-patterns/template-method-vs-strategy",
+   "section": "design-patterns",
+   "n": 6,
+   "title": "Template Method vs Strategy",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "design-patterns/adapter-vs-facade-vs-bridge",
+   "section": "design-patterns",
+   "n": 7,
+   "title": "Adapter vs Facade vs Bridge",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "design-patterns/dependency-injection",
+   "section": "design-patterns",
+   "n": 8,
+   "title": "Dependency Injection",
+   "difficulty": 1,
+   "group": null
+  },
+  {
+   "id": "design-patterns/immutable-object-pattern",
+   "section": "design-patterns",
+   "n": 9,
+   "title": "Immutable Object Pattern",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "design-patterns/solid-principles-real-world-violations",
+   "section": "design-patterns",
+   "n": 10,
+   "title": "SOLID Principles -- Real-World Violations",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "design-patterns/iterator-pattern",
+   "section": "design-patterns",
+   "n": 11,
+   "title": "Iterator Pattern",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "design-patterns/command-pattern",
+   "section": "design-patterns",
+   "n": 12,
+   "title": "Command Pattern",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "design-patterns/chain-of-responsibility",
+   "section": "design-patterns",
+   "n": 13,
+   "title": "Chain of Responsibility",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "design-patterns/builder-vs-constructor-telescoping",
+   "section": "design-patterns",
+   "n": 14,
+   "title": "Builder vs Constructor Telescoping",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "design-patterns/java-stream-api-which-design-patterns",
+   "section": "design-patterns",
+   "n": 15,
+   "title": "Java Stream API: Which Design Patterns?",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "networking-os-web/tcp-vs-udp-beyond-reliable-vs-unreliable",
+   "section": "networking-os-web",
+   "n": 1,
+   "title": "TCP vs UDP -- beyond \"reliable vs unreliable\"",
+   "difficulty": 2,
+   "group": "NETWORKING"
+  },
+  {
+   "id": "networking-os-web/tcp-three-way-handshake",
+   "section": "networking-os-web",
+   "n": 2,
+   "title": "TCP three-way handshake",
+   "difficulty": 2,
+   "group": "NETWORKING"
+  },
+  {
+   "id": "networking-os-web/http-1-1-vs-http-2-vs-http-3",
+   "section": "networking-os-web",
+   "n": 3,
+   "title": "HTTP/1.1 vs HTTP/2 vs HTTP/3",
+   "difficulty": 3,
+   "group": "NETWORKING"
+  },
+  {
+   "id": "networking-os-web/dns-resolution-process",
+   "section": "networking-os-web",
+   "n": 4,
+   "title": "DNS resolution process",
+   "difficulty": 2,
+   "group": "NETWORKING"
+  },
+  {
+   "id": "networking-os-web/what-happens-when-you-type-a-url-and",
+   "section": "networking-os-web",
+   "n": 5,
+   "title": "What happens when you type a URL and press Enter",
+   "difficulty": 3,
+   "group": "NETWORKING"
+  },
+  {
+   "id": "networking-os-web/process-vs-thread-at-the-os-level",
+   "section": "networking-os-web",
+   "n": 6,
+   "title": "Process vs Thread at the OS level",
+   "difficulty": 1,
+   "group": "OPERATING SYSTEMS"
+  },
+  {
+   "id": "networking-os-web/context-switching-what-actually-happens",
+   "section": "networking-os-web",
+   "n": 7,
+   "title": "Context switching -- what actually happens",
+   "difficulty": 2,
+   "group": "OPERATING SYSTEMS"
+  },
+  {
+   "id": "networking-os-web/virtual-memory-paging-and-page-faults",
+   "section": "networking-os-web",
+   "n": 8,
+   "title": "Virtual memory, paging, and page faults",
+   "difficulty": 3,
+   "group": "OPERATING SYSTEMS"
+  },
+  {
+   "id": "networking-os-web/mutex-vs-semaphore-at-the-os-level",
+   "section": "networking-os-web",
+   "n": 9,
+   "title": "Mutex vs Semaphore at the OS level",
+   "difficulty": 2,
+   "group": "OPERATING SYSTEMS"
+  },
+  {
+   "id": "networking-os-web/deadlock-conditions-the-four-coffman",
+   "section": "networking-os-web",
+   "n": 10,
+   "title": "Deadlock conditions -- the four Coffman conditions",
+   "difficulty": 2,
+   "group": "OPERATING SYSTEMS"
+  },
+  {
+   "id": "networking-os-web/rest-constraints-all-six",
+   "section": "networking-os-web",
+   "n": 11,
+   "title": "REST constraints -- all six",
+   "difficulty": 2,
+   "group": "WEB"
+  },
+  {
+   "id": "networking-os-web/http-methods-put-vs-patch-post-vs-put",
+   "section": "networking-os-web",
+   "n": 12,
+   "title": "HTTP methods: PUT vs PATCH, POST vs PUT",
+   "difficulty": 2,
+   "group": "WEB"
+  },
+  {
+   "id": "networking-os-web/http-status-codes-401-vs-403-301-vs-302",
+   "section": "networking-os-web",
+   "n": 13,
+   "title": "HTTP status codes -- 401 vs 403, 301 vs 302",
+   "difficulty": 2,
+   "group": "WEB"
+  },
+  {
+   "id": "networking-os-web/cookies-sessions-and-jwts-how-they-relate",
+   "section": "networking-os-web",
+   "n": 14,
+   "title": "Cookies, Sessions, and JWTs -- how they relate and differ",
+   "difficulty": 3,
+   "group": "WEB"
+  },
+  {
+   "id": "networking-os-web/cors-what-problem-does-it-solve-and-how",
+   "section": "networking-os-web",
+   "n": 15,
+   "title": "CORS -- what problem does it solve and how",
+   "difficulty": 2,
+   "group": "WEB"
+  },
+  {
+   "id": "networking-os-web/tls-ssl-handshake-step-by-step",
+   "section": "networking-os-web",
+   "n": 16,
+   "title": "TLS/SSL handshake -- step by step",
+   "difficulty": 3,
+   "group": "WEB"
+  },
+  {
+   "id": "networking-os-web/websocket-vs-sse-vs-long-polling",
+   "section": "networking-os-web",
+   "n": 17,
+   "title": "WebSocket vs SSE vs long polling",
+   "difficulty": 3,
+   "group": "WEB"
+  },
+  {
+   "id": "networking-os-web/rest-vs-grpc-vs-graphql-trade-offs",
+   "section": "networking-os-web",
+   "n": 18,
+   "title": "REST vs gRPC vs GraphQL -- trade-offs",
+   "difficulty": 3,
+   "group": "WEB"
+  },
+  {
+   "id": "networking-os-web/connection-pooling-http-and-database-why",
+   "section": "networking-os-web",
+   "n": 19,
+   "title": "Connection pooling (HTTP and database) -- why it matters",
+   "difficulty": 2,
+   "group": "WEB"
+  },
+  {
+   "id": "networking-os-web/non-blocking-i-o-epoll-kqueue-and-java",
+   "section": "networking-os-web",
+   "n": 20,
+   "title": "Non-blocking I/O -- epoll, kqueue, and Java NIO",
+   "difficulty": 3,
+   "group": "WEB"
+  },
+  {
+   "id": "networking-os-web/owasp-top-10-spot-the-vulnerabilities",
+   "section": "networking-os-web",
+   "n": 21,
+   "title": "OWASP Top 10 -- spot the vulnerabilities",
+   "difficulty": 3,
+   "group": "SECURITY"
+  },
+  {
+   "id": "networking-os-web/oauth2-openid-connect-authorization-code",
+   "section": "networking-os-web",
+   "n": 22,
+   "title": "OAuth2 / OpenID Connect -- Authorization Code flow",
+   "difficulty": 3,
+   "group": "SECURITY"
+  },
+  {
+   "id": "networking-os-web/password-storage-whats-wrong-with-this",
+   "section": "networking-os-web",
+   "n": 23,
+   "title": "Password storage -- what's wrong with this code?",
+   "difficulty": 2,
+   "group": "SECURITY"
+  },
+  {
+   "id": "databases/acid-properties",
+   "section": "databases",
+   "n": 1,
+   "title": "ACID Properties",
+   "difficulty": 1,
+   "group": null
+  },
+  {
+   "id": "databases/transaction-isolation-levels",
+   "section": "databases",
+   "n": 2,
+   "title": "Transaction Isolation Levels",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "databases/indexing-b-tree-vs-hash",
+   "section": "databases",
+   "n": 3,
+   "title": "Indexing: B-Tree vs Hash",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "databases/sql-join-types",
+   "section": "databases",
+   "n": 4,
+   "title": "SQL JOIN Types",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "databases/the-n-1-query-problem",
+   "section": "databases",
+   "n": 5,
+   "title": "The N+1 Query Problem",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "databases/normalization-1nf-through-3nf",
+   "section": "databases",
+   "n": 6,
+   "title": "Normalization: 1NF through 3NF",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "databases/cap-theorem",
+   "section": "databases",
+   "n": 7,
+   "title": "CAP Theorem",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "databases/sql-vs-nosql",
+   "section": "databases",
+   "n": 8,
+   "title": "SQL vs NoSQL",
+   "difficulty": 1,
+   "group": null
+  },
+  {
+   "id": "databases/connection-pooling-hikaricp",
+   "section": "databases",
+   "n": 9,
+   "title": "Connection Pooling (HikariCP)",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "databases/optimistic-vs-pessimistic-locking",
+   "section": "databases",
+   "n": 10,
+   "title": "Optimistic vs Pessimistic Locking",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "databases/mvcc-multi-version-concurrency-control",
+   "section": "databases",
+   "n": 11,
+   "title": "MVCC (Multi-Version Concurrency Control)",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "databases/query-execution-plans",
+   "section": "databases",
+   "n": 12,
+   "title": "Query Execution Plans",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "databases/composite-indexes-and-the-leftmost-prefix",
+   "section": "databases",
+   "n": 13,
+   "title": "Composite Indexes and the Leftmost Prefix Rule",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "databases/sql-injection",
+   "section": "databases",
+   "n": 14,
+   "title": "SQL Injection",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "databases/redis-as-a-cache-cache-aside-pattern",
+   "section": "databases",
+   "n": 15,
+   "title": "Redis as a Cache -- Cache-Aside Pattern",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "spring-framework/what-problem-does-springs-ioc-container",
+   "section": "spring-framework",
+   "n": 1,
+   "title": "What problem does Spring's IoC container solve?",
+   "difficulty": 2,
+   "group": "IoC and Dependency Injection"
+  },
+  {
+   "id": "spring-framework/field-vs-constructor-vs-setter-injection",
+   "section": "spring-framework",
+   "n": 2,
+   "title": "Field vs. constructor vs. setter injection",
+   "difficulty": 3,
+   "group": "IoC and Dependency Injection"
+  },
+  {
+   "id": "spring-framework/complete-bean-lifecycle",
+   "section": "spring-framework",
+   "n": 3,
+   "title": "Complete bean lifecycle",
+   "difficulty": 3,
+   "group": "Bean Lifecycle and Scopes"
+  },
+  {
+   "id": "spring-framework/bean-scopes-and-the-prototype-in",
+   "section": "spring-framework",
+   "n": 4,
+   "title": "Bean scopes and the prototype-in-singleton trap",
+   "difficulty": 2,
+   "group": "Bean Lifecycle and Scopes"
+  },
+  {
+   "id": "spring-framework/fixing-the-stale-prototype-problem",
+   "section": "spring-framework",
+   "n": 5,
+   "title": "Fixing the stale prototype problem",
+   "difficulty": 3,
+   "group": "Bean Lifecycle and Scopes"
+  },
+  {
+   "id": "spring-framework/component-vs-service-vs-repository-vs",
+   "section": "spring-framework",
+   "n": 6,
+   "title": "@Component vs @Service vs @Repository vs @Controller",
+   "difficulty": 1,
+   "group": "Stereotype Annotations"
+  },
+  {
+   "id": "spring-framework/jdk-dynamic-proxy-vs-cglib",
+   "section": "spring-framework",
+   "n": 7,
+   "title": "JDK dynamic proxy vs. CGLIB",
+   "difficulty": 3,
+   "group": "Spring AOP and Proxies"
+  },
+  {
+   "id": "spring-framework/transactional-self-invocation-bug",
+   "section": "spring-framework",
+   "n": 8,
+   "title": "@Transactional self-invocation bug",
+   "difficulty": 3,
+   "group": "Spring AOP and Proxies"
+  },
+  {
+   "id": "spring-framework/rollback-behavior-with-checked-exceptions",
+   "section": "spring-framework",
+   "n": 9,
+   "title": "Rollback behavior with checked exceptions",
+   "difficulty": 2,
+   "group": "@Transactional Deep Dive"
+  },
+  {
+   "id": "spring-framework/required-vs-requires-new-vs-nested-and",
+   "section": "spring-framework",
+   "n": 10,
+   "title": "REQUIRED vs. REQUIRES_NEW vs. NESTED, and isolation levels",
+   "difficulty": 3,
+   "group": "@Transactional Deep Dive"
+  },
+  {
+   "id": "spring-framework/spring-boot-auto-configuration",
+   "section": "spring-framework",
+   "n": 11,
+   "title": "Spring Boot auto-configuration",
+   "difficulty": 2,
+   "group": "Spring Boot Auto-Configuration"
+  },
+  {
+   "id": "spring-framework/spring-security-filter-chain",
+   "section": "spring-framework",
+   "n": 12,
+   "title": "Spring Security filter chain",
+   "difficulty": 3,
+   "group": "Spring Security"
+  },
+  {
+   "id": "spring-framework/spring-mvc-request-lifecycle",
+   "section": "spring-framework",
+   "n": 13,
+   "title": "Spring MVC request lifecycle",
+   "difficulty": 2,
+   "group": "Spring MVC Request Lifecycle"
+  },
+  {
+   "id": "spring-framework/requestbody-vs-requestparam-vs",
+   "section": "spring-framework",
+   "n": 14,
+   "title": "@RequestBody vs @RequestParam vs @PathVariable",
+   "difficulty": 1,
+   "group": "Spring MVC Request Lifecycle"
+  },
+  {
+   "id": "spring-framework/circular-dependencies",
+   "section": "spring-framework",
+   "n": 15,
+   "title": "Circular dependencies",
+   "difficulty": 2,
+   "group": "Profiles, Conditional Beans, Circular Dependencies, and Exception Handling"
+  },
+  {
+   "id": "spring-framework/profiles-and-conditional-beans",
+   "section": "spring-framework",
+   "n": 16,
+   "title": "Profiles and conditional beans",
+   "difficulty": 2,
+   "group": "Profiles, Conditional Beans, Circular Dependencies, and Exception Handling"
+  },
+  {
+   "id": "spring-framework/controlleradvice-and-exceptionhandler",
+   "section": "spring-framework",
+   "n": 17,
+   "title": "@ControllerAdvice and @ExceptionHandler",
+   "difficulty": 2,
+   "group": "Profiles, Conditional Beans, Circular Dependencies, and Exception Handling"
+  },
+  {
+   "id": "spring-framework/spring-data-jpa-derived-queries-query",
+   "section": "spring-framework",
+   "n": 18,
+   "title": "Spring Data JPA: derived queries, @Query, projections",
+   "difficulty": 2,
+   "group": "Spring Data JPA"
+  },
+  {
+   "id": "spring-framework/cacheable-proxy-trap-spel-keys-eviction",
+   "section": "spring-framework",
+   "n": 19,
+   "title": "@Cacheable: proxy trap, SpEL keys, eviction",
+   "difficulty": 2,
+   "group": "Caching"
+  },
+  {
+   "id": "spring-framework/async-proxy-trap-executor-config-return",
+   "section": "spring-framework",
+   "n": 20,
+   "title": "@Async: proxy trap, executor config, return types",
+   "difficulty": 3,
+   "group": "@Async"
+  },
+  {
+   "id": "spring-framework/spring-webflux-mono-flux-and-blocking",
+   "section": "spring-framework",
+   "n": 21,
+   "title": "Spring WebFlux: Mono, Flux, and blocking pitfalls",
+   "difficulty": 2,
+   "group": "Spring WebFlux"
+  },
+  {
+   "id": "spring-framework/spring-events-eventlistener-vs",
+   "section": "spring-framework",
+   "n": 22,
+   "title": "Spring Events: @EventListener vs @TransactionalEventListener",
+   "difficulty": 2,
+   "group": "Spring Events"
+  },
+  {
+   "id": "system-design/horizontal-vs-vertical-scaling",
+   "section": "system-design",
+   "n": 1,
+   "title": "Horizontal vs Vertical Scaling",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "system-design/load-balancing-algorithms",
+   "section": "system-design",
+   "n": 2,
+   "title": "Load Balancing Algorithms",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "system-design/caching-strategies",
+   "section": "system-design",
+   "n": 3,
+   "title": "Caching Strategies",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "system-design/content-delivery-networks-cdn",
+   "section": "system-design",
+   "n": 4,
+   "title": "Content Delivery Networks (CDN)",
+   "difficulty": 1,
+   "group": null
+  },
+  {
+   "id": "system-design/message-queues-kafka-vs-rabbitmq",
+   "section": "system-design",
+   "n": 5,
+   "title": "Message Queues -- Kafka vs RabbitMQ",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "system-design/database-sharding",
+   "section": "system-design",
+   "n": 6,
+   "title": "Database Sharding",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "system-design/microservices-vs-monolith",
+   "section": "system-design",
+   "n": 7,
+   "title": "Microservices vs Monolith",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "system-design/api-gateway-pattern",
+   "section": "system-design",
+   "n": 8,
+   "title": "API Gateway Pattern",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "system-design/rate-limiting-algorithms",
+   "section": "system-design",
+   "n": 9,
+   "title": "Rate Limiting Algorithms",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "system-design/eventual-consistency",
+   "section": "system-design",
+   "n": 10,
+   "title": "Eventual Consistency",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "system-design/circuit-breaker-pattern",
+   "section": "system-design",
+   "n": 11,
+   "title": "Circuit Breaker Pattern",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "system-design/cqrs-and-event-sourcing",
+   "section": "system-design",
+   "n": 12,
+   "title": "CQRS and Event Sourcing",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "system-design/saga-pattern",
+   "section": "system-design",
+   "n": 13,
+   "title": "Saga Pattern",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "system-design/idempotency-in-distributed-systems",
+   "section": "system-design",
+   "n": 14,
+   "title": "Idempotency in Distributed Systems",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "system-design/distributed-tracing",
+   "section": "system-design",
+   "n": 15,
+   "title": "Distributed Tracing",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "java-io-serialization/byte-streams-vs-character-streams",
+   "section": "java-io-serialization",
+   "n": 1,
+   "title": "Byte Streams vs Character Streams",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "java-io-serialization/why-buffering-matters",
+   "section": "java-io-serialization",
+   "n": 2,
+   "title": "Why Buffering Matters",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "java-io-serialization/try-with-resources-close-order-and",
+   "section": "java-io-serialization",
+   "n": 3,
+   "title": "Try-with-Resources: Close Order and Suppressed Exceptions",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "java-io-serialization/non-serializable-field",
+   "section": "java-io-serialization",
+   "n": 4,
+   "title": "Non-Serializable Field",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "java-io-serialization/serialversionuid-and-schema-evolution",
+   "section": "java-io-serialization",
+   "n": 5,
+   "title": "serialVersionUID and Schema Evolution",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "java-io-serialization/transient-vs-static-in-serialization",
+   "section": "java-io-serialization",
+   "n": 6,
+   "title": "transient vs static in Serialization",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "java-io-serialization/externalizable-vs-serializable",
+   "section": "java-io-serialization",
+   "n": 7,
+   "title": "Externalizable vs Serializable",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "java-io-serialization/deserialization-security-risks",
+   "section": "java-io-serialization",
+   "n": 8,
+   "title": "Deserialization Security Risks",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "java-io-serialization/nio-bytebuffer-flip-compact-clear",
+   "section": "java-io-serialization",
+   "n": 9,
+   "title": "NIO ByteBuffer: flip, compact, clear",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "java-io-serialization/files-api-walk-vs-list-path-vs-file",
+   "section": "java-io-serialization",
+   "n": 10,
+   "title": "Files API: walk vs list, Path vs File, WatchService",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "java-io-serialization/character-encoding-mismatch",
+   "section": "java-io-serialization",
+   "n": 11,
+   "title": "Character Encoding Mismatch",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "java-io-serialization/serialization-proxy-pattern",
+   "section": "java-io-serialization",
+   "n": 12,
+   "title": "Serialization Proxy Pattern",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "testing/junit-5-lifecycle-beforeall-vs-beforeeach",
+   "section": "testing",
+   "n": 1,
+   "title": "JUnit 5 Lifecycle -- @BeforeAll vs @BeforeEach, @Nested, Test Instance Lifecycle",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "testing/parameterizedtest-valuesource-csvsource",
+   "section": "testing",
+   "n": 2,
+   "title": "@ParameterizedTest -- @ValueSource, @CsvSource, @MethodSource",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "testing/mockito-fundamentals-mock-vs-spy-vs-stub",
+   "section": "testing",
+   "n": 3,
+   "title": "Mockito Fundamentals -- mock vs spy vs stub",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "testing/mockito-verify-vs-assert-when-does-verify",
+   "section": "testing",
+   "n": 4,
+   "title": "Mockito verify vs assert -- When Does verify Add Value?",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "testing/argument-captors-argumentcaptor-vs",
+   "section": "testing",
+   "n": 5,
+   "title": "Argument Captors -- ArgumentCaptor vs argThat",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "testing/springboottest-vs-webmvctest-vs",
+   "section": "testing",
+   "n": 6,
+   "title": "@SpringBootTest vs @WebMvcTest vs @DataJpaTest",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "testing/test-doubles-mock-stub-fake-dummy-spy",
+   "section": "testing",
+   "n": 7,
+   "title": "Test Doubles -- mock, stub, fake, dummy, spy",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "testing/testing-transactional-behavior-auto",
+   "section": "testing",
+   "n": 8,
+   "title": "Testing @Transactional Behavior -- Auto-Rollback Pitfalls",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "testing/code-coverage-trap-100-coverage-broken",
+   "section": "testing",
+   "n": 9,
+   "title": "Code Coverage Trap -- 100% Coverage, Broken Code",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "testing/tdd-vs-bdd-what-problem-does-each-solve",
+   "section": "testing",
+   "n": 10,
+   "title": "TDD vs BDD -- What Problem Does Each Solve?",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "testing/testing-async-code-completablefuture",
+   "section": "testing",
+   "n": 11,
+   "title": "Testing Async Code -- CompletableFuture, @Async, Scheduled Tasks",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "testing/integration-testing-pitfalls-test",
+   "section": "testing",
+   "n": 12,
+   "title": "Integration Testing Pitfalls -- Test Pollution, Port Conflicts, State Leaks",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "modern-java-features/optional-misuse-spotter",
+   "section": "modern-java-features",
+   "n": 1,
+   "title": "Optional Misuse Spotter",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "modern-java-features/var-type-inference",
+   "section": "modern-java-features",
+   "n": 2,
+   "title": "var Type Inference",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "modern-java-features/switch-expressions-and-pattern-matching",
+   "section": "modern-java-features",
+   "n": 3,
+   "title": "Switch Expressions and Pattern Matching",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "modern-java-features/text-blocks",
+   "section": "modern-java-features",
+   "n": 4,
+   "title": "Text Blocks",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "modern-java-features/module-system-jpms",
+   "section": "modern-java-features",
+   "n": 5,
+   "title": "Module System (JPMS)",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "modern-java-features/stream-api-advanced",
+   "section": "modern-java-features",
+   "n": 6,
+   "title": "Stream API Advanced",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "modern-java-features/records-and-compact-constructors",
+   "section": "modern-java-features",
+   "n": 7,
+   "title": "Records and Compact Constructors",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "modern-java-features/sealed-interfaces-pattern-matching",
+   "section": "modern-java-features",
+   "n": 8,
+   "title": "Sealed Interfaces + Pattern Matching",
+   "difficulty": 3,
+   "group": null
+  },
+  {
+   "id": "modern-java-features/string-enhancements",
+   "section": "modern-java-features",
+   "n": 9,
+   "title": "String Enhancements",
+   "difficulty": 2,
+   "group": null
+  },
+  {
+   "id": "modern-java-features/instanceof-pattern-matching-and-flow",
+   "section": "modern-java-features",
+   "n": 10,
+   "title": "instanceof Pattern Matching and Flow Scoping",
+   "difficulty": 2,
+   "group": null
+  }
+ ]
+}

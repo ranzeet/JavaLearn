@@ -2,6 +2,7 @@
 
 ---
 
+<!-- id: databases/acid-properties -->
 ## A1. ACID Properties ★
 
 **Atomicity** -- A transaction is all-or-nothing. If any statement in a transaction fails, every preceding change is rolled back as though the transaction never happened.
@@ -24,6 +25,7 @@
 
 ---
 
+<!-- id: databases/transaction-isolation-levels -->
 ## A2. Transaction Isolation Levels ★★★
 
 | Level | Dirty Read | Non-Repeatable Read | Phantom Read |
@@ -104,6 +106,7 @@ COMMIT;
 
 ---
 
+<!-- id: databases/indexing-b-tree-vs-hash -->
 ## A3. Indexing: B-Tree vs Hash ★★
 
 ### B-Tree Index
@@ -172,6 +175,7 @@ Execution time drops from 142ms to under 0.1ms -- the index eliminates the full 
 
 ---
 
+<!-- id: databases/sql-join-types -->
 ## A4. SQL JOIN Types ★★
 
 ### The five JOINs
@@ -248,6 +252,7 @@ The database optimizer may use hash joins, merge joins, or index lookups, but th
 
 ---
 
+<!-- id: databases/the-n-1-query-problem -->
 ## A5. The N+1 Query Problem ★★
 
 ### What it is
@@ -307,6 +312,7 @@ private List<Employee> employees;
 
 ---
 
+<!-- id: databases/normalization-1nf-through-3nf -->
 ## A6. Normalization: 1NF through 3NF ★★
 
 ### First Normal Form (1NF)
@@ -366,6 +372,7 @@ Fixed (3NF): `employees(employee_id, department_id)` and `departments(department
 
 ---
 
+<!-- id: databases/cap-theorem -->
 ## A7. CAP Theorem ★★★
 
 ### Statement
@@ -402,6 +409,7 @@ A CA system would sacrifice partition tolerance. A single-node PostgreSQL instan
 
 ---
 
+<!-- id: databases/sql-vs-nosql -->
 ## A8. SQL vs NoSQL ★
 
 ### When to use a relational database
@@ -428,6 +436,7 @@ The second most common mistake: choosing SQL for a problem that is fundamentally
 
 ---
 
+<!-- id: databases/connection-pooling-hikaricp -->
 ## A9. Connection Pooling (HikariCP) ★★
 
 ### Why a new connection per request is bad
@@ -491,6 +500,7 @@ DataSource ds = new HikariDataSource(config);
 
 ---
 
+<!-- id: databases/optimistic-vs-pessimistic-locking -->
 ## A10. Optimistic vs Pessimistic Locking ★★★
 
 ### Pessimistic locking
@@ -569,6 +579,7 @@ public class Product {
 
 ---
 
+<!-- id: databases/mvcc-multi-version-concurrency-control -->
 ## A11. MVCC (Multi-Version Concurrency Control) ★★★
 
 ### Core idea
@@ -627,6 +638,7 @@ If VACUUM falls behind (long-running transactions hold old snapshots, preventing
 
 ---
 
+<!-- id: databases/query-execution-plans -->
 ## A12. Query Execution Plans ★★
 
 ### Analyzing the EXPLAIN output from the question
@@ -692,6 +704,7 @@ Execution time drops from **1823ms to 2.3ms** -- a 790x improvement.
 
 ---
 
+<!-- id: databases/composite-indexes-and-the-leftmost-prefix -->
 ## A13. Composite Indexes and the Leftmost Prefix Rule ★★
 
 ### The rule
@@ -737,6 +750,7 @@ EXPLAIN SELECT * FROM t WHERE a = 1 AND b = 2 AND c = 3;
 
 ---
 
+<!-- id: databases/sql-injection -->
 ## A14. SQL Injection ★★
 
 ### The vulnerability
@@ -826,6 +840,7 @@ entityManager.createNativeQuery(
 
 ---
 
+<!-- id: databases/redis-as-a-cache-cache-aside-pattern -->
 ## A15. Redis as a Cache -- Cache-Aside Pattern ★★
 
 ### How cache-aside works

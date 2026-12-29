@@ -2,6 +2,7 @@
 
 ---
 
+<!-- id: modern-java-features/optional-misuse-spotter -->
 ### A1 -- Optional Misuse Spotter
 
 **Snippet A -- MISUSE.**
@@ -23,6 +24,7 @@ Yes, `expensiveCall()` executes in **both** cases for Snippet E line 1. `orElse(
 
 ---
 
+<!-- id: modern-java-features/var-type-inference -->
 ### A2 -- var Type Inference
 
 **1. `var x = 10;` -- COMPILES.**
@@ -53,6 +55,7 @@ The cast provides an explicit target type `Comparator<String>`, giving the lambd
 
 ---
 
+<!-- id: modern-java-features/switch-expressions-and-pattern-matching -->
 ### A3 -- Switch Expressions and Pattern Matching
 
 **Part A.**
@@ -75,6 +78,7 @@ You cannot mix arrow syntax (`->`) and colon syntax (`:`) in the same switch exp
 
 ---
 
+<!-- id: modern-java-features/text-blocks -->
 ### A4 -- Text Blocks
 
 **Part A.**
@@ -120,6 +124,7 @@ The `\` joins line1 and line2 (no newline between them). The `\s` after `line2` 
 
 ---
 
+<!-- id: modern-java-features/module-system-jpms -->
 ### A5 -- Module System (JPMS)
 
 **Part A.**
@@ -150,6 +155,7 @@ Via reflection: also **no**, by default. Reflective access to non-exported, non-
 
 ---
 
+<!-- id: modern-java-features/stream-api-advanced -->
 ### A6 -- Stream API Advanced
 
 **Part A.**
@@ -191,6 +197,7 @@ optionalStream.flatMap(Optional::stream).toList();
 
 ---
 
+<!-- id: modern-java-features/records-and-compact-constructors -->
 ### A7 -- Records and Compact Constructors
 
 **Part A. -- COMPILES. `new Range(5, 3)` produces `Range[lo=3, hi=5]`.**
@@ -220,6 +227,7 @@ This is the correct pattern. `Objects.requireNonNull` validates, then `first = f
 
 ---
 
+<!-- id: modern-java-features/sealed-interfaces-pattern-matching -->
 ### A8 -- Sealed Interfaces + Pattern Matching
 
 **Part A. -- Throws `IncompatibleClassChangeError` at runtime.**
@@ -240,6 +248,7 @@ A sealed interface can permit classes in a **different package**, but only withi
 
 ---
 
+<!-- id: modern-java-features/string-enhancements -->
 ### A9 -- String Enhancements
 
 **Snippet A:**
@@ -291,6 +300,7 @@ Hello!
 
 ---
 
+<!-- id: modern-java-features/instanceof-pattern-matching-and-flow -->
 ### A10 -- instanceof Pattern Matching and Flow Scoping
 
 **Snippet A -- DOES NOT COMPILE.**

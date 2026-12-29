@@ -2,6 +2,7 @@
 
 ---
 
+<!-- id: testing/junit-5-lifecycle-beforeall-vs-beforeeach -->
 ## A1: JUnit 5 Lifecycle -- @BeforeAll vs @BeforeEach, @Nested, Test Instance Lifecycle ★★
 
 **Direct answer:**
@@ -42,6 +43,7 @@ With `PER_CLASS`, there is exactly one instance, so `@BeforeAll` can be an insta
 
 ---
 
+<!-- id: testing/parameterizedtest-valuesource-csvsource -->
 ## A2: @ParameterizedTest -- @ValueSource, @CsvSource, @MethodSource ★★
 
 **Direct answer:**
@@ -88,6 +90,7 @@ This makes the expected behavior explicit. `@ValueSource` only carries inputs --
 
 ---
 
+<!-- id: testing/mockito-fundamentals-mock-vs-spy-vs-stub -->
 ## A3: Mockito Fundamentals -- mock vs spy vs stub ★★
 
 **Direct answer:**
@@ -124,6 +127,7 @@ This tells Mockito to intercept the call **without executing the real method**. 
 
 ---
 
+<!-- id: testing/mockito-verify-vs-assert-when-does-verify -->
 ## A4: Mockito verify vs assert -- When Does verify Add Value? ★★
 
 **Direct answer:**
@@ -166,6 +170,7 @@ verifyNoMoreInteractions(logger); // who cares if there's extra logging?
 
 ---
 
+<!-- id: testing/argument-captors-argumentcaptor-vs -->
 ## A5: Argument Captors -- ArgumentCaptor vs argThat ★★
 
 **Direct answer:**
@@ -218,6 +223,7 @@ If `send()` was called multiple times and you use `getValue()`, you silently ign
 
 ---
 
+<!-- id: testing/springboottest-vs-webmvctest-vs -->
 ## A6: @SpringBootTest vs @WebMvcTest vs @DataJpaTest ★★★
 
 **Direct answer:**
@@ -276,6 +282,7 @@ class UserServiceTest {
 
 ---
 
+<!-- id: testing/test-doubles-mock-stub-fake-dummy-spy -->
 ## A7: Test Doubles -- mock, stub, fake, dummy, spy ★★
 
 **Direct answer:**
@@ -340,6 +347,7 @@ void shouldHandlePaymentTimeout() {
 
 ---
 
+<!-- id: testing/testing-transactional-behavior-auto -->
 ## A8: Testing @Transactional Behavior -- Auto-Rollback Pitfalls ★★★
 
 **Direct answer:**
@@ -406,6 +414,7 @@ void shouldNotThrowLazyInit() {
 
 ---
 
+<!-- id: testing/code-coverage-trap-100-coverage-broken -->
 ## A9: Code Coverage Trap -- 100% Coverage, Broken Code ★★
 
 **Direct answer:**
@@ -476,6 +485,7 @@ mvn org.pitest:pitest-maven:mutationCoverage
 
 ---
 
+<!-- id: testing/tdd-vs-bdd-what-problem-does-each-solve -->
 ## A10: TDD vs BDD -- What Problem Does Each Solve? ★★
 
 **Direct answer:**
@@ -549,6 +559,7 @@ void insufficientFunds() {
 
 ---
 
+<!-- id: testing/testing-async-code-completablefuture -->
 ## A11: Testing Async Code -- CompletableFuture, @Async, Scheduled Tasks ★★★
 
 **Direct answer:**
@@ -673,6 +684,7 @@ void withAwaitility() {
 
 ---
 
+<!-- id: testing/integration-testing-pitfalls-test -->
 ## A12: Integration Testing Pitfalls -- Test Pollution, Port Conflicts, State Leaks ★★★
 
 **Direct answer:**

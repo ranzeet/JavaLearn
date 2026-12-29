@@ -6,6 +6,7 @@
 
 ---
 
+<!-- id: networking-os-web/tcp-vs-udp-beyond-reliable-vs-unreliable -->
 ### A1. TCP vs UDP -- beyond "reliable vs unreliable" ★★
 
 **Direct answer:**
@@ -44,6 +45,7 @@ lets the *application* decide what reliability means.
 
 ---
 
+<!-- id: networking-os-web/tcp-three-way-handshake -->
 ### A2. TCP three-way handshake ★★
 
 **Direct answer:**
@@ -89,6 +91,7 @@ into an existing connection (TCP sequence prediction attack).
 
 ---
 
+<!-- id: networking-os-web/http-1-1-vs-http-2-vs-http-3 -->
 ### A3. HTTP/1.1 vs HTTP/2 vs HTTP/3 ★★★
 
 **Direct answer:**
@@ -141,6 +144,7 @@ QUIC is essentially "TCP reimagined" running in userspace over UDP.
 
 ---
 
+<!-- id: networking-os-web/dns-resolution-process -->
 ### A4. DNS resolution process ★★
 
 **Direct answer -- step by step:**
@@ -184,6 +188,7 @@ Recursive (client's view):         Iterative (resolver's work):
 
 ---
 
+<!-- id: networking-os-web/what-happens-when-you-type-a-url-and -->
 ### A5. What happens when you type a URL and press Enter ★★★
 
 **Direct answer -- the full journey:**
@@ -273,6 +278,7 @@ DOM + CSSOM --> Render Tree --> Layout --> Paint --> Composite
 
 ---
 
+<!-- id: networking-os-web/process-vs-thread-at-the-os-level -->
 ### A6. Process vs Thread at the OS level ★
 
 **Direct answer:**
@@ -319,6 +325,7 @@ Low address
 
 ---
 
+<!-- id: networking-os-web/context-switching-what-actually-happens -->
 ### A7. Context switching -- what actually happens ★★
 
 **Direct answer:**
@@ -375,6 +382,7 @@ switches -- no TLB flush needed.
 
 ---
 
+<!-- id: networking-os-web/virtual-memory-paging-and-page-faults -->
 ### A8. Virtual memory, paging, and page faults ★★★
 
 **Direct answer:**
@@ -438,6 +446,7 @@ drops despite high page fault rate.
 
 ---
 
+<!-- id: networking-os-web/mutex-vs-semaphore-at-the-os-level -->
 ### A9. Mutex vs Semaphore at the OS level ★★
 
 **Direct answer:**
@@ -490,6 +499,7 @@ Solution: Priority inheritance -- temporarily boost T_low to T_high's priority
 
 ---
 
+<!-- id: networking-os-web/deadlock-conditions-the-four-coffman -->
 ### A10. Deadlock conditions -- the four Coffman conditions ★★
 
 **Direct answer:**
@@ -552,6 +562,7 @@ synchronized (lockA) {           synchronized (lockA) {
 
 ---
 
+<!-- id: networking-os-web/rest-constraints-all-six -->
 ### A11. REST constraints -- all six ★★
 
 **Direct answer:**
@@ -599,6 +610,7 @@ teams don't need HATEOAS.
 
 ---
 
+<!-- id: networking-os-web/http-methods-put-vs-patch-post-vs-put -->
 ### A12. HTTP methods: PUT vs PATCH, POST vs PUT ★★
 
 **Direct answer:**
@@ -654,6 +666,7 @@ it, use POST.
 
 ---
 
+<!-- id: networking-os-web/http-status-codes-401-vs-403-301-vs-302 -->
 ### A13. HTTP status codes -- 401 vs 403, 301 vs 302 ★★
 
 **Direct answer:**
@@ -695,6 +708,7 @@ The name "401 Unauthorized" is a misnomer in the HTTP spec. It really means
 
 ---
 
+<!-- id: networking-os-web/cookies-sessions-and-jwts-how-they-relate -->
 ### A14. Cookies, Sessions, and JWTs -- how they relate and differ ★★★
 
 **Direct answer:**
@@ -840,6 +854,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 
 ---
 
+<!-- id: networking-os-web/cors-what-problem-does-it-solve-and-how -->
 ### A15. CORS -- what problem does it solve and how ★★
 
 **Direct answer:**
@@ -950,6 +965,7 @@ public class CorsConfig implements WebMvcConfigurer {
 
 ---
 
+<!-- id: networking-os-web/tls-ssl-handshake-step-by-step -->
 ### A16. TLS/SSL handshake -- step by step ★★★
 
 **Direct answer:**
@@ -1069,6 +1085,7 @@ keytool -genkeypair -alias myapp -keyalg RSA -keysize 2048 \
 
 ---
 
+<!-- id: networking-os-web/websocket-vs-sse-vs-long-polling -->
 ### A17. WebSocket vs SSE vs long polling ★★★
 
 **Direct answer:**
@@ -1174,6 +1191,7 @@ public class EventController {
 
 ---
 
+<!-- id: networking-os-web/rest-vs-grpc-vs-graphql-trade-offs -->
 ### A18. REST vs gRPC vs GraphQL -- trade-offs ★★★
 
 **Direct answer:**
@@ -1264,6 +1282,7 @@ public class UserGraphQLController {
 
 ---
 
+<!-- id: networking-os-web/connection-pooling-http-and-database-why -->
 ### A19. Connection pooling (HTTP and database) -- why it matters ★★
 
 **Direct answer:**
@@ -1371,6 +1390,7 @@ CloseableHttpClient client = HttpClients.custom()
 
 ---
 
+<!-- id: networking-os-web/non-blocking-i-o-epoll-kqueue-and-java -->
 ### A20. Non-blocking I/O -- epoll, kqueue, and Java NIO ★★★
 
 **Direct answer:**
@@ -1551,6 +1571,7 @@ try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
 
 ---
 
+<!-- id: networking-os-web/owasp-top-10-spot-the-vulnerabilities -->
 ### A21. OWASP Top 10 -- spot the vulnerabilities ★★★
 
 **Direct answer -- four vulnerabilities:**
@@ -1691,6 +1712,7 @@ abuse* -- they address different threats.
 
 ---
 
+<!-- id: networking-os-web/oauth2-openid-connect-authorization-code -->
 ### A22. OAuth2 / OpenID Connect -- Authorization Code flow ★★★
 
 **Direct answer -- the flow:**
@@ -1806,6 +1828,7 @@ because an access token does not prove identity.
 
 ---
 
+<!-- id: networking-os-web/password-storage-whats-wrong-with-this -->
 ### A23. Password storage -- what's wrong with this code? ★★
 
 **Direct answer:** Three critical flaws:

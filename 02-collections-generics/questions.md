@@ -2,6 +2,7 @@
 
 ---
 
+<!-- id: collections-generics/arraylist-vs-linkedlist-when-does -->
 ### Q1 ★★ — ArrayList vs LinkedList: When Does LinkedList Actually Win?
 
 Consider this code:
@@ -20,6 +21,7 @@ For which operations is `LinkedList` genuinely faster than `ArrayList` in practi
 
 ---
 
+<!-- id: collections-generics/hashmap-internals -->
 ### Q2 ★★★ — HashMap Internals: What Happens Step-by-Step When You Call `put(key, value)`?
 
 ```java
@@ -33,6 +35,7 @@ Walk through what happens internally when `put()` is called: hashing, bucket sel
 
 ---
 
+<!-- id: collections-generics/hashmap-vs-hashtable-vs-concurrenthashmap -->
 ### Q3 ★★ — HashMap vs Hashtable vs ConcurrentHashMap
 
 ```java
@@ -48,6 +51,7 @@ What happens on each of those two lines? Why does `ConcurrentHashMap` forbid `nu
 
 ---
 
+<!-- id: collections-generics/hashsets-dirty-secret -->
 ### Q4 ★ — HashSet's Dirty Secret
 
 ```java
@@ -59,6 +63,7 @@ What data structure actually stores the elements inside a `HashSet`? What is the
 
 ---
 
+<!-- id: collections-generics/treemap-vs-linkedhashmap -->
 ### Q5 ★ — TreeMap vs LinkedHashMap: Ordered, But How?
 
 ```java
@@ -76,6 +81,7 @@ What does each print? If you create a `LinkedHashMap` with `accessOrder = true` 
 
 ---
 
+<!-- id: collections-generics/fail-fast-vs-fail-safe-iterators -->
 ### Q6 ★★ — Fail-Fast vs Fail-Safe Iterators
 
 ```java
@@ -101,6 +107,7 @@ What does this print and why doesn't it throw?
 
 ---
 
+<!-- id: collections-generics/comparable-vs-comparator -->
 ### Q7 ★★ — Comparable vs Comparator: The Subtle Contract
 
 ```java
@@ -119,6 +126,7 @@ What bug is hiding in this `compareTo` implementation? When would it produce a w
 
 ---
 
+<!-- id: collections-generics/type-erasure -->
 ### Q8 ★★★ — Type Erasure: What Does the Compiler Actually Do?
 
 ```java
@@ -143,6 +151,7 @@ Can you get the generic type at runtime? When?
 
 ---
 
+<!-- id: collections-generics/wildcards-and-pecs -->
 ### Q9 ★★★ — Wildcards and PECS: Producer Extends, Consumer Super
 
 ```java
@@ -160,6 +169,7 @@ Which lines compile and which don't? Explain PECS with a real-world method signa
 
 ---
 
+<!-- id: collections-generics/unmodifiable-lists-three-ways-three-traps -->
 ### Q10 ★★ — Unmodifiable Lists: Three Ways, Three Traps
 
 ```java
@@ -184,6 +194,7 @@ What does each `println` output? What exception does each `add` throw? Which of 
 
 ---
 
+<!-- id: collections-generics/the-equals-hashcode-catastrophe -->
 ### Q11 ★★★ — The equals/hashCode Catastrophe
 
 ```java
@@ -224,6 +235,7 @@ What prints this time, and why is it arguably worse than the first bug?
 
 ---
 
+<!-- id: collections-generics/priorityqueue-behavior -->
 ### Q12 ★★ — PriorityQueue: Not What You Expect
 
 ```java
@@ -241,6 +253,7 @@ Does Line A print `[1, 2, 3, 4, 5]`? Does iterating (Line D) produce elements in
 
 ---
 
+<!-- id: collections-generics/enumset-and-enummap -->
 ### Q13 ★★ — EnumSet and EnumMap: The Hidden Performance Gems
 
 ```java
@@ -254,6 +267,7 @@ How does `EnumSet` store its elements internally? Why is it faster than a `HashS
 
 ---
 
+<!-- id: collections-generics/stream-api-gotchas -->
 ### Q14 ★★ — Stream API Gotchas
 
 ```java
@@ -281,6 +295,7 @@ What is the output/behavior in each gotcha? For Gotcha 3, how many times does `f
 
 ---
 
+<!-- id: collections-generics/concurrentmodificationexception-the-one -->
 ### Q15 ★★★ — ConcurrentModificationException: The One That Doesn't Throw
 
 ```java
@@ -309,6 +324,7 @@ What is the most likely outcome of each scenario? (Remember: fail-fast iterators
 
 ---
 
+<!-- id: collections-generics/weakhashmap-the-self-cleaning-map -->
 ### Q16 ★★ — WeakHashMap: The Self-Cleaning Map
 
 ```java
@@ -331,6 +347,7 @@ When and why do entries disappear from a `WeakHashMap`? What type of reference d
 
 ---
 
+<!-- id: collections-generics/arraydeque-vs-linkedlist-as-queue-stack -->
 ### Q17 ★★ — ArrayDeque vs LinkedList as Queue/Stack
 
 ```java
@@ -345,6 +362,7 @@ Both `ArrayDeque` and `LinkedList` implement `Deque`. Why does the JDK documenta
 
 ---
 
+<!-- id: collections-generics/stream-collectors-groupingby -->
 ### Q18 ★★★ — Stream Collectors: groupingBy, partitioningBy, and toUnmodifiableList Gotchas
 
 ```java
@@ -367,6 +385,7 @@ What is the difference between `groupingBy` and `partitioningBy`? What does the 
 
 ---
 
+<!-- id: collections-generics/blockingqueue-producer-consumer-with-put -->
 ### Q19 ★★★ — BlockingQueue: Producer-Consumer with put/take
 
 ```java
@@ -396,6 +415,7 @@ What happens when the producer tries to `put("C")` into a full queue? How does `
 
 ---
 
+<!-- id: collections-generics/navigablemap-and-navigableset-floor -->
 ### Q20 ★★ — NavigableMap and NavigableSet: Floor, Ceiling, and Subset Views
 
 ```java

@@ -7,14 +7,17 @@
 
 ## IoC and Dependency Injection
 
+<!-- id: spring-framework/what-problem-does-springs-ioc-container -->
 **Q1 ★★** -- What concrete problem does Spring's IoC container solve that you *couldn't* solve with plain `new` and factory methods? Give an example where IoC gives you something factories alone cannot.
 
+<!-- id: spring-framework/field-vs-constructor-vs-setter-injection -->
 **Q2 ★★★** -- `@Autowired` can be placed on a field, a setter, or a constructor. Which should you prefer and why? What breaks if you rely exclusively on field injection in a large codebase?
 
 ---
 
 ## Bean Lifecycle and Scopes
 
+<!-- id: spring-framework/complete-bean-lifecycle -->
 **Q3 ★★★** -- What does this bean print during startup and shutdown, and in what order? Where do `BeanPostProcessor` callbacks fit relative to these methods?
 
 ```java
@@ -42,22 +45,27 @@ public class LifecycleBean implements InitializingBean, DisposableBean {
 
 Which callbacks run on the *raw* bean, and which on the proxy? What goes wrong if `@PostConstruct` calls a `@Transactional` method on `this`?
 
+<!-- id: spring-framework/bean-scopes-and-the-prototype-in -->
 **Q4 ★★** -- Name the two standard bean scopes in Spring (and the four additional web-aware scopes). What happens if you inject a `prototype`-scoped bean into a `singleton`-scoped bean without any special handling?
 
+<!-- id: spring-framework/fixing-the-stale-prototype-problem -->
 **Q5 ★★★** -- How would you fix the "stale prototype inside a singleton" problem? Describe at least two approaches and explain the trade-offs.
 
 ---
 
 ## Stereotype Annotations
 
+<!-- id: spring-framework/component-vs-service-vs-repository-vs -->
 **Q6 ★** -- `@Component`, `@Service`, `@Repository`, and `@Controller` all register a bean. Is there any *functional* difference between them, or are the names purely cosmetic?
 
 ---
 
 ## Spring AOP and Proxies
 
+<!-- id: spring-framework/jdk-dynamic-proxy-vs-cglib -->
 **Q7 ★★★** -- Spring AOP uses either JDK dynamic proxies or CGLIB proxies. When does it choose each one? What limitation does a JDK dynamic proxy have that CGLIB avoids, and what limitation does CGLIB introduce?
 
+<!-- id: spring-framework/transactional-self-invocation-bug -->
 **Q8 ★★★** -- The developer expects `saveOrder` to run inside a transaction, but it does not. What is wrong, and how does the proxy-based architecture explain it? Give at least two fixes.
 
 ```java
@@ -81,6 +89,7 @@ public class OrderService {
 
 ## @Transactional Deep Dive
 
+<!-- id: spring-framework/rollback-behavior-with-checked-exceptions -->
 **Q9 ★★** -- Will this code rollback the database insert when `sendConfirmation()` throws? Why or why not?
 
 ```java
@@ -97,6 +106,7 @@ public class OrderService {
 
 How do you change the rollback behavior for checked exceptions?
 
+<!-- id: spring-framework/required-vs-requires-new-vs-nested-and -->
 **Q10 ★★★** -- Explain the difference between `REQUIRED`, `REQUIRES_NEW`, and `NESTED` propagation levels. For each one, describe a concrete scenario where it is the correct choice and a scenario where it causes problems.
 
 What are Spring's transaction isolation levels, and what anomaly does each prevent?
@@ -105,36 +115,44 @@ What are Spring's transaction isolation levels, and what anomaly does each preve
 
 ## Spring Boot Auto-Configuration
 
+<!-- id: spring-framework/spring-boot-auto-configuration -->
 **Q11 ★★** -- How does Spring Boot's auto-configuration actually work? Trace the journey from `@SpringBootApplication` down to a conditional bean being registered. What role do `spring.factories` / `AutoConfiguration.imports` play?
 
 ---
 
 ## Spring Security
 
+<!-- id: spring-framework/spring-security-filter-chain -->
 **Q12 ★★★** -- Describe what happens to an HTTP request as it passes through the Spring Security filter chain. At what point is authentication performed vs. authorization? Where would you insert a custom filter, and how?
 
 ---
 
 ## Spring MVC Request Lifecycle
 
+<!-- id: spring-framework/spring-mvc-request-lifecycle -->
 **Q13 ★★** -- An HTTP request hits a Spring MVC application. Trace its path from the servlet container through `DispatcherServlet`, handler mapping, handler adapter, interceptors, controller, view resolver, and back. Where does `@RestController` short-circuit this flow compared to `@Controller`?
 
+<!-- id: spring-framework/requestbody-vs-requestparam-vs -->
 **Q14 ★** -- Explain the difference between `@RequestBody`, `@RequestParam`, and `@PathVariable`. When would you use each, and what happens if a `@RequestParam` is missing from the query string?
 
 ---
 
 ## Profiles, Conditional Beans, Circular Dependencies, and Exception Handling
 
+<!-- id: spring-framework/circular-dependencies -->
 **Q15 ★★** -- How does Spring handle circular dependencies between two singleton beans using constructor injection vs. setter/field injection? When does it fail, and why was the "early reference" workaround removed by default in recent Spring versions?
 
+<!-- id: spring-framework/profiles-and-conditional-beans -->
 **Q16 ★★** -- What are Spring profiles? Give an example of `@Conditional` bean registration that does *not* use `@Profile`. When would you prefer `@ConditionalOnProperty` over `@Profile`?
 
+<!-- id: spring-framework/controlleradvice-and-exceptionhandler -->
 **Q17 ★★** -- How do `@ControllerAdvice` and `@ExceptionHandler` work together to provide centralized exception handling? What is the resolution order when both a local `@ExceptionHandler` in a controller and a global one in `@ControllerAdvice` match the same exception type?
 
 ---
 
 ## Spring Data JPA
 
+<!-- id: spring-framework/spring-data-jpa-derived-queries-query -->
 **Q18 ★★** -- How do Spring Data JPA derived query methods work under the hood? Consider this repository:
 
 ```java
@@ -158,6 +176,7 @@ What SQL does the first method generate? What problem can dynamic projections ca
 
 ## Caching
 
+<!-- id: spring-framework/cacheable-proxy-trap-spel-keys-eviction -->
 **Q19 ★★** -- How does `@Cacheable` work in Spring? What is wrong with this code?
 
 ```java
@@ -190,6 +209,7 @@ Explain conditional caching with SpEL, cache key design, and eviction strategies
 
 ## @Async
 
+<!-- id: spring-framework/async-proxy-trap-executor-config-return -->
 **Q20 ★★★** -- The developer expects `sendEmail` to run on a separate thread, but it runs synchronously. Why?
 
 ```java
@@ -220,6 +240,7 @@ What is the proxy trap here? How should you configure the executor, and what ret
 
 ## Spring WebFlux
 
+<!-- id: spring-framework/spring-webflux-mono-flux-and-blocking -->
 **Q21 ★★** -- What are `Mono` and `Flux` in Spring WebFlux, and when would you choose reactive (WebFlux) over servlet-based (Spring MVC)? What is wrong with this reactive endpoint?
 
 ```java
@@ -238,6 +259,7 @@ public class UserController {
 
 ## Spring Events
 
+<!-- id: spring-framework/spring-events-eventlistener-vs -->
 **Q22 ★★** -- How does Spring's event system work? What is the difference between `@EventListener` and `@TransactionalEventListener`, and when would you use each?
 
 ```java

@@ -7,6 +7,7 @@ Difficulty: ★ easy | ★★ medium | ★★★ hard
 
 ## NETWORKING
 
+<!-- id: networking-os-web/tcp-vs-udp-beyond-reliable-vs-unreliable -->
 **Q1. TCP vs UDP -- beyond "reliable vs unreliable"** ★★
 
 Explain the fundamental architectural differences between TCP and UDP.
@@ -16,6 +17,7 @@ blocking. When would you choose UDP even for important data?
 
 ---
 
+<!-- id: networking-os-web/tcp-three-way-handshake -->
 **Q2. TCP three-way handshake -- what happens at each step and why** ★★
 
 Walk through SYN, SYN-ACK, ACK. What information is exchanged? Why
@@ -24,6 +26,7 @@ and what goes wrong if you skip the third ACK?
 
 ---
 
+<!-- id: networking-os-web/http-1-1-vs-http-2-vs-http-3 -->
 **Q3. HTTP/1.1 vs HTTP/2 vs HTTP/3 -- key differences** ★★★
 
 Compare the three versions. Cover multiplexing, binary framing,
@@ -33,6 +36,7 @@ problem does each version solve that its predecessor could not?
 
 ---
 
+<!-- id: networking-os-web/dns-resolution-process -->
 **Q4. DNS resolution process -- recursive vs iterative** ★★
 
 Describe step-by-step how a hostname is resolved to an IP address.
@@ -41,6 +45,7 @@ Where does caching happen? What is the role of TTL?
 
 ---
 
+<!-- id: networking-os-web/what-happens-when-you-type-a-url-and -->
 **Q5. What happens when you type a URL in the browser and press Enter?** ★★★
 
 This is the classic end-to-end question. Walk through every layer: DNS
@@ -51,6 +56,7 @@ processing, response, rendering. Where does caching apply at each stage?
 
 ## OPERATING SYSTEMS
 
+<!-- id: networking-os-web/process-vs-thread-at-the-os-level -->
 **Q6. Process vs Thread at the OS level** ★
 
 What is the difference between a process and a thread from the operating
@@ -60,6 +66,7 @@ abstraction of threads?
 
 ---
 
+<!-- id: networking-os-web/context-switching-what-actually-happens -->
 **Q7. Context switching -- what actually happens** ★★
 
 Describe what the OS does during a context switch between two threads
@@ -69,6 +76,7 @@ process context switch?
 
 ---
 
+<!-- id: networking-os-web/virtual-memory-paging-and-page-faults -->
 **Q8. Virtual memory, paging, and page faults** ★★★
 
 Explain virtual memory and the role of the page table. What is a page
@@ -78,6 +86,7 @@ this relate to Java's heap and garbage collection?
 
 ---
 
+<!-- id: networking-os-web/mutex-vs-semaphore-at-the-os-level -->
 **Q9. Mutex vs Semaphore at the OS level** ★★
 
 What is the difference between a mutex and a semaphore? Can a semaphore
@@ -86,6 +95,7 @@ these to Java's `synchronized`, `ReentrantLock`, and `Semaphore`.
 
 ---
 
+<!-- id: networking-os-web/deadlock-conditions-the-four-coffman -->
 **Q10. Deadlock conditions -- the four Coffman conditions** ★★
 
 Name and explain the four necessary conditions for deadlock. For each
@@ -97,6 +107,7 @@ breaking one condition resolves it.
 
 ## WEB
 
+<!-- id: networking-os-web/rest-constraints-all-six -->
 **Q11. REST constraints -- can you name all six?** ★★
 
 Most developers say "REST means using HTTP verbs with JSON." Name the
@@ -106,6 +117,7 @@ do teams violate most often? What makes an API truly RESTful vs merely
 
 ---
 
+<!-- id: networking-os-web/http-methods-put-vs-patch-post-vs-put -->
 **Q12. HTTP methods: PUT vs PATCH, POST vs PUT** ★★
 
 Explain idempotency in the context of HTTP methods. Why is PUT
@@ -114,6 +126,7 @@ What does the spec actually say about partial updates?
 
 ---
 
+<!-- id: networking-os-web/http-status-codes-401-vs-403-301-vs-302 -->
 **Q13. HTTP status codes -- when to use 401 vs 403, 301 vs 302** ★★
 
 Explain the semantic difference between 401 Unauthorized and
@@ -123,6 +136,7 @@ method-change implications?
 
 ---
 
+<!-- id: networking-os-web/cookies-sessions-and-jwts-how-they-relate -->
 **Q14. Cookies, Sessions, and JWTs -- how they relate and differ** ★★★
 
 Cookies, sessions, and JWTs are often lumped together, but they operate
@@ -134,6 +148,7 @@ and revocation for each approach.
 
 ---
 
+<!-- id: networking-os-web/cors-what-problem-does-it-solve-and-how -->
 **Q15. CORS -- what problem does it solve and how** ★★
 
 What is the Same-Origin Policy and why does it exist? What problem does
@@ -143,6 +158,7 @@ boundary on the server?
 
 ---
 
+<!-- id: networking-os-web/tls-ssl-handshake-step-by-step -->
 **Q16. TLS/SSL handshake -- step by step** ★★★
 
 Walk through a TLS handshake in detail. What happens at each step in
@@ -154,6 +170,7 @@ suites)?
 
 ---
 
+<!-- id: networking-os-web/websocket-vs-sse-vs-long-polling -->
 **Q17. WebSocket vs SSE vs long polling -- real-time communication** ★★★
 
 Explain the WebSocket upgrade handshake (HTTP 101 Switching Protocols).
@@ -164,6 +181,7 @@ implement each in a Spring Boot application?
 
 ---
 
+<!-- id: networking-os-web/rest-vs-grpc-vs-graphql-trade-offs -->
 **Q18. REST vs gRPC vs GraphQL -- trade-offs** ★★★
 
 Compare REST, gRPC, and GraphQL as API paradigms. Cover wire format,
@@ -173,6 +191,7 @@ error reporting, and pagination?
 
 ---
 
+<!-- id: networking-os-web/connection-pooling-http-and-database-why -->
 **Q19. Connection pooling (HTTP and database) -- why it matters** ★★
 
 Explain why creating a new TCP connection (or database connection) for
@@ -183,6 +202,7 @@ What goes wrong when the pool is too small or too large?
 
 ---
 
+<!-- id: networking-os-web/non-blocking-i-o-epoll-kqueue-and-java -->
 **Q20. Non-blocking I/O -- epoll, kqueue, and Java NIO** ★★★
 
 Explain the difference between blocking I/O, non-blocking I/O, and
@@ -196,6 +216,7 @@ JDK 21+?
 
 ## SECURITY
 
+<!-- id: networking-os-web/owasp-top-10-spot-the-vulnerabilities -->
 **Q21. OWASP Top 10 -- spot the vulnerabilities** ★★★
 
 Given this Spring controller, identify ALL security vulnerabilities and
@@ -236,6 +257,7 @@ explain the OWASP category, the attack vector, and the fix.
 
 ---
 
+<!-- id: networking-os-web/oauth2-openid-connect-authorization-code -->
 **Q22. OAuth2 / OpenID Connect -- Authorization Code flow** ★★★
 
 Draw the Authorization Code flow (all parties: browser, client app,
@@ -250,6 +272,7 @@ authorization server, resource server). Then answer:
 
 ---
 
+<!-- id: networking-os-web/password-storage-whats-wrong-with-this -->
 **Q23. Password storage -- what's wrong with this code?** ★★
 
 ```java

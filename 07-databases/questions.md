@@ -2,12 +2,14 @@
 
 ---
 
+<!-- id: databases/acid-properties -->
 ### Q1. ACID Properties ★
 
 What does each letter in ACID actually guarantee? Give an example where violating each property leads to a real data problem.
 
 ---
 
+<!-- id: databases/transaction-isolation-levels -->
 ### Q2. Transaction Isolation Levels ★★★
 
 Name the four SQL transaction isolation levels from weakest to strongest. For each level, state which anomaly (dirty read, non-repeatable read, phantom read) it prevents and which it still allows.
@@ -43,6 +45,7 @@ COMMIT;
 
 ---
 
+<!-- id: databases/indexing-b-tree-vs-hash -->
 ### Q3. Indexing: B-Tree vs Hash ★★
 
 Explain how a B-Tree index and a Hash index work internally. When would you choose one over the other? Give two realistic scenarios where adding an index actually hurts performance instead of helping.
@@ -71,6 +74,7 @@ SELECT * FROM events WHERE user_id = 42 AND event_type = 'LOGIN';
 
 ---
 
+<!-- id: databases/sql-join-types -->
 ### Q4. SQL JOIN Types ★★
 
 Explain INNER JOIN, LEFT JOIN, RIGHT JOIN, FULL OUTER JOIN, and CROSS JOIN. Why is the popular "Venn diagram" explanation of JOINs misleading? What mental model is more accurate?
@@ -96,6 +100,7 @@ SELECT c.name, o.product
 
 ---
 
+<!-- id: databases/the-n-1-query-problem -->
 ### Q5. The N+1 Query Problem ★★
 
 What is the N+1 query problem? The following JPA code triggers it -- how many SQL queries does it execute if there are 100 departments? Show the generated SQL and three ways to fix it.
@@ -122,42 +127,49 @@ for (Department d : depts) {
 
 ---
 
+<!-- id: databases/normalization-1nf-through-3nf -->
 ### Q6. Normalization: 1NF through 3NF ★★
 
 Define First, Second, and Third Normal Form. For each, give an unnormalized table and show how to fix it. When is deliberate denormalization a good idea?
 
 ---
 
+<!-- id: databases/cap-theorem -->
 ### Q7. CAP Theorem ★★★
 
 State the CAP theorem. Why is it impossible for a distributed system to guarantee all three properties simultaneously during a network partition? Give a real-world database example for each of CP, AP, and explain why "CA" systems don't truly exist in distributed environments.
 
 ---
 
+<!-- id: databases/sql-vs-nosql -->
 ### Q8. SQL vs NoSQL ★
 
 When should you actually choose a relational database over a NoSQL store, and vice versa? Name specific database products for each category and the use case where they shine. What is the most common mistake developers make when choosing between them?
 
 ---
 
+<!-- id: databases/connection-pooling-hikaricp -->
 ### Q9. Connection Pooling (HikariCP) ★★
 
 Why is opening a new database connection for every request a bad idea? Explain how connection pooling works. What are the key HikariCP configuration parameters (`maximumPoolSize`, `minimumIdle`, `connectionTimeout`) and what happens when you misconfigure them?
 
 ---
 
+<!-- id: databases/optimistic-vs-pessimistic-locking -->
 ### Q10. Optimistic vs Pessimistic Locking ★★★
 
 Explain optimistic and pessimistic locking. How does each work at the database level and in JPA (`@Version` vs `LockModeType.PESSIMISTIC_WRITE`)? In what scenario does optimistic locking degrade into worse performance than pessimistic locking?
 
 ---
 
+<!-- id: databases/mvcc-multi-version-concurrency-control -->
 ### Q11. MVCC (Multi-Version Concurrency Control) ★★★
 
 How does PostgreSQL (and MySQL InnoDB) handle concurrent reads and writes without readers blocking writers and vice versa? Explain the concept of MVCC, transaction snapshots, and how dead tuples / undo logs factor in. What is the role of `VACUUM` in PostgreSQL, and what happens if it falls behind?
 
 ---
 
+<!-- id: databases/query-execution-plans -->
 ### Q12. Query Execution Plans ★★
 
 Given this `EXPLAIN ANALYZE` output from PostgreSQL, identify the bottleneck and suggest how to fix it:
@@ -193,6 +205,7 @@ What indexes would you add? Would the plan change?
 
 ---
 
+<!-- id: databases/composite-indexes-and-the-leftmost-prefix -->
 ### Q13. Composite Indexes and the Leftmost Prefix Rule ★★
 
 You have a composite index on `(a, b, c)`. Which of the following queries can use this index, and which cannot? Explain why.
@@ -216,6 +229,7 @@ SELECT * FROM t WHERE a = 1 ORDER BY b, c;
 
 ---
 
+<!-- id: databases/sql-injection -->
 ### Q14. SQL Injection ★★
 
 This Java code has a critical SQL injection vulnerability. Find it, demonstrate an exploit, and fix it.
@@ -237,6 +251,7 @@ What input would an attacker provide to bypass authentication? Rewrite the metho
 
 ---
 
+<!-- id: databases/redis-as-a-cache-cache-aside-pattern -->
 ### Q15. Redis as a Cache -- Cache-Aside Pattern ★★
 
 Explain the cache-aside (lazy-loading) pattern. Given the Java code below, identify the problems and explain how to handle cache stampede, TTL strategy, and cache invalidation.

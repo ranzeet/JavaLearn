@@ -2,6 +2,7 @@
 
 ---
 
+<!-- id: modern-java-features/optional-misuse-spotter -->
 ### Q1 ★★ -- Optional Misuse Spotter
 
 Five snippets use `Optional`. For each one, state whether it is **correct** or a **misuse**, and what happens at runtime.
@@ -32,6 +33,7 @@ String fallback2 = Optional.of("X").orElseGet(() -> expensiveCall());
 
 ---
 
+<!-- id: modern-java-features/var-type-inference -->
 ### Q2 ★★ -- var Type Inference: Which Lines Compile?
 
 For each declaration, answer **compiles** or **does not compile** and explain why.
@@ -64,6 +66,7 @@ public var getName() { return "Alice"; }
 
 ---
 
+<!-- id: modern-java-features/switch-expressions-and-pattern-matching -->
 ### Q3 ★★ -- Switch Expressions and Pattern Matching
 
 **Part A.** What does this print?
@@ -108,6 +111,7 @@ int x = switch (day) {
 
 ---
 
+<!-- id: modern-java-features/text-blocks -->
 ### Q4 ★★ -- Text Blocks: What Does This Produce?
 
 **Part A.** What is the exact string value (show whitespace)?
@@ -140,6 +144,7 @@ String c = """
 
 ---
 
+<!-- id: modern-java-features/module-system-jpms -->
 ### Q5 ★★★ -- Module System (JPMS)
 
 **Part A.** A library module exposes its public API but uses internal helper classes. Write a `module-info.java` that:
@@ -167,6 +172,7 @@ Can code in module B access a `public` class in `com.a.internal` (which is NOT e
 
 ---
 
+<!-- id: modern-java-features/stream-api-advanced -->
 ### Q6 ★★★ -- Stream API Advanced
 
 **Part A.** What is the difference? Will this code throw?
@@ -203,6 +209,7 @@ System.out.println(result);
 
 ---
 
+<!-- id: modern-java-features/records-and-compact-constructors -->
 ### Q7 ★★ -- Records and Compact Constructors
 
 **Part A.** Does this compile? If so, what does `new Range(5, 3)` produce?
@@ -245,6 +252,7 @@ public record Name(String first, String last) {
 
 ---
 
+<!-- id: modern-java-features/sealed-interfaces-pattern-matching -->
 ### Q8 ★★★ -- Sealed Interfaces + Pattern Matching
 
 **Part A.** This compiles today with no `default` branch. What happens if you later add `record Triangle(double base, double height) implements Shape {}` to the permitted list and recompile only the `Shape` file, NOT the switch?
@@ -282,6 +290,7 @@ String sound(Animal a) {
 
 ---
 
+<!-- id: modern-java-features/string-enhancements -->
 ### Q9 ★★ -- String Enhancements (Java 11-17)
 
 What does each snippet print?
@@ -315,6 +324,7 @@ System.out.println(result);
 
 ---
 
+<!-- id: modern-java-features/instanceof-pattern-matching-and-flow -->
 ### Q10 ★★ -- instanceof Pattern Matching and Guarded Patterns
 
 For each snippet, state whether it **compiles** or **does not compile**, and explain flow scoping.

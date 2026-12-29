@@ -2,6 +2,7 @@
 
 ---
 
+<!-- id: java-io-serialization/byte-streams-vs-character-streams -->
 ### Q1 ★★ — What's the difference between InputStream/OutputStream and Reader/Writer? When would you use one over the other?
 
 ```java
@@ -34,6 +35,7 @@ What does each approach print? When is Approach 1 dangerous for text processing?
 
 ---
 
+<!-- id: java-io-serialization/why-buffering-matters -->
 ### Q2 ★★ — Why does buffering matter? What's the output of the following timing comparison?
 
 ```java
@@ -73,6 +75,7 @@ Why is the difference so large? What does `BufferedReader` actually do internall
 
 ---
 
+<!-- id: java-io-serialization/try-with-resources-close-order-and -->
 ### Q3 ★★ — What's the output? What if `close()` throws?
 
 ```java
@@ -112,6 +115,7 @@ In what order are resources closed? Which exception is "primary" and which are "
 
 ---
 
+<!-- id: java-io-serialization/non-serializable-field -->
 ### Q4 ★★ — What happens when you run this? Why?
 
 ```java
@@ -149,6 +153,7 @@ How would you fix it without modifying the `Manager` class?
 
 ---
 
+<!-- id: java-io-serialization/serialversionuid-and-schema-evolution -->
 ### Q5 ★★ — What happens when you deserialize old data after adding a field?
 
 ```java
@@ -177,6 +182,7 @@ What value does `department` get when deserializing old data? What if `serialVer
 
 ---
 
+<!-- id: java-io-serialization/transient-vs-static-in-serialization -->
 ### Q6 ★★ — What's the output after serialization and deserialization?
 
 ```java
@@ -226,6 +232,7 @@ Predict each field's value after deserialization. Why does `environment` behave 
 
 ---
 
+<!-- id: java-io-serialization/externalizable-vs-serializable -->
 ### Q7 ★★★ — What's the output? Why does the default constructor matter?
 
 ```java
@@ -289,6 +296,7 @@ What happens if you remove the no-arg constructor? How does this differ from `Se
 
 ---
 
+<!-- id: java-io-serialization/deserialization-security-risks -->
 ### Q8 ★★★ — Why is deserialization considered a security risk? What does this code demonstrate?
 
 ```java
@@ -335,6 +343,7 @@ What are "gadget chains"? How does `ObjectInputFilter` help? Why do frameworks l
 
 ---
 
+<!-- id: java-io-serialization/nio-bytebuffer-flip-compact-clear -->
 ### Q9 ★★★ — What's the output? Where is the common mistake?
 
 ```java
@@ -378,6 +387,7 @@ What would Line A read if uncommented (before `flip()`)? Explain `flip()` vs `cl
 
 ---
 
+<!-- id: java-io-serialization/files-api-walk-vs-list-path-vs-file -->
 ### Q10 ★★ — What's the difference between `Files.walk()` and `Files.list()`? What about `Path` vs `File`?
 
 ```java
@@ -417,6 +427,7 @@ Why must you close the streams returned by `Files.list()` and `Files.walk()`? Wh
 
 ---
 
+<!-- id: java-io-serialization/character-encoding-mismatch -->
 ### Q11 ★★ — What's the output? Why does the last line produce garbage?
 
 ```java
@@ -451,6 +462,7 @@ Why is the byte count different from the string length? Why does the wrong chars
 
 ---
 
+<!-- id: java-io-serialization/serialization-proxy-pattern -->
 ### Q12 ★★★ — What is the serialization proxy pattern? Why is it more secure than default serialization?
 
 ```java

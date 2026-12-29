@@ -2,6 +2,7 @@
 
 ---
 
+<!-- id: core-java/integer-cache-gotcha -->
 ### Q1 ★★ — What's the output?
 
 ```java
@@ -20,6 +21,7 @@ public class Test {
 
 ---
 
+<!-- id: core-java/string-pool-and-intern -->
 ### Q2 ★★ — What's the output?
 
 ```java
@@ -39,6 +41,7 @@ public class Test {
 
 ---
 
+<!-- id: core-java/initialization-order -->
 ### Q3 ★★ — What's the output?
 
 ```java
@@ -65,6 +68,7 @@ public class Test {
 
 ---
 
+<!-- id: core-java/constructor-calls-overridden-method -->
 ### Q4 ★★★ — What's the output?
 
 ```java
@@ -94,6 +98,7 @@ public class Child extends Parent {
 
 ---
 
+<!-- id: core-java/finally-runs-even-after-return -->
 ### Q5 ★★ — What's the output?
 
 ```java
@@ -111,6 +116,7 @@ public class Test {
 
 ---
 
+<!-- id: core-java/finally-modifies-a-primitive-after-return -->
 ### Q6 ★★★ — What's the output?
 
 ```java
@@ -132,6 +138,7 @@ public class Test {
 
 ---
 
+<!-- id: core-java/pattern-matching-instanceof-java-16 -->
 ### Q7 ★★ — What's the output? Does Line A compile?
 
 ```java
@@ -153,6 +160,7 @@ public class Test {
 
 ---
 
+<!-- id: core-java/swap-doesnt-work -->
 ### Q8 ★★ — What's the output?
 
 ```java
@@ -174,6 +182,7 @@ public class Test {
 
 ---
 
+<!-- id: core-java/implicit-casting-with-compound-assignment -->
 ### Q9 ★★ — What's the output?
 
 ```java
@@ -197,6 +206,7 @@ Will this compile? What's the output? Why do Lines A and C fail to compile if un
 
 ---
 
+<!-- id: core-java/equals-and-reference-equality-with-mixed -->
 ### Q10 ★★ — What's the output?
 
 ```java
@@ -216,6 +226,7 @@ public class Test {
 
 ---
 
+<!-- id: core-java/static-method-hiding -->
 ### Q11 ★★ — Can you override a static method? What about hiding? What's the output?
 
 ```java
@@ -240,10 +251,12 @@ public class Child extends Parent {
 
 ---
 
+<!-- id: core-java/hashcode-equals-contract -->
 ### Q12 ★★ — Why must you override `hashCode()` when you override `equals()`? What breaks if you don't?
 
 ---
 
+<!-- id: core-java/stringbuilder-doesnt-override-equals -->
 ### Q13 ★★ — What's the output?
 
 ```java
@@ -262,6 +275,7 @@ public class Test {
 
 ---
 
+<!-- id: core-java/exception-swallowed-by-finally -->
 ### Q14 ★★★ — What's the output?
 
 ```java
@@ -282,10 +296,12 @@ public class Test {
 
 ---
 
+<!-- id: core-java/abstract-class-vs-interface-java-8 -->
 ### Q15 ★★ — Compare abstract classes and interfaces in Java 8+. When would you choose one over the other?
 
 ---
 
+<!-- id: core-java/variable-shadowing -->
 ### Q16 ★★ — What's the output?
 
 ```java
@@ -311,6 +327,7 @@ public class Test {
 
 ---
 
+<!-- id: core-java/method-overloading-resolution-order -->
 ### Q17 ★★★ — What's the output?
 
 ```java
@@ -338,6 +355,7 @@ What if the `print(int)` method is removed? And then if `print(long)` is also re
 
 ---
 
+<!-- id: core-java/final-reference-vs-final-object -->
 ### Q18 ★★ — What's the output?
 
 ```java
@@ -355,6 +373,7 @@ public class Test {
 
 ---
 
+<!-- id: core-java/sealed-classes-and-exhaustive-pattern -->
 ### Q19 ★★★ — Does this compile? What's the output? Why is no `default` branch required in the switch?
 
 ```java
@@ -382,6 +401,7 @@ Can Line A be uncommented?
 
 ---
 
+<!-- id: core-java/nan-weirdness -->
 ### Q20 ★★ — What's the output?
 
 ```java
@@ -400,6 +420,7 @@ public class Test {
 
 ---
 
+<!-- id: core-java/enum-constructor -->
 ### Q21 ★★ — What's the output?
 
 ```java
@@ -420,10 +441,12 @@ public class Test {
 
 ---
 
+<!-- id: core-java/advanced-enum-features -->
 ### Q22 ★★ — Can an enum implement an interface? Can it have abstract methods? Give an example.
 
 ---
 
+<!-- id: core-java/covariant-return-types -->
 ### Q23 ★★ — What's the output?
 
 ```java
@@ -451,6 +474,7 @@ Why does this compile?
 
 ---
 
+<!-- id: core-java/diamond-problem-class-wins-rule -->
 ### Q24 ★★★ — Does this compile? If so, what's the output?
 
 ```java
@@ -483,6 +507,7 @@ What happens if `Test` does not extend `Base`?
 
 ---
 
+<!-- id: core-java/lambdas-and-effectively-final-variables -->
 ### Q25 ★★★ — What's the output? What happens if Line A is uncommented?
 
 ```java
@@ -508,6 +533,7 @@ public class Test {
 
 ---
 
+<!-- id: core-java/stream-api-reuse-and-lazy-evaluation -->
 ### Q26 ★★★ — What's the output? What happens if Line A is uncommented?
 
 ```java
@@ -535,6 +561,7 @@ public class Test {
 
 ---
 
+<!-- id: core-java/records-java-16 -->
 ### Q27 ★★ — What's the output? Do Lines A and B compile?
 
 ```java
@@ -561,6 +588,7 @@ public class Test {
 
 ---
 
+<!-- id: core-java/try-with-resources-and-suppressed -->
 ### Q28 ★★★ — What's the output?
 
 ```java
@@ -581,6 +609,7 @@ public class Test {
 
 ---
 
+<!-- id: core-java/array-covariance -->
 ### Q29 ★★ — What's the output?
 
 ```java
@@ -597,10 +626,12 @@ Does this compile? What happens at runtime?
 
 ---
 
+<!-- id: core-java/object-class-methods -->
 ### Q30 ★★★ — What are the methods defined in `java.lang.Object`? Which ones are `final`? Why does `clone()` have `protected` access?
 
 ---
 
+<!-- id: core-java/reflection-risks-encapsulation-bypass-and -->
 ### Q31 ★★★ — Reflection -- risks, encapsulation bypass, and performance
 
 Given this code that uses reflection to call a private method:
@@ -634,6 +665,7 @@ public class ReflectionDemo {
 
 ---
 
+<!-- id: core-java/custom-annotations-retry -->
 ### Q32 ★★ — Custom Annotations -- write a @Retry annotation
 
 Write a custom `@Retry` annotation with `maxAttempts` and `delay`

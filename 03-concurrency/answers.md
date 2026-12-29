@@ -2,6 +2,7 @@
 
 ---
 
+<!-- id: concurrency/thread-vs-runnable-vs-callable -->
 ## A1. Thread vs Runnable vs Callable ★
 
 **Output:**
@@ -44,6 +45,7 @@ The exact interleaving of pool-thread prints and main-thread prints depends on s
 
 ---
 
+<!-- id: concurrency/synchronized-method-vs-block-class-level -->
 ## A2. synchronized -- Method vs Block, Class-Level vs Object-Level Locking ★★
 
 **Yes, they CAN run concurrently.**
@@ -73,6 +75,7 @@ B end
 
 ---
 
+<!-- id: concurrency/volatile-what-it-guarantees-and-what-it -->
 ## A3. volatile -- What It Guarantees and What It DOESN'T ★★
 
 **No, `VolatileCounter` is NOT thread-safe.**
@@ -101,6 +104,7 @@ B end
 
 ---
 
+<!-- id: concurrency/wait-notify-notifyall-why-inside -->
 ## A4. wait()/notify()/notifyAll() -- Why Inside synchronized? ★★
 
 **The code throws `IllegalMonitorStateException` at runtime.**
@@ -122,6 +126,7 @@ By requiring both the condition check and the `wait()` call to happen inside the
 
 ---
 
+<!-- id: concurrency/thread-lifecycle-and-states -->
 ## A5. Thread Lifecycle and States ★
 
 **Output:**
@@ -182,6 +187,7 @@ NEW -> RUNNABLE -> { BLOCKED | WAITING | TIMED_WAITING } -> RUNNABLE -> TERMINAT
 
 ---
 
+<!-- id: concurrency/deadlock-livelock-starvation -->
 ## A6. Deadlock, Livelock, Starvation ★★★
 
 **Yes, this code WILL deadlock -- deterministically, every time.**
@@ -225,6 +231,7 @@ You can also use `jstack <pid>` or `jconsole` to detect deadlocks at runtime.
 
 ---
 
+<!-- id: concurrency/threadlocal-use-cases-and-memory-leak -->
 ## A7. ThreadLocal -- Use Cases and Memory Leak Risks ★★
 
 **Output (typical):**
@@ -271,6 +278,7 @@ pool.submit(() -> {
 
 ---
 
+<!-- id: concurrency/completablefuture-thread-ambiguity-and -->
 ## A8. CompletableFuture Thread Ambiguity and Future Exception Handling ★★
 
 **Output (typical):**
@@ -314,6 +322,7 @@ This is the key insight. For non-async methods (`thenApply`, `thenAccept`, `then
 
 ---
 
+<!-- id: concurrency/reentrantlock-vs-synchronized -->
 ## A9. ReentrantLock vs synchronized ★★
 
 **Output:**
@@ -346,6 +355,7 @@ If an exception occurs between `lock()` and `unlock()`, the lock is never releas
 
 ---
 
+<!-- id: concurrency/countdownlatch-cyclicbarrier-semaphore -->
 ## A10. CountDownLatch, CyclicBarrier, Semaphore ★★
 
 **Output (first half):**
@@ -389,6 +399,7 @@ All three threads must reach `barrier.await()` before any can proceed. The barri
 
 ---
 
+<!-- id: concurrency/atomic-classes-and-cas -->
 ## A11. Atomic Classes and CAS ★★★
 
 **`SafeSequence` IS thread-safe.** `getAndIncrement()` is a single atomic operation implemented via CAS. No two threads can get the same sequence number.
@@ -430,6 +441,7 @@ This matters when the value represents a pointer (e.g., in lock-free data struct
 
 ---
 
+<!-- id: concurrency/happens-before-relationship -->
 ## A12. Happens-Before Relationship ★★★
 
 **No, the assertion CANNOT fail (assuming `flag` is `volatile`).**
@@ -463,6 +475,7 @@ The happens-before relationship is a formal guarantee in the Java Memory Model (
 
 ---
 
+<!-- id: concurrency/producer-consumer-problem -->
 ## A13. Producer-Consumer Problem ★★
 
 **The bug: `if` should be `while` on lines X and Y.**
@@ -512,6 +525,7 @@ No manual synchronization, no `wait()`/`notify()`, no spurious wakeup bugs.
 
 ---
 
+<!-- id: concurrency/thread-safety-of-collections -->
 ## A14. Thread Safety of Collections ★★
 
 **The code can throw `ConcurrentModificationException` at line A.**
@@ -549,6 +563,7 @@ synchronized (syncList) {
 
 ---
 
+<!-- id: concurrency/fork-join-framework -->
 ## A15. Fork/Join Framework ★★★
 
 **Output (thread names vary):**
@@ -602,6 +617,7 @@ In the preferred pattern, the current thread stays busy computing the right subt
 
 ---
 
+<!-- id: concurrency/virtual-threads-java-21 -->
 ## A16. Virtual Threads (Java 21) ★★
 
 **Part A output (approximate):**
@@ -644,6 +660,7 @@ A virtual thread becomes **pinned** to its carrier thread when it performs a blo
 
 ---
 
+<!-- id: concurrency/stampedlock-optimistic-read-pattern -->
 ## A17. StampedLock -- Optimistic Read Pattern ★★★
 
 **What can go wrong without `validate()`:**
@@ -686,6 +703,7 @@ Use `StampedLock` when: reads vastly outnumber writes, you need maximum read thr
 
 ---
 
+<!-- id: concurrency/completablefuture-composition-thencompose -->
 ## A18. CompletableFuture Composition -- thenCompose vs thenApply ★★
 
 **Chain 1 output:**
@@ -735,6 +753,7 @@ Handled: Invalid id: -1
 
 ---
 
+<!-- id: concurrency/safe-publication -->
 ## A19. Safe Publication ★★
 
 **Case A: UNSAFE.**
@@ -768,6 +787,7 @@ The JVM inserts a **store-store barrier** after the constructor of an object wit
 
 ---
 
+<!-- id: concurrency/structured-concurrency-java-21-preview -->
 ## A20. Structured Concurrency (Java 21 Preview) ★★★
 
 **What can go wrong in `fetchUnstructured()`:**

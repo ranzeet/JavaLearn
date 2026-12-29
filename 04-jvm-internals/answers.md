@@ -2,6 +2,7 @@
 
 ---
 
+<!-- id: jvm-internals/jvm-architecture-three-subsystems -->
 ## A1. JVM Architecture -- Three Subsystems ★★
 
 The JVM consists of three main subsystems:
@@ -63,6 +64,7 @@ public class App {
 
 ---
 
+<!-- id: jvm-internals/jvm-memory-layout -->
 ## A2. JVM Memory Layout ★★
 
 ```mermaid
@@ -198,6 +200,7 @@ public class Layout {
 
 ---
 
+<!-- id: jvm-internals/gc-roots-and-live-object-identification -->
 ## A3. GC Roots and Live Object Identification ★★★
 
 **Direct answer:** The GC starts from a set of **GC roots** and traverses all references reachable from them. Any object not reachable from a root is eligible for collection -- even if it participates in a circular reference.
@@ -272,6 +275,7 @@ Objects X and Y reference each other, but neither is reachable from any GC root.
 
 ---
 
+<!-- id: jvm-internals/classloader-delegation-model -->
 ## A4. ClassLoader Delegation Model ★★
 
 **Direct answer:** The Bootstrap ClassLoader loads `String`. The custom `MyClassLoader` loads `Plugin`. When `MyClassLoader` tries to define its own `java.lang.String`, the JVM throws a `SecurityException`.
@@ -346,6 +350,7 @@ The JVM explicitly protects the `java.*` package. Even if you override `loadClas
 
 ---
 
+<!-- id: jvm-internals/class-loading-process-loading-linking -->
 ## A5. Class Loading Process: Loading, Linking, Initialization ★★★
 
 ### Loading
@@ -412,6 +417,7 @@ Now `MAX_SIZE` is not a compile-time constant (its value is determined at runtim
 
 ---
 
+<!-- id: jvm-internals/tiered-compilation-and-jit-c1-c2 -->
 ## A6. Tiered Compilation and JIT (C1, C2) ★★★
 
 **Direct answer:** HotSpot uses tiered compilation by default (since Java 8). The C1 compiler produces lightly optimized code quickly; the C2 compiler produces heavily optimized code slowly. The JVM starts interpreting, then promotes hot methods through increasingly aggressive compilation tiers.
@@ -494,6 +500,7 @@ Iteration       What happens
 
 ---
 
+<!-- id: jvm-internals/string-pool-location-across-java-versions -->
 ## A7. String Pool Location Across Java Versions ★★
 
 | Version | String Pool Location | Implication |
@@ -558,6 +565,7 @@ Step 5: String s5 = s4.intern();
 
 ---
 
+<!-- id: jvm-internals/permgen-vs-metaspace -->
 ## A8. PermGen vs Metaspace ★★
 
 | Aspect | PermGen (Java 7 and earlier) | Metaspace (Java 8+) |
@@ -627,6 +635,7 @@ public void contextDestroyed(ServletContextEvent e) {
 
 ---
 
+<!-- id: jvm-internals/memory-leaks-in-java -->
 ## A9. Memory Leaks in Java ★★★
 
 Despite garbage collection, memory leaks occur when objects are **reachable but no longer needed.** The GC can only collect unreachable objects; if a reference chain from a GC root to a useless object exists, the GC treats it as live.
@@ -730,6 +739,7 @@ GC Root (DriverManager)
 
 ---
 
+<!-- id: jvm-internals/jvm-tuning-flags-and-diagnosis -->
 ## A10. JVM Tuning Flags and Diagnosis ★★
 
 ### Analyzing the scenario
@@ -805,6 +815,7 @@ Small heap, single CPU        Serial GC (-XX:+UseSerialGC)
 
 ---
 
+<!-- id: jvm-internals/jvm-safepoints -->
 ## A11. JVM Safepoints ★★★
 
 ### What are safepoints?
@@ -907,6 +918,7 @@ for (int i = 0; i < data.length; i += 1024) {
 
 ---
 
+<!-- id: jvm-internals/escape-analysis-and-stack-allocation -->
 ## A12. Escape Analysis and Stack Allocation ★★★
 
 ### What is Escape Analysis?
@@ -1008,6 +1020,7 @@ synchronized(sharedLock) { ... }
 
 ---
 
+<!-- id: jvm-internals/compressed-oops-ordinary-object-pointers -->
 ## A13. Compressed Oops (Ordinary Object Pointers) ★★
 
 ### What are Compressed Oops?
@@ -1099,6 +1112,7 @@ Without Compressed Oops (33 GB heap):
 
 ---
 
+<!-- id: jvm-internals/string-deduplication-g1-gc -->
 ## A14. String Deduplication (G1 GC) ★★
 
 ### How does String Deduplication work?
@@ -1185,6 +1199,7 @@ String Deduplication is better when you **do not know** which strings are duplic
 
 ---
 
+<!-- id: jvm-internals/what-happens-when-you-run-java-myclass -->
 ## A15. What Happens When You Run `java MyClass` ★★★
 
 ### Complete JVM startup sequence
